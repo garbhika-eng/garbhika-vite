@@ -6,6 +6,7 @@ const headers = {
   'Cache-Control': 'no-cache',
 }
 
+
 export function GET() {
   const entries = Object.keys(pages).map((path) => {
     const url = new URL(path, siteUrl)
