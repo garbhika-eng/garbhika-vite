@@ -106,6 +106,10 @@ export default function Dashboard() {
   async function leave() {
     stopRealtime()
     await dispatch(signOut())
+    if (window.location.hostname === 'expert.garbhika.com') {
+      window.location.replace('https://garbhika.com/login')
+      return
+    }
     navigate(admin ? '/admin-login' : '/login')
   }
   function refreshSetup() {
