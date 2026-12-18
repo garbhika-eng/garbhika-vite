@@ -1,7 +1,7 @@
 import {approvalState,checklistRows} from '../care/verification.js'
 import {stopRealtime} from '../care/realtime.js'
 import {get,post,patch,api} from '../api/client.js'
-import {loginUser,loginAdmin,signupUser,signOut,fetchMe} from '../features/auth/authSlice.js'
+import {loginUser,loginAdmin,loginGoogle,signupUser,signOut,fetchMe} from '../features/auth/authSlice.js'
 import {checkout,call} from '../care/api.js'
 import {homePathFor,safeNext,workspacePathFor} from '../components/routing/Guards.jsx'
 import {portalRedirect} from '../components/routing/portalHosts.js'
@@ -93,7 +93,26 @@ export function adapt(c,v,n){const u=c.props.user,d=c.state._data||{},s=c.state;
  }
  if(n==='Community')v.join=async e=>{e.preventDefault();if(!/^\S+@\S+\.\S+$/.test(s.email))return c.setState({err:'Enter a valid email address.'});await action(c,()=>post('/community/join',{email:s.email}),false);c.setState({joined:true,err:''})}
  if(n==='Contact')v.submit=async e=>{e.preventDefault();const f=s.form,errors={};if(f.name.trim().length<2)errors.name='Enter your name.';if(!/^\S+@\S+\.\S+$/.test(f.email))errors.email='Enter a valid email.';if(f.message.trim().length<10)errors.message='Please share at least 10 characters.';c.setState({errors});if(Object.keys(errors).length)return;await action(c,()=>post('/inquiries',{...f,topic:s.topic}),false);c.setState({sent:true})}
- if(n==='Login'){v.identityLabel=c.props.admin?'Admin username':'Email address';
+ if(n==='Login'){
+  v.submitGoogle = async (credential, mode, acceptTerms) => {
+    const result = await c.props.dispatch(loginGoogle({ credential, mode, acceptTerms })).unwrap()
+    const next = safeNext(new URLSearchParams(c.props.location.search).get('next'))
+    if (result.verificationRequired) {
+      sessionStorage.setItem('garbhika_verification', JSON.stringify(result))
+      if (next) sessionStorage.setItem('garbhika_auth_next', next)
+      else sessionStorage.removeItem('garbhika_auth_next')
+      c.props.navigate('/verify-email', {state: result})
+      return
+    }
+    const { user } = result
+    const destination = user.role === 'expert'
+      ? workspacePathFor(user, next)
+      : !user.profile?.completed
+        ? '/onboarding' + (next ? '?next=' + encodeURIComponent(next) : '')
+        : next || homePathFor(user)
+    navigateAfterLogin(c.props.navigate, destination)
+  }
+  v.identityLabel=c.props.admin?'Admin username':'Email address';
   v.isSignup=s.mode==='signup';if(c.props.admin){v.isSignup=false;v.isLogin=true;v.title='Admin sign in';v.sub='Sign in to manage Garbhika.'}v.submit=async e=>{e.preventDefault();const f=c.state.form,signup=v.isSignup,errors={};if(!f.password)errors.password='Enter your password.';if(!c.props.admin&&!/^\S+@\S+\.\S+$/.test(f.email))errors.email='Enter a valid email.';if(signup&&(!f.name?.trim()||!f.confirmPassword||f.confirmPassword!==f.password||!f.acceptTerms)){errors.password='Enter your name, match both passwords and accept Terms and Privacy.'}c.setState({errors});if(Object.keys(errors).length)return;const payload={...f,username:f.username||f.email};const result=await action(c,()=>c.props.dispatch((signup?signupUser:c.props.admin?loginAdmin:loginUser)(payload)).unwrap(),false);if(result.verificationRequired){sessionStorage.setItem('garbhika_verification',JSON.stringify(result));const next=safeNext(new URLSearchParams(c.props.location.search).get('next'));if(next)sessionStorage.setItem('garbhika_auth_next',next);c.props.navigate('/verify-email',{state:result})}else{const next=safeNext(new URLSearchParams(c.props.location.search).get('next'));const destination=['expert','admin','superadmin','staff'].includes(result.user.role)?workspacePathFor(result.user,next):!result.user.profile?.completed?'/onboarding'+(next?'?next='+encodeURIComponent(next):''):next||homePathFor(result.user);navigateAfterLogin(c.props.navigate,destination)}}
  }
  if(n==='Book'||n==='Experts'){

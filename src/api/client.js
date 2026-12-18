@@ -30,7 +30,7 @@ export async function api(path,options={}){
  const {body,headers,...rest}=options
  const send=()=>request(API_URL+path,{...rest,credentials:'include',headers:{...(body!==undefined?{'Content-Type':'application/json'}:{}),...(memoryToken?{Authorization:'Bearer '+memoryToken}:{}),...headers},...(body!==undefined?{body:JSON.stringify(body)}:{})})
  let response=await send()
- if(response.status===401&&!/^\/auth\/(login|admin\/login|register|refresh|verification)/.test(path)){
+ if(response.status===401&&!/^\/auth\/(login|admin\/login|register|refresh|verification|google)/.test(path)){
    try{await refresh();response=await send()}catch(e){if(e.status===401)window.dispatchEvent(new Event('garbhika:session-expired'));throw e}
  }
  const data=await readJson(response);if(!response.ok)throw responseError(response,data,'Request failed. Please try again.');return data

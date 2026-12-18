@@ -40,6 +40,7 @@ const authRequest = (name, path) =>
     }
   })
 export const loginUser = authRequest('auth/login', '/auth/login')
+export const loginGoogle = authRequest('auth/google', '/auth/google')
 export const loginAdmin = authRequest('auth/admin', '/auth/admin/login')
 export const signupUser = authRequest('auth/signup', '/auth/register')
 export const bypassEmail = authRequest(
@@ -121,6 +122,7 @@ const slice = createSlice({
     for (const thunk of [
       loginUser,
       loginAdmin,
+      loginGoogle,
       signupUser,
       verifyEmail,
       bypassEmail,
