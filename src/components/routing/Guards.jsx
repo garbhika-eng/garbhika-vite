@@ -1,5 +1,6 @@
 import { useDispatch, useSelector } from 'react-redux'
 import { fetchMe } from '../../features/auth/authSlice.js'
+import { portalHostForPath } from './portalHosts.js'
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom'
 
 // Where a signed-in user belongs after login.
@@ -16,6 +17,14 @@ export function safeNext(value) {
     !/[\x00-\x1f]/.test(value)
     ? value
     : null
+}
+
+export function workspacePathFor(user, value) {
+  const home = homePathFor(user)
+  const next = safeNext(value)
+  const portal = portalHostForPath(home)
+  if (portal && (!next || portalHostForPath(next.split(/[?#]/, 1)[0]) !== portal)) return home
+  return next || home
 }
 
 function SessionCheck() {
@@ -95,7 +104,7 @@ export function GuestOnly({ children }) {
   if (user && !expertVerificationInProgress)
     return (
       <Navigate
-        to={safeNext(params.get('next')) || homePathFor(user)}
+        to={workspacePathFor(user, params.get('next'))}
         replace
       />
     )

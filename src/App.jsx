@@ -19,6 +19,7 @@ import {
   RequireAuth,
   GuestOnly,
 } from './components/routing/Guards.jsx'
+import { isPortalHost, portalRedirect } from './components/routing/portalHosts.js'
 import { fetchMe, syncSession, logout } from './features/auth/authSlice.js'
 
 import Home from './pages/Home.jsx'
@@ -60,7 +61,7 @@ function SessionWatcher() {
   const user = useSelector((state) => state.auth.user)
 
   useEffect(() => {
-    if (user) dispatch(fetchMe())
+    if (user || isPortalHost(window.location.hostname)) dispatch(fetchMe())
     // Only check once per page load; the user object is refreshed by fetchMe.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -143,7 +144,22 @@ function RouteLayout({ children }) {
   if(pathname.startsWith('/newsletter/')||pathname==='/join-as-expert')return <><UiNav/>{children}<UiFooter/></>
   return <>{children}</>
 }
+function PortalLocation({ children }) {
+  const location = useLocation()
+  const destination = portalRedirect(window.location.hostname, location)
+
+  useEffect(() => {
+    if (destination) window.location.replace(destination)
+  }, [destination])
+
+  return destination ? <p role="status">Opening your workspace…</p> : children
+}
+
 export default function App() {
+  return <PortalLocation><GarbhikaRoutes /></PortalLocation>
+}
+
+function GarbhikaRoutes() {
   const sessionUser = useSelector((state) => state.auth.user)
   const bookingOpen = useSelector((state) => state.booking.isModalOpen)
   return (

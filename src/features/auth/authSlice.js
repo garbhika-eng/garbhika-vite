@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import { get, post, setSessionToken } from '../../api/client.js'
 import { stopRealtime } from '../../care/realtime.js'
+import { isPortalHost } from '../../components/routing/portalHosts.js'
 const USER_KEY = 'garbhika_user'
 function stored() {
   try {
@@ -103,7 +104,7 @@ const slice = createSlice({
   name: 'auth',
   initialState: {
     user: initialUser,
-    checked: !initialUser,
+    checked: !initialUser && !isPortalHost(globalThis.location?.hostname),
     syncing: false,
     status: 'idle',
     error: null,
