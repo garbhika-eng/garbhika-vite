@@ -2,10 +2,11 @@ import { Component, Fragment, createRef } from 'react'
 import { UiTag, css, routeHref } from './runtime.jsx'
 import Footer from './Footer.jsx'
 import Navigation from './Navigation.jsx'
+import { MotherhoodJourney, MotherhoodServices, MotherhoodStory } from './MotherhoodSections.jsx'
 
 export default class Home extends Component {
   mainRef = createRef();
-  state = { p: 0, svc: 0, count: 0, w: typeof window !== 'undefined' ? window.innerWidth : 1280, h: typeof window !== 'undefined' ? window.innerHeight : 800 };
+  state = { p: 0, count: 0 };
   componentDidMount() {
     const q = s => Array.from(this.mainRef.current?.querySelectorAll(s) || []);
     const ease = 'cubic-bezier(.2,.7,.2,1)';
@@ -43,14 +44,14 @@ export default class Home extends Component {
         const j = this.mainRef.current?.querySelector('[data-v="journey"]');
         if (!j) return;
         const r = j.getBoundingClientRect();
-        const p = Math.min(1, Math.max(0, -r.top / (r.height - window.innerHeight)));
+        const distance = r.height - (j.firstElementChild?.offsetHeight || window.innerHeight);
+        const p = Math.min(1, Math.max(0, -r.top / Math.max(1, distance)));
         if (Math.abs(p - this.state.p) > 0.004) this.setState({ p });
       });
     };
     window.addEventListener('scroll', this.onScroll, { passive: true });
     this.onScroll();
-    this.onR = () => this.setState({ w: window.innerWidth, h: window.innerHeight });
-    window.addEventListener('resize', this.onR);
+    window.addEventListener('resize', this.onScroll);
 
     const stats = q('[data-v="stats"]')[0];
     if (stats && !this.reduceMotion.matches && 'IntersectionObserver' in window) {
@@ -67,7 +68,7 @@ export default class Home extends Component {
   componentWillUnmount() {
     (this.anims || []).forEach(a => a.cancel());
     window.removeEventListener('scroll', this.onScroll);
-    window.removeEventListener('resize', this.onR);
+    window.removeEventListener('resize', this.onScroll);
     if (this.io) this.io.disconnect();
     this.hero?.removeEventListener('pointermove', this.onMove);
     cancelAnimationFrame(this.raf);
@@ -78,14 +79,11 @@ export default class Home extends Component {
     const j = this.mainRef.current?.querySelector('[data-v="journey"]');
     if (!j) return;
     const targets = [0.02, 0.16, 0.43, 0.7, 0.86, 0.96];
-    const top = j.getBoundingClientRect().top + window.scrollY + targets[i] * (j.offsetHeight - window.innerHeight);
+    const top = j.getBoundingClientRect().top + window.scrollY + targets[i] * (j.offsetHeight - j.firstElementChild.offsetHeight);
     window.scrollTo({ top, behavior: this.reduceMotion.matches ? 'instant' : 'smooth' });
   }
   renderVals() {
-    const { p, svc, count, w, h } = this.state;
-    const stacked = w < 900;
-    const roomy = !stacked && h >= 700;
-    const basePx = Math.round(stacked ? Math.min(h * 0.3, 280, w * 0.8) : Math.min(h * (roomy ? 0.6 : 0.5), 560, w * 0.42));
+    const { p, count } = this.state;
     const S = 'Service.dc.html?s=';
     const stages = [
       { label: 'Preparation', title: 'Preparing for Pregnancy', body: 'Before pregnancy, some people choose to focus on preconception health, nutrition, lifestyle and overall wellbeing.', items: ['Preconception care', 'Pre-pregnancy nutrition', 'Healthy lifestyle habits'] },
@@ -95,20 +93,8 @@ export default class Home extends Component {
       { label: 'Birth preparation', title: 'Birth Preparation', body: 'Preparing for childbirth can involve learning about the birth process, discussing options with your healthcare team and preparing practically and emotionally.', items: ['Preparing for childbirth', 'Labour preparation', 'Birth classes'] },
       { label: 'Postpartum', title: 'Postpartum Recovery', body: 'The pregnancy journey continues after birth. Postpartum recovery can involve physical recovery, nutrition, emotional wellbeing and adapting to life with a newborn.', items: ['Postpartum recovery', 'Postpartum nutrition', 'New mother support'] },
     ];
-    const fruits = [[4, 'a poppy seed'], [8, 'a raspberry'], [12, 'a lime'], [16, 'an avocado'], [20, 'a banana'], [24, 'an ear of corn'], [28, 'an aubergine'], [32, 'a squash'], [36, 'a papaya'], [40, 'a watermelon']];
-    let idx, week = 0, j;
-    if (p < 0.08) idx = 0;
-    else if (p > 0.9) idx = 5;
-    else { week = Math.min(40, Math.max(1, 1 + Math.floor((p - 0.08) / 0.82 * 40))); idx = week <= 13 ? 1 : week <= 27 ? 2 : week <= 36 ? 3 : 4; }
-    const st = stages[idx];
-    const light = 'radial-gradient(circle at 35% 30%,#fff,#fed6ff 55%,#e9b5ed)';
-    if (idx === 0) j = { kicker: 'Before', big: '0', unit: 'Preparing body and mind', scale: 0.16, circle: '#efe5ee', ink: '#0f0014' };
-    else if (idx === 5) j = { kicker: 'The fourth trimester', big: '40+', unit: 'weeks, and beyond', scale: 1, circle: light, ink: '#0f0014' };
-    else {
-      const f = fruits.find(x => week <= x[0]); const sc = 0.2 + week / 40 * 0.78;
-      const dark = basePx * sc >= 320;
-      j = { kicker: 'Week', big: String(week), unit: 'Baby is about the size of ' + f[1], scale: sc, circle: dark ? 'radial-gradient(circle at 35% 30%,#7a4f80,#330d3b 60%,#0f0014)' : light, ink: dark ? '#fff7fd' : '#0f0014' };
-    }
+    const week = Math.min(40, Math.max(1, 1 + Math.floor((p - 0.08) / 0.82 * 40)));
+    const idx = p < 0.08 ? 0 : p >= 0.9 ? 5 : week <= 13 ? 1 : week <= 27 ? 2 : week <= 36 ? 3 : 4;
     const segs = [[0, 0.08], [0.08, 0.08 + 13 / 40 * 0.82], [0.08 + 13 / 40 * 0.82, 0.08 + 27 / 40 * 0.82], [0.08 + 27 / 40 * 0.82, 0.08 + 36 / 40 * 0.82], [0.08 + 36 / 40 * 0.82, 0.9], [0.9, 1]];
     const svcs = [
       { heading: 'Garbh Sanskar & Coaching', body: 'Explore traditional Garbh Sanskar practices through structured guidance designed to complement your pregnancy journey.', href: S + 'garbh-sanskar' },
@@ -119,14 +105,17 @@ export default class Home extends Component {
       { heading: 'Pregnancy Guidance', body: 'Get structured guidance and support as you navigate the different stages and questions that come with pregnancy.', href: S + 'pregnancy-guidance' },
     ];
     return {
-      j: { ...j, title: st.title, body: st.body, items: st.items, size: Math.round(basePx * j.scale) + 'px', base: basePx + 'px', textOrder: stacked ? 2 : 0, cols: stacked ? '1fr' : 'minmax(0,1fr) minmax(0,1fr)', roomy,
-        stages: stages.map((s, i) => { const [a, b] = segs[i]; const f = Math.min(1, Math.max(0, (p - a) / (b - a))); return { label: s.label, anchor: 'stage-' + i, current: i === idx, fill: (f * 100).toFixed(1) + '%', color: i === idx ? '#0f0014' : '#7f747d', go: e => { e.preventDefault(); this.scrollToStage(i); } }; }) },
-      services: svcs.map((service, index) => ({
-        ...service,
-        number: String(index + 1).padStart(2, '0'),
-        active: svc === index,
-        select: () => this.setState({ svc: index }),
-      })),
+      j: {
+        ...stages[idx],
+        stageIndex: idx,
+        caption: idx === 0 ? 'Before pregnancy' : idx === 5 ? 'Life with a newborn' : 'Week ' + week,
+        stages: stages.map((stage, index) => {
+          const [start, end] = segs[index];
+          const fill = Math.min(1, Math.max(0, (p - start) / (end - start)));
+          return { label: stage.label, current: index === idx, fill, go: () => this.scrollToStage(index) };
+        }),
+      },
+      services: svcs,
       stats: [
         { value: Math.round(12000 * count).toLocaleString('en-IN') + '+', label: 'Mothers Supported' },
         { value: Math.round(45 * count) + '+', label: 'Verified Experts' },
@@ -196,62 +185,8 @@ export default class Home extends Component {
             </UiTag>
           </UiTag>
 
-          <UiTag tag="section" className="home-journey" data-v="journey" style={css("position:relative;height:560vh;background:#fff7fd")}>
-            <UiTag tag="div" style={css("position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column")}>
-              <UiTag tag="div" style={css(`flex:1;min-height:0;width:100%;max-width:1280px;margin:0 auto;padding:92px 24px 16px;display:grid;grid-template-columns:${j.cols};gap:16px 48px;align-items:center;align-content:center`)}>
-                <UiTag tag="div" style={css(`display:flex;flex-direction:column;gap:14px;order:${j.textOrder}`)}>
-                  {j.roomy && <><UiTag tag="span" style={css("font-size:12px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#7a4f80")}>Holistic Pregnancy Support for Every Stage</UiTag></>}
-                  <UiTag tag="h2" style={css("margin:0;font-family:var(--garbhika-heading-font);font-weight:500;font-size:clamp(26px,min(4.6vw,6.4vh),64px);line-height:1.06;letter-spacing:-0.03em;color:#0f0014;text-wrap:balance")}>{j.title}</UiTag>
-                  <UiTag tag="p" style={css("margin:0;max-width:520px;font-size:clamp(14px,min(1.4vw,2.2vh),18px);line-height:1.6;color:#4d444c")}>{j.body}</UiTag>
-                  {j.roomy && <>
-                    <UiTag tag="div" style={css("display:flex;flex-wrap:wrap;gap:8px")}>
-                      {j.items.map((it, index) => <Fragment key={index}><UiTag tag="span" style={css("padding:8px 14px;border-radius:999px;background:#faf1fa;border:1px solid #efe5ee;font-size:13px;color:#1e1a20")}>{it}</UiTag></Fragment>)}
-                    </UiTag>
-                  </>}
-                </UiTag>
-                <UiTag tag="div" style={css(`position:relative;display:grid;place-items:center;height:${j.base}`)}>
-                  <UiTag tag="div" style={css(`position:absolute;width:${j.base};aspect-ratio:1;border-radius:999px;border:1px dashed #d0c3cd`)}></UiTag>
-                  <UiTag tag="div" style={css(`position:absolute;width:${j.size};aspect-ratio:1;border-radius:999px;background:${j.circle};box-shadow:0 30px 90px rgba(51,13,59,0.28);transition:width .5s cubic-bezier(.2,.7,.2,1), background .6s ease`)}></UiTag>
-                  <UiTag tag="div" style={css(`position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;color:${j.ink}`)}>
-                    <UiTag tag="span" style={css("font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;opacity:0.8")}>{j.kicker}</UiTag>
-                    <UiTag tag="span" style={css("font-family:var(--garbhika-heading-font);font-size:clamp(44px,min(11vw,13vh),150px);line-height:0.9;letter-spacing:-0.04em;font-variant-numeric:tabular-nums")}>{j.big}</UiTag>
-                    <UiTag tag="span" style={css("font-size:14px;opacity:0.85")}>{j.unit}</UiTag>
-                  </UiTag>
-                </UiTag>
-              </UiTag>
-              <UiTag tag="div" style={css("width:100%;max-width:1280px;margin:0 auto;padding:0 24px 28px")}>
-                <UiTag tag="div" style={css("display:grid;grid-template-columns:repeat(6,1fr);gap:6px")}>
-                  {j.stages.map((s, index) => <Fragment key={index}>
-                    <UiTag tag="a" href={routeHref(`#${s.anchor}`)} onClick={s.go} aria-current={s.current ? "step" : undefined} style={css("display:flex;flex-direction:column;gap:8px;text-decoration:none")}>
-                      <UiTag tag="span" style={css("height:4px;border-radius:999px;background:#efe5ee;overflow:hidden")}><UiTag tag="span" style={css(`display:block;height:100%;width:${s.fill};background:#330d3b`)}></UiTag></UiTag>
-                      <UiTag tag="span" className="home-journey-stage-label" style={css(`font-size:12px;color:${s.color};white-space:nowrap;overflow:hidden;text-overflow:ellipsis`)}>{s.label}</UiTag>
-                    </UiTag>
-                  </Fragment>)}
-                </UiTag>
-              </UiTag>
-            </UiTag>
-          </UiTag>
-
-          <UiTag tag="section" className="home-services" aria-labelledby="home-services-title">
-            <UiTag tag="div" style={css("max-width:1280px;margin:0 auto;padding:0 24px")}>
-              <UiTag tag="div" className="home-services-heading">
-                <UiTag tag="h2" id="home-services-title">Our Pregnancy <UiTag tag="em" style={css("color:#e9b5ed")}>Wellness</UiTag> Services</UiTag>
-                <UiTag tag="a" href={routeHref("Services.dc.html")} style={css("display:inline-flex;align-items:center;gap:8px;flex:none;white-space:nowrap;padding:12px 22px;border-radius:999px;border:1px solid rgba(255,247,253,0.3);color:#fff7fd;font-size:14px;text-decoration:none")} hover={css("background:#fff7fd;color:#0f0014")}>All services <UiTag tag="span" className="material-symbols-outlined" style={css("font-size:16px")}>arrow_forward</UiTag></UiTag>
-              </UiTag>
-              <UiTag tag="div" style={css("border-bottom:1px solid rgba(255,247,253,0.14)")}>
-                {services.map(service => (
-                  <UiTag tag="a" key={service.href} href={routeHref(service.href)} onMouseEnter={service.select} onFocus={service.select} className={`home-service-row${service.active ? ' is-active' : ''}`}>
-                    <UiTag tag="span" className="home-service-number" aria-hidden="true">{service.number}</UiTag>
-                    <UiTag tag="span" className="home-service-copy">
-                      <UiTag tag="span" className="home-service-name">{service.heading}</UiTag>
-                      <UiTag tag="span" className="home-service-description">{service.body}</UiTag>
-                    </UiTag>
-                    <UiTag tag="span" className="home-service-arrow" aria-hidden="true"><UiTag tag="span" className="material-symbols-outlined">arrow_forward</UiTag></UiTag>
-                  </UiTag>
-                ))}
-              </UiTag>
-            </UiTag>
-          </UiTag>
+          <MotherhoodJourney journey={j} />
+          <MotherhoodServices services={services} />
 
           <UiTag tag="section" data-v="stats" className="home-stats">
             <UiTag tag="div" className="home-stats-grid">
@@ -264,20 +199,7 @@ export default class Home extends Component {
             </UiTag>
           </UiTag>
 
-          <UiTag tag="section" style={css("background:#fff7fd;padding:clamp(80px,10vw,140px) 0")}>
-            <UiTag tag="div" style={css("max-width:1280px;margin:0 auto;padding:0 24px")}>
-              <UiTag tag="span" style={css("display:block;margin-bottom:28px;font-size:12px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#7a4f80")}>Why Garbhika?</UiTag>
-              <UiTag tag="blockquote" data-v="quote" style={css("margin:0 0 72px;font-family:var(--garbhika-heading-font);font-weight:400;font-style:italic;font-size:clamp(34px,5.4vw,80px);line-height:1.08;letter-spacing:-0.03em;color:#0f0014;text-wrap:balance")}>“Garbhika gave me a village I didn’t know I was missing during my first pregnancy.”<UiTag tag="span" style={css("display:block;margin-top:24px;font-family:var(--garbhika-body-font);font-style:normal;font-size:15px;letter-spacing:0;color:#4d444c")}>— Kavya R., First-time mother</UiTag></UiTag>
-              <UiTag tag="div" style={css("display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0")}>
-                {diffs.map((d, index) => <Fragment key={index}>
-                  <UiTag tag="div" style={css("display:flex;flex-direction:column;gap:18px;padding:28px 28px 32px 0;border-top:1px solid #d0c3cd")}>
-                    <UiTag tag="span" style={css("display:grid;place-items:center;width:52px;height:52px;border-radius:999px;background:#0f0014;color:#e9b5ed")}><UiTag tag="span" className="material-symbols-outlined">{d.icon}</UiTag></UiTag>
-                    <UiTag tag="span" style={css("font-size:18px;line-height:1.5;color:#1e1a20")}>{d.t}</UiTag>
-                  </UiTag>
-                </Fragment>)}
-              </UiTag>
-            </UiTag>
-          </UiTag>
+          <MotherhoodStory benefits={diffs} />
 
           <UiTag tag="section" style={css("background:#faf1fa;padding:clamp(80px,10vw,120px) 0;border-top:1px solid #efe5ee")}>
             <UiTag tag="div" style={css("max-width:1280px;margin:0 auto;padding:0 24px")}>

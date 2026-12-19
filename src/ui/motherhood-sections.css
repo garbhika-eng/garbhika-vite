@@ -1,0 +1,289 @@
+.reference-home :is(.motherhood-journey, .motherhood-services, .motherhood-story) {
+  --motherhood-ink: #29182b;
+  --motherhood-muted: #624d60;
+  --motherhood-width: min(100% - 48px, 1280px);
+  color: var(--motherhood-ink);
+}
+
+.motherhood-wrap, .motherhood-journey-grid, .motherhood-stages {
+  width: var(--motherhood-width);
+  margin-inline: auto;
+}
+
+.motherhood-journey {
+  position: relative;
+  min-height: 405svh;
+  background: radial-gradient(ellipse at 80% 40%, #f8ded7, transparent 57%), #fff8f5;
+}
+
+.motherhood-sticky {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  padding: max(100px, 10svh) 0 clamp(20px, 4svh, 44px);
+}
+
+.motherhood-journey-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 6vw, 100px);
+  align-items: center;
+  padding-block: 16px 26px;
+}
+
+.reference-home .motherhood-kicker {
+  margin: 0;
+  color: #755067;
+  font-size: .78rem;
+  font-weight: 750;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.motherhood-journey-copy h2, .motherhood-services h2 {
+  margin: .25em 0 .36em;
+  font-family: var(--garbhika-heading-font, inherit);
+  font-size: clamp(2.25rem, 5vw, 4.8rem);
+  font-weight: 500;
+  line-height: 1.03;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+
+.motherhood-journey-copy > p:not(.motherhood-kicker) {
+  max-width: 48ch;
+  margin: 0;
+  color: var(--motherhood-muted);
+  font-size: clamp(.95rem, 1.5vw, 1.2rem);
+  line-height: 1.55;
+}
+
+.motherhood-journey-copy ul, .motherhood-benefits {
+  padding: 0;
+  list-style: none;
+}
+
+.motherhood-journey-copy ul {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 22px 0 0;
+}
+
+.motherhood-journey-copy li {
+  border: 1px solid #ebcfcf;
+  border-radius: 100px;
+  background: #fff8f4;
+  padding: 7px 13px;
+  font-size: .81rem;
+}
+
+.motherhood-figure {
+  position: relative;
+  width: min(100%, 51svh, 530px);
+  margin: 0 auto;
+}
+
+.motherhood-womb, .motherhood-story-photo {
+  background-color: #c98f84;
+}
+
+.motherhood-womb {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border: 1px solid #ffffffaa;
+  border-radius: 50%;
+  box-shadow: 0 25px 65px #76465833;
+}
+
+.motherhood-womb > div, .motherhood-story-photo {
+  background-image: url('/garbhika-home/motherhood-stages.webp');
+  background-size: 300% 200%;
+  background-repeat: no-repeat;
+}
+
+.motherhood-womb > div {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+
+.motherhood-womb > .is-current { opacity: 1; }
+
+.motherhood-figure figcaption {
+  margin: 12px 8px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--motherhood-muted);
+  font-size: .79rem;
+}
+
+.motherhood-figure figcaption span:first-child { font-weight: 750; }
+
+.motherhood-stages {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.motherhood-stages button {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 5px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--motherhood-muted);
+  text-align: left;
+  font: inherit;
+  font-size: .8rem;
+  cursor: pointer;
+}
+
+.motherhood-stages button[aria-current] { color: #61254c; font-weight: 750; }
+.motherhood-stage-track { display: block; height: 4px; background: #ead1d1; border-radius: 50px; overflow: hidden; }
+.motherhood-stage-track span { display: block; height: 100%; background: #8d4567; }
+
+.motherhood-services {
+  padding-block: clamp(58px, 9vw, 126px);
+  background: #26162b;
+}
+
+.motherhood-services-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+  color: #fff8f5;
+}
+
+.motherhood-services-heading h2 { margin: 0; }
+
+.reference-home .motherhood-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  border: 1px solid currentColor;
+  border-radius: 100px;
+  padding: 10px 16px;
+  color: inherit;
+  text-decoration: none;
+  font-size: .9rem;
+}
+
+.motherhood-pill .material-symbols-outlined { font-size: 18px; }
+.motherhood-service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+
+.reference-home .motherhood-service-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #fff7f5;
+  color: var(--motherhood-ink);
+  text-decoration: none;
+  transition: transform .25s ease;
+}
+
+.motherhood-service-card:hover { transform: translateY(-4px); }
+.motherhood-card-art { position: relative; height: clamp(110px, 14vw, 204px); display: grid; place-items: center; background: #edc3cd; }
+.motherhood-card-art img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+.motherhood-card-art > span { z-index: 1; display: grid; place-items: center; border: 1px solid #fff9; background: #fff8f2e6; color: #6a3458; border-radius: 50%; width: 66px; aspect-ratio: 1; }
+.motherhood-card-art:has(img) > span { position: absolute; bottom: 12px; left: 14px; width: 44px; }
+.motherhood-card-art .material-symbols-outlined { font-size: 30px; }
+.motherhood-card-art:has(img) .material-symbols-outlined { font-size: 22px; }
+.motherhood-card-art.rose { background: radial-gradient(ellipse at 70% 70%, #e5a9b8, #f6d2cb 70%); }
+.motherhood-card-art.lavender { background: radial-gradient(ellipse at 15% 70%, #ba9dc5, #e6d2e8 70%); }
+.motherhood-card-art.peach { background: radial-gradient(ellipse at 75% 40%, #e2a78d, #f9ddc5 70%); }
+.motherhood-card-copy { display: flex; flex: 1; flex-direction: column; gap: 9px; padding: clamp(16px, 2vw, 26px); }
+.motherhood-card-copy h3 { font-family: var(--garbhika-heading-font, inherit); margin: 0; font-size: clamp(1.15rem, 2.25vw, 1.75rem); line-height: 1.12; }
+.motherhood-card-copy p { margin: 0; color: var(--motherhood-muted); font-size: .92rem; line-height: 1.5; }
+.motherhood-card-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 7px; margin-top: auto; color: #72385f; font-size: .86rem; font-weight: 750; }
+
+.motherhood-story { padding-block: clamp(52px, 9vw, 122px); background: #fff8f4; }
+.motherhood-story-feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: 30px; overflow: hidden; background: #f3dedf; }
+.motherhood-story-photo { aspect-ratio: 1; background-position: 100% 100%; }
+.motherhood-story-copy { padding: clamp(24px, 5vw, 72px); display: flex; flex-direction: column; justify-content: center; align-items: start; gap: 24px; }
+.motherhood-story-copy figure { margin: 0; }
+.motherhood-story-copy blockquote { margin: 0; font-family: var(--garbhika-heading-font, inherit); font-size: clamp(1.6rem, 3.4vw, 3.65rem); line-height: 1.15; letter-spacing: -.035em; text-wrap: balance; }
+.motherhood-story-copy figcaption { margin-top: 14px; color: var(--motherhood-muted); font-size: .91rem; }
+.motherhood-benefits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; }
+.motherhood-benefits li { display: flex; align-items: flex-start; gap: 10px; padding: 17px; border: 1px solid #f0d8d5; border-radius: 18px; color: var(--motherhood-muted); line-height: 1.45; font-size: .88rem; }
+.motherhood-benefits .material-symbols-outlined { color: #8d4567; font-size: 22px; }
+.reference-home :is(.motherhood-stages button,.motherhood-pill,.motherhood-service-card):focus-visible { outline: 3px solid #bb6595; outline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .reference-home :is(.motherhood-journey, .motherhood-services, .motherhood-story) { --motherhood-width: min(100% - 32px, 580px); }
+  .motherhood-sticky { padding-top: 77px; padding-bottom: 14px; }
+  .motherhood-journey-grid { grid-template-columns: 1fr; gap: 12px; padding-block: 10px 14px; }
+  .motherhood-figure { order: -1; width: min(100%, 32svh, 265px); }
+  .motherhood-figure figcaption { margin-top: 6px; font-size: .71rem; }
+  .motherhood-journey-copy h2 { margin: .2em 0 .28em; font-size: clamp(1.65rem, 6vw, 2.7rem); }
+  .motherhood-journey-copy ul { display: none; }
+  .motherhood-stages { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 7px; }
+  .motherhood-stages button { font-size: .72rem; gap: 4px; min-height: 37px; }
+  .motherhood-service-grid, .motherhood-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .motherhood-story-feature { grid-template-columns: 1fr; }
+  .motherhood-story-copy { gap: 16px; }
+}
+
+@media (max-width: 430px) {
+  .motherhood-service-grid { grid-template-columns: 1fr; }
+  .motherhood-card-art { height: 140px; }
+  .motherhood-benefits li { padding: 12px; }
+}
+
+@media (max-height: 560px) {
+  .motherhood-figure { width: min(100%, 24svh, 180px); }
+  .motherhood-sticky { padding-top: 68px; }
+  .motherhood-journey-copy ul { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motherhood-womb > div, .motherhood-service-card { transition: none; }
+}
+
+.motherhood-womb::after {
+  content: '';
+  position: absolute;
+  inset: 3%;
+  border: 1px solid #fff9;
+  border-radius: inherit;
+  box-shadow: inset 0 0 36px #fff2;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motherhood-womb > div {
+    transform: scale(1.045);
+    transition: opacity 550ms ease, transform 950ms cubic-bezier(.19, .85, .34, 1);
+  }
+
+  .motherhood-womb > .is-current { transform: scale(1); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .motherhood-service-card, .motherhood-story-feature, .motherhood-benefits li {
+      animation: motherhood-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
+
+@keyframes motherhood-enter {
+  from { opacity: .55; translate: 0 20px; }
+  to { opacity: 1; translate: 0 0; }
+}
