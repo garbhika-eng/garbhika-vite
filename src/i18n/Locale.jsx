@@ -24,13 +24,13 @@ export function LocaleProvider({children}){
  return <Context.Provider value={value}>{children}<LanguageControl floating/></Context.Provider>
 }
 export const useLocale=()=>useContext(Context)
-export function LanguageControl({ floating = false, placement }){
+export function LanguageControl({ floating = false }){
  const {locale,t,error,change}=useLocale()
  const [open,setOpen]=useState(false)
  const panelId=useId()
  const selectId=useId()
  return (
-  <div className={floating ? 'language-control language-control-floating' : placement === 'footer' ? 'language-control language-control-footer' : 'language-control workspace-language'} translate="no">
+  <div className={floating ? 'language-control language-control-floating' : 'language-control workspace-language'} translate="no">
    <button type="button" aria-expanded={open} aria-controls={panelId} onClick={()=>setOpen(v=>!v)}>
     {!floating && <span className="material-symbols-outlined" aria-hidden="true">translate</span>}
     {t('Language')} · {languages.find(l=>l.code===locale)?.native}

@@ -17,7 +17,20 @@ export default class Home extends Component {
     const go = (el, kf, o) => { if (!this.reduceMotion.matches && el?.animate) this.anims.push(el.animate(kf, o)); };
     q('[data-w]').forEach((el, i) => go(el, [{ opacity: 0, translate: '0 0.5em', rotate: '6deg', filter: 'blur(8px)' }, { opacity: 1, translate: '0 0', rotate: '0deg', filter: 'blur(0)' }], { duration: 1000, delay: 150 + i * 90, easing: ease, fill: 'backwards' }));
     q('[data-rise]').forEach((el, i) => go(el, [{ opacity: 0, translate: '0 24px' }, { opacity: 1, translate: '0 0' }], { duration: 900, delay: i === 0 ? 60 : 900 + i * 140, easing: ease, fill: 'backwards' }));
+    go(q('[data-v="core"]')[0], [{ opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1 }], { duration: 1400, delay: 200, easing: ease, fill: 'backwards' });
+    q('[data-v="ring"]').forEach((el, i) => {
+      go(el, [{ opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1 }], { duration: 1400, delay: 100 + i * 140, easing: ease, fill: 'backwards' });
+      go(el, [{ scale: 1 }, { scale: 1.04 + i * 0.02 }], { duration: 3800 + i * 900, delay: 1600, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out', composite: 'add' });
+    });
+    const orbit = q('[data-v="orbit"]')[0];
+    go(orbit, [{ opacity: 0, rotate: '-60deg' }, { opacity: 1, rotate: '0deg' }], { duration: 1600, delay: 500, easing: ease, fill: 'backwards' });
+    go(orbit, [{ rotate: '0deg' }, { rotate: '360deg' }], { duration: 70000, delay: 2100, iterations: Infinity, composite: 'add' });
+    q('[data-v="chip"]').forEach(el => {
+      go(el, [{ rotate: '60deg' }, { rotate: '0deg' }], { duration: 1600, delay: 500, easing: ease, fill: 'backwards' });
+      go(el, [{ rotate: '0deg' }, { rotate: '-360deg' }], { duration: 70000, delay: 2100, iterations: Infinity, composite: 'add' });
+    });
     go(q('[data-v="pulse"]')[0], [{ scale: 1, opacity: 1 }, { scale: 1.8, opacity: 0.4 }], { duration: 1200, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
+    go(q('[data-v="marquee"]')[0], [{ translate: '0 0' }, { translate: '-50% 0' }], { duration: 40000, iterations: Infinity });
 
     const hero = q('[data-v="hero"]')[0], light = q('[data-v="light"]')[0];
     this.onMove = e => { if (!hero || !light) return; const r = hero.getBoundingClientRect(); light.style.setProperty('--x', ((e.clientX - r.left) / r.width * 100) + '%'); light.style.setProperty('--y', ((e.clientY - r.top) / r.height * 100) + '%'); };
@@ -148,7 +161,26 @@ export default class Home extends Component {
               </UiTag>
 
               <UiTag tag="div" className="home-hero-visual">
-                <img src="/garbhika-home/expecting-mother.jpg" alt="Expecting mother holding her belly in warm natural light" fetchPriority="high" />
+                <UiTag tag="div" data-v="ring" style={css("position:absolute;inset:0;border-radius:999px;border:1px solid rgba(255,247,253,0.14)")}></UiTag>
+                <UiTag tag="div" data-v="ring" style={css("position:absolute;inset:12%;border-radius:999px;border:1px dashed rgba(233,181,237,0.3)")}></UiTag>
+                <UiTag tag="div" data-v="ring" style={css("position:absolute;inset:24%;border-radius:999px;background:radial-gradient(circle,rgba(233,181,237,0.28),transparent 70%)")}></UiTag>
+                <UiTag tag="div" data-v="core" style={css("position:absolute;inset:27%;border-radius:999px;overflow:hidden;border:4px solid rgba(255,247,253,0.9);box-shadow:0 0 80px rgba(233,181,237,0.35)")}>
+                  <UiTag tag="img" alt="A serene South Asian mother-to-be gently holding her belly, bathed in warm natural light." src="/garbhika-home/expecting-mother.jpg" style={css("width:100%;height:100%;object-fit:cover;display:block")} />
+                </UiTag>
+                <UiTag tag="div" className="home-orbit" data-v="orbit" style={css("position:absolute;inset:6%")}>
+                  <UiTag tag="a" href={routeHref("Service.dc.html?s=garbh-sanskar")} style={css("position:absolute;left:50%;top:0;transform:translate(-50%,-50%);text-decoration:none")}><UiTag tag="span" data-v="chip" style={css("display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#fff7fd;color:#0f0014;font-size:14px;font-weight:500;white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,0.3)")}><UiTag tag="span" className="material-symbols-outlined" style={css("font-size:19px;color:#7a4f80")}>auto_awesome</UiTag>Garbh Sanskar</UiTag></UiTag>
+                  <UiTag tag="a" href={routeHref("Service.dc.html?s=pregnancy-yoga")} style={css("position:absolute;left:93.3%;top:25%;transform:translate(-50%,-50%);text-decoration:none")}><UiTag tag="span" data-v="chip" style={css("display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#fff7fd;color:#0f0014;font-size:14px;font-weight:500;white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,0.3)")}><UiTag tag="span" className="material-symbols-outlined" style={css("font-size:19px;color:#7a4f80")}>self_improvement</UiTag>Yoga</UiTag></UiTag>
+                  <UiTag tag="a" href={routeHref("Service.dc.html?s=pregnancy-nutrition")} style={css("position:absolute;left:93.3%;top:75%;transform:translate(-50%,-50%);text-decoration:none")}><UiTag tag="span" data-v="chip" style={css("display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#fff7fd;color:#0f0014;font-size:14px;font-weight:500;white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,0.3)")}><UiTag tag="span" className="material-symbols-outlined" style={css("font-size:19px;color:#7a4f80")}>restaurant</UiTag>Nutrition</UiTag></UiTag>
+                  <UiTag tag="a" href={routeHref("Service.dc.html?s=psychological-support")} style={css("position:absolute;left:50%;top:100%;transform:translate(-50%,-50%);text-decoration:none")}><UiTag tag="span" data-v="chip" style={css("display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#fff7fd;color:#0f0014;font-size:14px;font-weight:500;white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,0.3)")}><UiTag tag="span" className="material-symbols-outlined" style={css("font-size:19px;color:#7a4f80")}>psychology</UiTag>Psychologist</UiTag></UiTag>
+                  <UiTag tag="a" href={routeHref("Service.dc.html?s=mental-wellness")} style={css("position:absolute;left:6.7%;top:75%;transform:translate(-50%,-50%);text-decoration:none")}><UiTag tag="span" data-v="chip" style={css("display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#fff7fd;color:#0f0014;font-size:14px;font-weight:500;white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,0.3)")}><UiTag tag="span" className="material-symbols-outlined" style={css("font-size:19px;color:#7a4f80")}>spa</UiTag>Wellness</UiTag></UiTag>
+                  <UiTag tag="a" href={routeHref("Community.dc.html")} style={css("position:absolute;left:6.7%;top:25%;transform:translate(-50%,-50%);text-decoration:none")}><UiTag tag="span" data-v="chip" style={css("display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#fff7fd;color:#0f0014;font-size:14px;font-weight:500;white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,0.3)")}><UiTag tag="span" className="material-symbols-outlined" style={css("font-size:19px;color:#7a4f80")}>forum</UiTag>Community</UiTag></UiTag>
+                </UiTag>
+              </UiTag>
+            </UiTag>
+            <UiTag tag="div" className="home-hero-ticker">
+              <UiTag tag="div" aria-hidden="true" data-v="marquee" style={css("display:flex;width:max-content;gap:40px;font-family:var(--garbhika-heading-font);font-style:italic;font-size:clamp(15px,1.6vw,22px);color:rgba(255,247,253,0.55);white-space:nowrap")}>
+                <UiTag tag="span">Garbh Sanskar</UiTag><UiTag tag="span" style={css("color:#e9b5ed")}>✦</UiTag><UiTag tag="span">Pregnancy Yoga</UiTag><UiTag tag="span" style={css("color:#e9b5ed")}>✦</UiTag><UiTag tag="span">Pregnancy Nutrition</UiTag><UiTag tag="span" style={css("color:#e9b5ed")}>✦</UiTag><UiTag tag="span">Psychological Support</UiTag><UiTag tag="span" style={css("color:#e9b5ed")}>✦</UiTag><UiTag tag="span">Mental Wellness</UiTag><UiTag tag="span" style={css("color:#e9b5ed")}>✦</UiTag><UiTag tag="span">Pregnancy Guidance</UiTag><UiTag tag="span" style={css("color:#e9b5ed")}>✦</UiTag>
+                <UiTag tag="span">Garbh Sanskar</UiTag><UiTag tag="span" style={css("color:#e9b5ed")}>✦</UiTag><UiTag tag="span">Pregnancy Yoga</UiTag><UiTag tag="span" style={css("color:#e9b5ed")}>✦</UiTag><UiTag tag="span">Pregnancy Nutrition</UiTag><UiTag tag="span" style={css("color:#e9b5ed")}>✦</UiTag><UiTag tag="span">Psychological Support</UiTag><UiTag tag="span" style={css("color:#e9b5ed")}>✦</UiTag><UiTag tag="span">Mental Wellness</UiTag><UiTag tag="span" style={css("color:#e9b5ed")}>✦</UiTag><UiTag tag="span">Pregnancy Guidance</UiTag><UiTag tag="span" style={css("color:#e9b5ed")}>✦</UiTag>
               </UiTag>
             </UiTag>
           </UiTag>

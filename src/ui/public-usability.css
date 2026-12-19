@@ -33,15 +33,6 @@
 }
 .zip-Navigation .site-nav-book:hover { background: var(--site-action) !important; }
 
-.reference-home .home-hero-visual {
-  width: min(100%, 440px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 3px solid #fed6ff80;
-  box-shadow: 0 18px 55px #0005;
-}
-.home-hero-visual img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .reference-home .home-journey-cta {
   padding: clamp(32px, 6vw, 78px) 24px;
   background: linear-gradient(#41243e, #30192f);
@@ -90,43 +81,6 @@
 }
 .public-editorial a.editorial-link.is-primary[href="/book-consultation/"]:hover { background: var(--site-action-hover); }
 
-.site-footer { background: #30192f; color: #fff7fb; font-size: var(--site-small); padding: clamp(30px, 6vw, 70px) 0 24px; }
-.site-footer-inner { width: min(100% - 36px, 1280px); margin-inline: auto; }
-.site-footer :is(h2,h3,p,ul) { margin: 0; }
-.site-footer h2 { font-size: var(--site-heading); line-height: 1.15; }
-.site-footer h3 { font-size: var(--site-body); margin-bottom: 7px; }
-.site-footer p { line-height: 1.55; }
-.site-footer a { color: inherit; text-underline-offset: 3px; }
-.site-footer a:focus-visible, .site-footer button:focus-visible { outline: 3px solid #fff6bf; outline-offset: 3px; }
-.site-newsletter { border: 1px solid #9d7092; background: #42253f; border-radius: var(--site-radius-feature); padding: clamp(18px, 4vw, 37px); display: grid; gap: 20px; grid-template-columns: minmax(0,1fr) minmax(0,.95fr); align-items: center; }
-.site-newsletter h2 + p { margin-top: 8px; }
-.site-newsletter form { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
-.site-newsletter-field { flex: 1 1 170px; min-width: 0; }
-.site-newsletter-field label { display: block; margin-bottom: 5px; font-weight: 700; }
-.site-newsletter-field input { display: block; width: 100%; min-height: 44px; border-radius: var(--site-radius-control); border: 1px solid #e7cade; color: var(--site-ink); background: #fff9f5; padding: 9px 12px; font: inherit; }
-.site-newsletter-field input::placeholder { color: #665362; }
-.site-newsletter-field [role=alert] { margin-top: 5px; color: #ffd4cb; }
-.site-footer .site-book-action { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 15px; border-radius: var(--site-radius-control); border: 1px solid transparent; color: var(--site-ink); background: var(--site-action); font: inherit; font-weight: 750; text-decoration: none; cursor: pointer; }
-.site-footer .site-book-action:hover { background: var(--site-action-hover); }
-.site-footer-links { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,3fr); gap: 24px; padding-block: 27px; }
-.site-footer-brand { display: grid; justify-items: start; align-content: start; gap: 11px; }
-.site-footer-brand h2 { font-size: 1.45rem; }
-.site-footer-groups { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,108px),1fr)); gap: 16px; }
-.site-footer-groups ul { list-style: none; padding: 0; }
-.site-footer-groups li a { display: inline-flex; align-items: center; padding-block: 6px; min-height: 36px; text-decoration: none; }
-.site-footer-groups li a:hover { text-decoration: underline; }
-.site-footer-fineprint { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-top: 16px; border-top: 1px solid #9d7092; }
-.site-footer-fineprint nav { display: flex; flex-wrap: wrap; gap: 6px 15px; }
-.site-footer-fineprint nav a { display: inline-flex; align-items: center; min-height: 36px; white-space: nowrap; }
-body:has(.site-footer) .language-control-floating { display: none; }
-.site-footer .language-control-footer { position: relative; inset: auto; z-index: auto; }
-.site-footer .language-control-footer > button { border-radius: var(--site-radius-control); background: transparent; }
-.site-footer .language-control-footer section { inset: auto auto calc(100% + 8px) 0; z-index: 2; }
-@media (max-width: 760px) {
-  .reference-home .home-hero-visual { width: min(69%, 260px); }
-  .site-newsletter, .site-footer-links { grid-template-columns: 1fr; }
-  .site-footer-fineprint { flex-direction: column; align-items: flex-start; }
-}
 @media (max-width: 420px) {
   .zip-Navigation .site-nav-account { padding-inline: 4px; gap: 3px; }
   .zip-Navigation .site-nav-account .material-symbols-outlined { font-size: 17px; }
