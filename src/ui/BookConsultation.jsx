@@ -1,3 +1,4 @@
+import PublicPageSections from './PublicPageSections.jsx'
 import React from 'react'
 import { CompleteProfileNotice, needsMotherProfile } from '../care/bookingProfile.jsx'
 import { UiTag, UiHead, css, invoke, connectPage } from './runtime.jsx'
@@ -108,7 +109,7 @@ class Connected extends Component {
             <p className="zip-consultation-footnote">Check the expert, appointment, fee and payment status before you confirm.</p>
           </form>}
         </section>
-      </main>
+      <PublicPageSections /></main>
       <Footer />
       <BridgeStatus logic={this} />
     </div>

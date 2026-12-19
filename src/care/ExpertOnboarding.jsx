@@ -1,3 +1,4 @@
+import PublicPageSections from '../ui/PublicPageSections.jsx'
 import {useEffect,useRef,useState} from 'react'
 import {useSelector} from 'react-redux'
 import {Link,useLocation,useNavigate} from 'react-router-dom'
@@ -37,7 +38,7 @@ export function ExpertApplication(){
    navigate('/verify-email',{state:result})
   }catch(e){setError(e.message||'Could not continue. Please try again.')}finally{setBusy(false)}
  }
- return <div className="care-root care-public expert-application-page"><Card title="Become a Garbhika expert" action={<span className="care-badge">Expert application</span>}>
+ return <main className="care-root care-public expert-application-page"><section aria-label="Expert application"><Card title="Become a Garbhika expert" action={<span className="care-badge">Expert application</span>}>
   <div className="expert-onboarding-intro"><p className="expert-onboarding-lead">Join a trusted network supporting women through pregnancy and postpartum care.</p><div className="expert-onboarding-steps" aria-label="Application steps"><span className="active"><b>1</b> Your details</span><i aria-hidden="true"></i><span><b>2</b> Documents</span><i aria-hidden="true"></i><span><b>3</b> Review</span></div></div>
   <div className="expert-onboarding-note"><span aria-hidden="true">ⓘ</span><p>All applicants upload identity proof and a relevant degree certificate. Each service you select has its own qualification document. Upload each document as a PDF, JPG or PNG file, up to 10 MB.</p></div>
   <p className="expert-onboarding-explainer">Your details create a private draft account. You will not appear to customers unless your application is approved and your profile, services and availability are ready.</p>
@@ -50,7 +51,7 @@ export function ExpertApplication(){
   </form>}
   {error&&<p role="alert" className="care-error">{error}</p>}
   {!user&&!saved&&<p>Already started? <Link to="/login">Sign in to continue your application</Link>.</p>}
- </Card></div>
+ </Card></section><PublicPageSections /></main>
 }
 
 const needsExpiry=k=>['registration','insurance'].includes(k)

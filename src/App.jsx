@@ -141,7 +141,7 @@ function RouteLayout({ children }) {
         {children}
       </div>
     )
-  if(pathname.startsWith('/newsletter/')||pathname==='/join-as-expert')return <><UiNav/>{children}<UiFooter/></>
+  if(pathname.startsWith('/newsletter/')||pathname.replace(/\/+$/, '')==='/join-as-expert')return <><UiNav/>{children}<UiFooter/></>
   return <>{children}</>
 }
 function PortalLocation({ children }) {

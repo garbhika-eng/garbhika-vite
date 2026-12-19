@@ -1,3 +1,4 @@
+import PublicPageSections from './PublicPageSections.jsx'
 import React from 'react'
 import { UiTag,UiHead,connectPage } from './runtime.jsx'
 import { adapt,mountBridge,updateBridge,unmountBridge } from './bridge.js'
@@ -81,7 +82,7 @@ class Connected extends Component {
         <span className="material-symbols-outlined" aria-hidden="true">info</span>
         Our support is complementary to clinical care and does not replace medical advice.
       </UiTag>
-    </main>
+    <PublicPageSections /></main>
     <Footer />
     <BridgeStatus logic={this} />
   </div>

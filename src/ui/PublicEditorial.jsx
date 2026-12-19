@@ -24,7 +24,7 @@ export function EditorialLink({ href, children, primary = false }) {
 export function EditorialLinks({ links }) {
   if (!links?.length) return null
   return <div className="editorial-links">
-    {links.map(link => <EditorialLink key={link.href} href={link.href}>{link.label}</EditorialLink>)}
+    {links.map(link => <EditorialLink key={link.href} href={link.href} primary={routeHref(link.href) === '/book-consultation/'}>{link.label}</EditorialLink>)}
   </div>
 }
 

@@ -1,3 +1,4 @@
+import PublicPageSections from './PublicPageSections.jsx'
 import React from 'react'
 import { UiTag,UiHead,connectPage } from './runtime.jsx'
 import { adapt,mountBridge,updateBridge,unmountBridge } from './bridge.js'
@@ -35,7 +36,7 @@ class Connected extends Component {
         <UiTag tag="p">Garbhika brings together pregnancy care and wellness services designed to support different aspects of your pregnancy journey.</UiTag>
       </EditorialHero>
       <EditorialServiceGrid cards={cards} />
-      <EditorialCta heading="Find the Right Support for Your Journey">
+      <PublicPageSections /><EditorialCta heading="Find the Right Support for Your Journey">
         Your needs can change throughout pregnancy. Explore your <UiTag tag="a" href="/pregnancy-journey/">pregnancy journey</UiTag> or speak with our team about available options.
       </EditorialCta>
     </main>

@@ -1,33 +1,76 @@
 import React from 'react'
-import { UiTag,UiHead,css,routeHref,invoke,connectPage } from './runtime.jsx'
-import { adapt,mountBridge,updateBridge,unmountBridge,captureField } from './bridge.js'
-class Component extends React.Component {
-  state = { email: '', err: '', done: false };
-  renderVals() {
-    return {
-      email: this.state.email, err: this.state.err, done: this.state.done, notDone: !this.state.done,
-      year: new Date().getFullYear(),
-      setEmail: e => this.setState({ email: e.target.value }),
-      submit: e => {
-        e.preventDefault();
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.state.email)) return this.setState({ err: 'Please enter a valid email address.' });
-        this.setState({ err: '', done: true, email: '' });
-      },
-      columns: [
-        { heading: 'Explore', links: [{ label: 'About Us', href: 'About.dc.html' }, { label: 'Services', href: 'Services.dc.html' }, { label: 'Pregnancy Journey', href: 'Journey.dc.html' }, { label: 'Community', href: 'Community.dc.html' }, { label: 'Our Experts', href: 'Experts.dc.html' }] },
-        { heading: 'Resources', links: [{ label: 'Articles & Guides', href: 'Resources.dc.html' }, { label: 'Success Stories', href: 'Stories.dc.html' }, { label: 'FAQs', href: 'FAQs.dc.html' }, { label: 'Book a Consultation', href: 'Book.dc.html' }] },
-        { heading: 'Company', links: [{ label: 'Founder', href: 'Experts.dc.html#founder' }, { label: 'Contact Us', href: 'Contact.dc.html' }, { label: 'Become an Expert', href: '/join-as-expert' }, { label: 'Log In', href: 'Login.dc.html' }, { label: 'Sign Up', href: 'Login.dc.html?mode=signup' }] },
-        { heading: 'Legal', links: [{ label: 'Privacy Policy', href: 'Legal.dc.html?doc=privacy' }, { label: 'Terms of Service', href: 'Legal.dc.html?doc=terms' }] },
-      ],
-    };
+import { UiTag, routeHref, invoke, connectPage } from './runtime.jsx'
+import { adapt, mountBridge, unmountBridge } from './bridge.js'
+import { BridgeStatus } from './BridgeStatus.jsx'
+import { LanguageControl } from '../i18n/Locale.jsx'
+
+const columns = [
+  { heading: 'Explore', links: [['About Us', '/about-us/'], ['Services', '/services/'], ['Pregnancy Journey', '/pregnancy-journey/'], ['Our Experts', '/experts/']] },
+  { heading: 'Resources', links: [['Community', '/community/'], ['Articles & Guides', '/resources/'], ['Success Stories', '/success-stories/'], ['FAQs', '/faqs/']] },
+  { heading: 'Company', links: [['Founder', 'Experts.dc.html#founder'], ['Contact Us', '/contact-us/'], ['Become an Expert', '/join-as-expert']] },
+  { heading: 'Account', links: [['Log In', '/login'], ['Sign Up', '/signup']] },
+  { heading: 'Legal', links: [['Privacy Policy', '/privacy-policy/'], ['Terms of Service', '/terms-of-service/']] },
+]
+
+class Footer extends React.Component {
+  state = { email: '', err: '', done: false }
+
+  componentDidMount() { mountBridge(this, 'Footer') }
+
+  componentWillUnmount() { unmountBridge(this) }
+
+  render() {
+    const { email, err, done, _busy } = this.state
+    const { submit } = adapt(this, {}, 'Footer')
+    return <div className="zip-ui zip-Footer">
+      <footer className="site-footer">
+        <div className="site-footer-inner">
+          <section className="site-newsletter" aria-labelledby="site-newsletter-title">
+            <div>
+              <UiTag tag="h2" id="site-newsletter-title">Join the Sanctuary Newsletter</UiTag>
+              <UiTag tag="p">One thoughtful email a month with new resources, expert insights and community highlights.</UiTag>
+            </div>
+            {done ? <UiTag tag="p" role="status">You’re on the list — welcome to the sanctuary newsletter.</UiTag> :
+              <form onSubmit={event => invoke(this, submit, event)}>
+                <div className="site-newsletter-field">
+                  <UiTag tag="label" htmlFor="site-newsletter-email">Email address</UiTag>
+                  <UiTag tag="input" id="site-newsletter-email" type="email" autoComplete="email"
+                    placeholder="you@example.com" value={email} required
+                    aria-invalid={Boolean(err)} aria-describedby={err ? 'site-newsletter-error' : undefined}
+                    onChange={event => this.setState({ email: event.target.value, err: '' })} />
+                  {err && <UiTag tag="p" id="site-newsletter-error" role="alert">{err}</UiTag>}
+                </div>
+                <UiTag tag="button" type="submit" disabled={_busy} className="site-book-action">Subscribe</UiTag>
+              </form>}
+          </section>
+          <div className="site-footer-links">
+            <div className="site-footer-brand">
+              <UiTag tag="h2">Garbhika</UiTag>
+              <UiTag tag="p">Holistic care for the modern South Asian mother, from preparation through postpartum.</UiTag>
+              <UiTag tag="a" href="/book-consultation/" className="site-book-action">Book a Consultation</UiTag>
+              <LanguageControl placement="footer" />
+            </div>
+            <UiTag tag="nav" aria-label="Footer navigation" className="site-footer-groups">
+              {columns.map(column => <div key={column.heading}>
+                <UiTag tag="h3">{column.heading}</UiTag>
+                <ul>{column.links.map(([label, href]) =>
+                  <li key={href}><UiTag tag="a" href={routeHref(href)}>{label}</UiTag></li>)}</ul>
+              </div>)}
+            </UiTag>
+          </div>
+          <div className="site-footer-fineprint">
+            <UiTag tag="p">© {new Date().getFullYear()} Garbhika. All rights reserved. Our support is complementary to clinical care and does not replace medical advice.</UiTag>
+            <UiTag tag="nav" aria-label="Social and contact links">
+              <UiTag tag="a" href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</UiTag>
+              <UiTag tag="a" href="/community/">Community Forum</UiTag>
+              <UiTag tag="a" href="mailto:hello@garbhika.com">Email</UiTag>
+            </UiTag>
+          </div>
+        </div>
+      </footer>
+      <BridgeStatus logic={this} />
+    </div>
   }
 }
-class Connected extends Component {
- constructor(props){super(props);this.state=this.state||{}}
- componentDidMount(){super.componentDidMount?.();mountBridge(this,"Footer")}
- componentDidUpdate(prevProps,prevState){updateBridge(this,"Footer",prevProps,prevState)}
- componentWillUnmount(){unmountBridge(this);super.componentWillUnmount?.()}
- render(){const v=adapt(this,this.renderVals(),"Footer");return <div className="zip-ui zip-Footer"><><UiTag tag="footer" style={css("width:100%;padding-top:96px;background:#faf1fa;border-top:1px solid rgba(208,195,205,0.4);font-family:var(--garbhika-body-font)")}><UiTag tag="div" style={css("max-width:1200px;margin:0 auto;padding:0 24px")}><UiTag tag="div" style={css("display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px;padding:clamp(32px,5vw,56px);margin-bottom:64px;border-radius:32px;background:#0f0014;box-shadow:0 28px 80px rgba(15,0,20,0.18)")}><UiTag tag="div" style={css("flex:1 1 320px")}><UiTag tag="h3" style={css("margin:0 0 8px;font-family:var(--garbhika-heading-font);font-weight:500;font-size:32px;line-height:1.3;color:#fff7fd")}>{"Join the Sanctuary Newsletter"}</UiTag><UiTag tag="p" style={css("margin:0;max-width:440px;font-size:16px;line-height:1.6;color:rgba(255,247,253,0.8)")}>{"One thoughtful email a month — new resources, expert insights, and community highlights."}</UiTag></UiTag>{Boolean(v.done) && <><UiTag tag="p" style={css("margin:0;display:flex;align-items:center;gap:8px;color:#fff7fd;font-size:15px")}><UiTag tag="span" className={"material-symbols-outlined"}>{"check_circle"}</UiTag>{"You’re on the list — welcome to the sanctuary newsletter."}</UiTag></>}{Boolean(v.notDone) && <><UiTag tag="form" onSubmit={event => invoke(this, v.submit, event)} noValidate={true} style={css("display:flex;flex-wrap:wrap;gap:12px;flex:0 1 auto")}><UiTag tag="div" style={css("display:flex;flex-direction:column;gap:6px")}><UiTag tag="input" type={"email"} value={v.email} onChange={event => invoke(this, v.setEmail, event)} placeholder={"you@example.com"} aria-label={"Email address"} style={css("width:260px;max-width:100%;padding:14px 20px;border-radius:999px;border:1px solid rgba(255,247,253,0.3);background:rgba(255,247,253,0.1);color:#fff7fd;font:inherit;font-size:16px;outline:none")}/>{Boolean(v.err) && <><UiTag tag="span" style={css("padding-left:8px;font-size:13px;color:#ffdad6")}>{v.err}</UiTag></>}</UiTag><UiTag tag="button" type={"submit"} style={css("align-self:flex-start;padding:14px 24px;border:0;border-radius:999px;background:#fff7fd;color:#0f0014;font:inherit;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap")} hover={css("background:#fed6ff")}>{"Subscribe"}</UiTag></UiTag></>}</UiTag><UiTag tag="div" style={css("display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:48px 32px;padding-bottom:56px")}><UiTag tag="div" style={css("grid-column:span 2;display:flex;flex-direction:column;gap:16px;min-width:0")}><UiTag tag="a" href={routeHref("Home.dc.html")} style={css("font-family:var(--garbhika-heading-font);font-size:30px;color:#0f0014;text-decoration:none;width:fit-content")}>{"Garbhika"}</UiTag><UiTag tag="p" style={css("margin:0;max-width:320px;font-size:14px;line-height:1.6;color:#4d444c")}>{"A sanctuary of holistic care for the modern South Asian mother — from the first thought of motherhood through the fourth trimester and beyond."}</UiTag><UiTag tag="div" style={css("display:flex;gap:12px;padding-top:8px")}><UiTag tag="a" href={routeHref("https://instagram.com")} target={"_blank"} rel={"noreferrer"} aria-label={"Instagram"} style={css("display:grid;place-items:center;width:40px;height:40px;border-radius:999px;border:1px solid rgba(208,195,205,0.6);background:#fff7fd;color:#4d444c;text-decoration:none")} hover={css("background:#0f0014;color:#fff")}><UiTag tag="span" className={"material-symbols-outlined"} style={css("font-size:18px")}>{"photo_camera"}</UiTag></UiTag><UiTag tag="a" href={routeHref("Community.dc.html")} aria-label={"Community Forum"} style={css("display:grid;place-items:center;width:40px;height:40px;border-radius:999px;border:1px solid rgba(208,195,205,0.6);background:#fff7fd;color:#4d444c;text-decoration:none")} hover={css("background:#0f0014;color:#fff")}><UiTag tag="span" className={"material-symbols-outlined"} style={css("font-size:18px")}>{"forum"}</UiTag></UiTag><UiTag tag="a" href={routeHref("mailto:hello@garbhika.com")} aria-label={"Email"} style={css("display:grid;place-items:center;width:40px;height:40px;border-radius:999px;border:1px solid rgba(208,195,205,0.6);background:#fff7fd;color:#4d444c;text-decoration:none")} hover={css("background:#0f0014;color:#fff")}><UiTag tag="span" className={"material-symbols-outlined"} style={css("font-size:18px")}>{"mail"}</UiTag></UiTag></UiTag></UiTag>{(v.columns || []).map((col, uiIndex) => <React.Fragment key={col?.id || col?._id || uiIndex}><UiTag tag="div" ><UiTag tag="h4" style={css("margin:0 0 16px;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#4d444c")}>{col.heading}</UiTag><UiTag tag="ul" style={css("list-style:none;margin:0;padding:0;display:grid;gap:12px")}>{(col.links || []).map((l, uiIndex) => <React.Fragment key={l?.id || l?._id || uiIndex}><UiTag tag="li" ><UiTag tag="a" href={routeHref(l.href)} style={css("font-size:14px;color:#4d444c;text-decoration:none")} hover={css("color:#0f0014")}>{l.label}</UiTag></UiTag></React.Fragment>)}</UiTag></UiTag></React.Fragment>)}</UiTag><UiTag tag="div" style={css("display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:32px 0;border-top:1px solid #e9e0e8")}><UiTag tag="p" style={css("margin:0;max-width:680px;font-size:14px;line-height:1.6;color:#4d444c")}>{("© " + String(v.year ?? "") + " Garbhika. All rights reserved. Medical Disclaimer: Our support is complementary to clinical care and does not replace medical advice.")}</UiTag><UiTag tag="div" style={css("display:flex;align-items:center;gap:8px;font-size:14px;color:#4d444c")}><UiTag tag="span" className={"material-symbols-outlined"} style={css("font-size:18px")}>{"verified"}</UiTag>{"Trusted by 12,000+ mothers across India"}</UiTag></UiTag></UiTag></UiTag></><BridgeStatus logic={this}/></div>}
-}
-import { BridgeStatus } from './BridgeStatus.jsx'
-export default connectPage(Connected,"Footer")
+
+export default connectPage(Footer, 'Footer')
