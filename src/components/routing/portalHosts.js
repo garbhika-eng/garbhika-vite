@@ -9,16 +9,17 @@ export function isPortalHost(hostname) {
 
 export function portalHostForPath(pathname) {
   if (/^\/admin(?:-login)?(?:\/|$)/i.test(pathname)) return adminHost
-  if (/^\/(?:expert|join-as-expert)(?:\/|$)/i.test(pathname)) return expertHost
+  if (/^\/expert(?:\/|$)/i.test(pathname)) return expertHost
   return null
 }
 
 export function portalRedirect(hostname, { pathname, search, hash }) {
   if (!siteHosts.includes(hostname)) return null
   const portalHost = portalHostForPath(pathname)
-  // Expert verification stores its active OTP challenge on the onboarding origin.
+  const isApplication = /^\/join-as-expert\/?$/i.test(pathname)
+  // Let previously opened expert-host verification pages finish on their original origin.
   const isVerification = /^\/verify-email\/?$/i.test(pathname)
-  const target = portalHost || (hostname === expertHost && !isVerification ? publicHost : null)
+  const target = portalHost || (isApplication || (hostname === expertHost && !isVerification) ? publicHost : null)
   if (!target || target === hostname) return null
   return 'https://' + target + pathname + search + hash
 }

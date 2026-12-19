@@ -1,6 +1,8 @@
 import PublicPageSections from '../ui/PublicPageSections.jsx'
 import {useEffect,useRef,useState} from 'react'
-import {useSelector} from 'react-redux'
+import {useDispatch,useSelector} from 'react-redux'
+import {portalRedirect} from '../components/routing/portalHosts.js'
+import {signOut} from '../features/auth/authSlice.js'
 import {Link,useLocation,useNavigate} from 'react-router-dom'
 import {post} from '../api/client.js'
 import {Card,Field,Status,useData} from './ui.jsx'
@@ -21,11 +23,21 @@ const serviceOptions=[
 const names={draft:'Complete your application',pending:'Pending admin review',more_info:'More information requested',rejected:'Changes needed before resubmission',approved:'Approved'}
 
 export function ExpertApplication(){
- const user=useSelector(s=>s.auth.user),location=useLocation(),navigate=useNavigate()
+ const {user,checked}=useSelector(s=>s.auth),location=useLocation(),navigate=useNavigate(),dispatch=useDispatch()
  const [busy,setBusy]=useState(false),[error,setError]=useState(''),[saved,setSaved]=useState(false),[selectedServices,setSelectedServices]=useState([])
  const [showProfile,setShowProfile]=useState(false)
  const verifiedChoice=new URLSearchParams(location.search).get('verified')==='1'
  useEffect(()=>{if(verifiedChoice)sessionStorage.removeItem('garbhika_expert_onboarding')},[verifiedChoice])
+ function openWorkspace(destination){
+  const url=new URL(destination,window.location.origin)
+  const portal=portalRedirect(window.location.hostname,url)
+  if(portal)window.location.assign(portal)
+  else navigate(destination)
+ }
+ async function signOutForApplication(){
+  setBusy(true)
+  try{await dispatch(signOut()).unwrap()}finally{setBusy(false)}
+ }
  async function save(e){
   e.preventDefault();if(busy)return
   if(!selectedServices.length){setError('Select at least one service you are qualified to provide.');return}
@@ -42,7 +54,7 @@ export function ExpertApplication(){
   <div className="expert-onboarding-intro"><p className="expert-onboarding-lead">Join a trusted network supporting women through pregnancy and postpartum care.</p><div className="expert-onboarding-steps" aria-label="Application steps"><span className="active"><b>1</b> Your details</span><i aria-hidden="true"></i><span><b>2</b> Documents</span><i aria-hidden="true"></i><span><b>3</b> Review</span></div></div>
   <div className="expert-onboarding-note"><span aria-hidden="true">ⓘ</span><p>All applicants upload identity proof and a relevant degree certificate. Each service you select has its own qualification document. Upload each document as a PDF, JPG or PNG file, up to 10 MB.</p></div>
   <p className="expert-onboarding-explainer">Your details create a private draft account. You will not appear to customers unless your application is approved and your profile, services and availability are ready.</p>
-  {user?(user.role==='expert'?(verifiedChoice?<section className="expert-next-step" aria-labelledby="expert-next-step-title"><p className="care-badge">Email verified</p><h3 id="expert-next-step-title">Choose your next step</h3><p>Your account and professional details are saved. Open your dashboard now, or continue to upload the documents required for your application.</p><div className="expert-next-step-actions"><button type="button" className="primary" onClick={()=>navigate('/expert/today')}>Go to dashboard</button><button type="button" onClick={()=>navigate('/expert/verification#documents')}>Complete profile &amp; submit</button></div></section>:<><p>Your account details are saved. Complete the document and submission steps below. <Link to="/expert/verification#documents">Open expert profile</Link></p><ApplicationPanel/></>):<p>You are signed in with a {user.role} account. Sign out before creating a separate expert account.</p>):saved?<div role="status"><p>Your details are saved. Verify the email code to choose your next step.</p></div>:<form className="care-form" onSubmit={save}>
+  {!checked?<p role="status">Checking your session…</p>:user?(user.role==='expert'?(verifiedChoice?<section className="expert-next-step" aria-labelledby="expert-next-step-title"><p className="care-badge">Email verified</p><h3 id="expert-next-step-title">Choose your next step</h3><p>Your account and professional details are saved. Open your dashboard now, or continue to upload the documents required for your application.</p><div className="expert-next-step-actions"><button type="button" className="primary" onClick={()=>openWorkspace('/expert/today')}>Go to dashboard</button><button type="button" onClick={()=>openWorkspace('/expert/verification#documents')}>Complete profile &amp; submit</button></div></section>:<><p>Your account details are saved. Complete the document and submission steps below. <Link to="/expert/verification#documents">Open expert profile</Link></p><ApplicationPanel/></>):<div><p>You are signed in with a {user.role} account. Sign out to start a separate expert application.</p><button type="button" onClick={signOutForApplication} disabled={busy}>Sign out and start application</button></div>):saved?<div role="status"><p>Your details are saved. Verify the email code to choose your next step.</p></div>:<form className="care-form" onSubmit={save}>
    <div className="expert-form-section"><h3>Professional details</h3><p>Tell us about your qualifications and the care you provide.</p><div className="care-grid expert-application-grid"><Field label="Full name" name="name" required minLength={2}/><Field label="Email" name="email" type="email" required/><Field label="Password" name="password" type="password" required minLength={8} autoComplete="new-password"/><Field label="Professional role / headline" name="headline" required/><Field label="Registration body and number" name="registration" required minLength={3}/><Field label="Years of experience" name="yearsExp" type="number" min={0} step={1} required/><Field label="City" name="city" required/><Field label="Languages (comma separated)" name="languages" required/></div>
    <fieldset className="expert-services-choice"><legend>Which services are you qualified to provide?</legend><p>Select one or more. We’ll ask for qualification documents for each selected service.</p><div>{serviceOptions.map(([type,label,doc])=><label key={type} className={selectedServices.includes(type)?'selected':''}><input type="checkbox" checked={selectedServices.includes(type)} onChange={e=>setSelectedServices(v=>e.target.checked?[...v,type]:v.filter(x=>x!==type))}/><span><b>{label}</b><small>Document: {doc}</small></span></label>)}</div></fieldset>
    </div><Field label="Professional background"><textarea name="bio" maxLength={2000} placeholder="Summarize your training, experience and approach to care."/></Field>
@@ -50,7 +62,7 @@ export function ExpertApplication(){
    <button className="primary" disabled={busy}>{busy?'Saving details…':'Save details & continue to documents'}</button>
   </form>}
   {error&&<p role="alert" className="care-error">{error}</p>}
-  {!user&&!saved&&<p>Already started? <Link to="/login">Sign in to continue your application</Link>.</p>}
+  {checked&&!user&&!saved&&<p>Already started? <Link to="/login">Sign in to continue your application</Link>.</p>}
  </Card></section><PublicPageSections /></main>
 }
 
