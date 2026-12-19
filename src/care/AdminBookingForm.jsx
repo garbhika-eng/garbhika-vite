@@ -24,12 +24,12 @@ export default function AdminBookingForm({onDone}){
   const f=new FormData(e.currentTarget);setBusy(true);setError('')
   try{
    const result=await post('/admin/bookings',{customerId,expertId,serviceId,mode:'instant',startAt,paymentKind:'paid',reason:f.get('reason'),acceptedTerms:f.get('acceptedTerms')==='on',adminReason:f.get('adminReason')})
-   await checkout(result)
+   if(result.booking?.payment?.kind==='paid')await checkout(result)
    onDone?.()
   }catch(e){setError(e.message||'Could not create this booking. Please retry.')}finally{setBusy(false)}
  }
  return <div className="admin-booking-form">
-  <p className="care-subtle">Create the booking for a customer. Choose an open IST slot and take payment during this step. The booking will appear in the customer’s Sessions, the expert’s bookings and the admin booking list.</p>
+  <p className="care-subtle">Create the booking for a customer. Choose an open IST slot. The appointment will follow the configured booking mode. The booking will appear in the customer’s Sessions, the expert’s bookings and the admin booking list.</p>
   {customers.error&&<p role="alert" className="care-error">{customers.error}</p>}{experts.error&&<p role="alert" className="care-error">{experts.error}</p>}
   {customers.loading||experts.loading?<div className="care-skeleton" role="status">Loading customers and bookable experts…</div>:<form className="care-form" onSubmit={submit}>
    <Field label="Find customer by name or email"><input type="search" value={customerSearch} onChange={e=>{setCustomerSearch(e.target.value);setCustomerId('')}} placeholder="Start typing a name or email"/></Field>
@@ -43,7 +43,7 @@ export default function AdminBookingForm({onDone}){
    <Field label="Reason for appointment"><textarea name="reason" required minLength={3} maxLength={500} placeholder="Briefly note what support the customer is seeking."/></Field>
    <Field label="Reason for creating this booking"><textarea name="adminReason" required minLength={3} maxLength={500} placeholder="Record why you are booking on the customer’s behalf."/></Field>
    <label className="admin-booking-consent"><input name="acceptedTerms" type="checkbox" required/><span>Customer has agreed to the booking, cancellation and privacy terms.</span></label>
-   <p className="care-subtle">Payment is required now. If checkout is closed, the slot remains held temporarily and can be paid from the admin booking list.</p>
+   <p className="care-subtle">If payment is enabled, complete checkout. Otherwise the appointment is confirmed without payment.</p>
    {error&&<p role="alert" className="care-error">{error}</p>}
    <button className="primary" disabled={busy||!customerId||!expertId||!serviceId||!startAt||!eligibleCustomers.length}>{busy?'Creating booking…':'Create booking and take payment'}</button>
   </form>}

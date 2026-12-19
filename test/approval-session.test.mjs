@@ -5,13 +5,13 @@ import {createAsyncThunk,createSlice,configureStore} from '@reduxjs/toolkit'
 
 async function sessionFixture(){
  const raw=await readFile(new URL('../src/features/auth/authSlice.js',import.meta.url),'utf8')
- const source=raw.replace(/^import[\s\S]*?from .*\n/gm,'').replace(/export default slice.reducer/,'').replace(/\bexport /g,'')
+ const source=raw.replace(/\r\n/g,'\n').replace(/^import[\s\S]*?from .*\n/gm,'').replace(/export default slice.reducer/,'').replace(/\bexport /g,'')
  const pending={id:'expert-1',role:'expert',name:'Test Expert',status:'pending'}
  const values=new Map([['garbhika_user',JSON.stringify(pending)]])
  let resolve, reject
  const api=()=>new Promise((ok,bad)=>{resolve=ok;reject=bad})
  const storage={getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)}
- const module=new Function('createAsyncThunk','createSlice','get','post','setSessionToken','localStorage',source+'\nreturn {reducer:slice.reducer,syncSession,logout};')(createAsyncThunk,createSlice,api,api,()=>{},storage)
+ const module=new Function('createAsyncThunk','createSlice','get','post','setSessionToken','localStorage','isPortalHost','stopRealtime',source+'\nreturn {reducer:slice.reducer,syncSession,logout};')(createAsyncThunk,createSlice,api,api,()=>{},storage,()=>false,()=>{})
  const store=configureStore({reducer:{auth:module.reducer}})
  return {store,...module,resolve:value=>resolve(value),reject:error=>reject(error),values}
 }
@@ -37,7 +37,7 @@ test('temporary refresh failure preserves expert session; 401 revokes it',async(
 })
 test('approval status change reloads protected dashboard data while retaining unsaved state',async()=>{
  const raw=await readFile(new URL('../src/ui/bridge.js',import.meta.url),'utf8')
- const source=raw.replace(/^import[\s\S]*?from .*\n/gm,'').replace(/\bexport /g,'')
+ const source=raw.replace(/\r\n/g,'\n').replace(/^import[\s\S]*?from .*\n/gm,'').replace(/\bexport /g,'')
  const called=[]
  const bridge=new Function('get',source+'\nreturn {updateBridge};')(async path=>{called.push(path);return {items:[]}})
  const before={user:{role:'expert',status:'pending'},location:{pathname:'/expert/profile'}}

@@ -11,14 +11,24 @@ export function useData(path,poll=0) {
  const [data,setData]=useState(null),[error,setError]=useState(''),[loading,setLoading]=useState(true),[revision,setRevision]=useState(0),[loadedKey,setLoadedKey]=useState('')
  const reload=useCallback(()=>setRevision(x=>x+1),[])
  const lastKey=useRef('')
- useEffect(()=>{let live=true;const fresh=lastKey.current!==key+'|'+path;lastKey.current=key+'|'+path;if(fresh){setData(null);setError('');setLoading(!!path);setLoadedKey('')}if(!path){setLoading(false);setLoadedKey(key);return ()=>{live=false}}
- const load=()=>get(path).then(d=>{if(live){setData(d);setError('')}}).catch(e=>live&&setError(friendlyErrorMessage(e?.message))).finally(()=>{if(live){setLoading(false);setLoadedKey(key)}})
- load();const timer=poll?setInterval(load,poll):null;return ()=>{live=false;if(timer)clearInterval(timer)}
+ useEffect(()=>{
+  let live=true,timer
+  const fresh=lastKey.current!==key+'|'+path
+  lastKey.current=key+'|'+path
+  if(fresh){setData(null);setError('');setLoading(!!path);setLoadedKey('')}
+  if(!path){setLoading(false);setLoadedKey(key);return ()=>{live=false}}
+  async function load(){
+   try {const result=await get(path);if(live){setData(result);setError('')}}
+   catch(e){if(live)setError(friendlyErrorMessage(e?.message))}
+   finally{if(live){setLoading(false);setLoadedKey(key);if(poll)timer=setTimeout(load,poll)}}
+  }
+  load()
+  return ()=>{live=false;clearTimeout(timer)}
  },[path,key,revision,poll])
  const current=loadedKey===key
  return {data:current?data:null,error:current?error:'',loading:!current||loading,reload}
 }
-export function Status({resource,children}) {if(resource.loading&&!resource.data)return <div className="care-skeleton" role="status">Loading your space…</div>;if(resource.error)return <div role="alert" className="care-error">{resource.error} <L as="button" onClick={resource.reload}>Retry</L></div>;return children(resource.data)}
+export function Status({resource,children}) {if(resource.loading&&!resource.data)return <div className="care-skeleton" role="status">Loading your space…</div>;if(resource.error&&!resource.data)return <div role="alert" className="care-error">{resource.error} <L as="button" onClick={resource.reload}>Retry</L></div>;return <>{resource.error&&<div role="status" className="care-error">Showing last available data. {resource.error} <L as="button" onClick={resource.reload}>Retry</L></div>}{children(resource.data)}</>}
 export function CareIcon({children}) {
  return <span className="material-symbols-outlined care-icon" aria-hidden="true">{children}</span>
 }
