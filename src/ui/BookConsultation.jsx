@@ -1,3 +1,4 @@
+import PageExtras from '../redesign/PageExtras.jsx'
 import PublicPageSections from './PublicPageSections.jsx'
 import React from 'react'
 import { CompleteProfileNotice, needsMotherProfile } from '../care/bookingProfile.jsx'
@@ -110,7 +111,7 @@ class Connected extends Component {
           </form>}
         </section>
       <PublicPageSections /></main>
-      <Footer />
+      <PageExtras page="book" /><Footer />
       <BridgeStatus logic={this} />
     </div>
   }

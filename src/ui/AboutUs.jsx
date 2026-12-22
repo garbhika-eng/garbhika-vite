@@ -1,3 +1,4 @@
+import PageExtras from '../redesign/PageExtras.jsx'
 import PublicPageSections from './PublicPageSections.jsx'
 import React from 'react'
 import { UiTag,UiHead,connectPage } from './runtime.jsx'
@@ -37,7 +38,7 @@ class Connected extends Component {
     <UiHead title="About Garbhika" />
     <Navigation active="about" />
     <main className="public-editorial">
-      <EditorialHero heading="About Garbhika" image="/garbhika-home/service-garbh-sanskar.webp"
+      <EditorialHero heading="About Garbhika" image="/garbhika-home/about-hero.webp" sources={[{ media: '(min-width: 621px)', src: '/garbhika-home/about-hero-square.webp' }]}
         actions={<><EditorialLink href="Journey.dc.html" primary>Explore the pregnancy journey</EditorialLink><EditorialLink href="Experts.dc.html">Meet our experts</EditorialLink></>}>
         <UiTag tag="p">Garbhika is a pregnancy wellness and support platform created to help expecting mothers navigate pregnancy with greater awareness, guidance and confidence.</UiTag>
         <UiTag tag="p">Pregnancy can bring changes in nutrition, movement, emotions, routines and relationships. Garbhika brings these areas together through expert-led services, educational resources and community support.</UiTag>
@@ -47,7 +48,7 @@ class Connected extends Component {
         Whether you're preparing for pregnancy or already navigating a trimester, our team can help you find the right support.
       </EditorialCta>
     </main>
-    <Footer />
+    <PageExtras page="about" /><Footer />
     <BridgeStatus logic={this} />
   </div>
  }

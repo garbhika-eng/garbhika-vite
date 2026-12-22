@@ -1,5 +1,5 @@
 export const siteUrl = 'https://garbhika.com'
-export const shareImage = siteUrl + '/garbhika-home/expecting-mother.jpg'
+export const shareImage = siteUrl + '/garbhika-home/social-share.jpg'
 
 export const pages = {
   '/': ['Garbhika | Pregnancy Wellness for Expecting Mothers', 'Garbhika brings together Garbh Sanskar, prenatal yoga, pregnancy nutrition and emotional wellbeing support for every stage of your pregnancy journey.'],

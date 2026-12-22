@@ -28,7 +28,8 @@ export function EditorialLinks({ links }) {
   </div>
 }
 
-export function EditorialHero({ heading, image, children, actions, visualClass = '' }) {
+// `sources` lets a page swap in a different (e.g. square or portrait) photo at some widths: [{ media, src }].
+export function EditorialHero({ heading, image, sources = [], children, actions, visualClass = '' }) {
   return <section className="editorial-wrap editorial-hero">
     <div className="editorial-hero-copy">
       <UiTag tag="h1">{heading}</UiTag>
@@ -36,7 +37,10 @@ export function EditorialHero({ heading, image, children, actions, visualClass =
       {actions && <div className="editorial-links">{actions}</div>}
     </div>
     <div className={`editorial-hero-media ${visualClass}`}>
-      <img src={image} alt="" decoding="async" />
+      <picture>
+        {sources.map(source => <source key={source.media} media={source.media} srcSet={source.src} />)}
+        <img src={image} alt="" decoding="async" />
+      </picture>
     </div>
   </section>
 }

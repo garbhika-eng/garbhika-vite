@@ -1,3 +1,4 @@
+import PageExtras from '../redesign/PageExtras.jsx'
 import PublicPageSections from './PublicPageSections.jsx'
 import React from 'react'
 import { UiTag,UiHead,connectPage } from './runtime.jsx'
@@ -31,7 +32,7 @@ class Connected extends Component {
     <UiHead title="Pregnancy Care & Wellness Services — Garbhika" />
     <Navigation active="services" />
     <main className="public-editorial">
-      <EditorialHero heading="Pregnancy Care & Wellness Services" image="/garbhika-home/service-pregnancy-guidance.webp"
+      <EditorialHero heading="Pregnancy Care & Wellness Services" image="/garbhika-home/services-hero.webp"
         actions={<EditorialLink href="Book.dc.html" primary>Book a Consultation</EditorialLink>}>
         <UiTag tag="p">Garbhika brings together pregnancy care and wellness services designed to support different aspects of your pregnancy journey.</UiTag>
       </EditorialHero>
@@ -40,7 +41,7 @@ class Connected extends Component {
         Your needs can change throughout pregnancy. Explore your <UiTag tag="a" href="/pregnancy-journey/">pregnancy journey</UiTag> or speak with our team about available options.
       </EditorialCta>
     </main>
-    <Footer />
+    <PageExtras page="services" /><Footer />
     <BridgeStatus logic={this} />
   </div>
  }

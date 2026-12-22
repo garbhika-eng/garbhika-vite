@@ -1,3 +1,4 @@
+import PageExtras from '../redesign/PageExtras.jsx'
 import PublicPageSections from './PublicPageSections.jsx'
 import React from 'react'
 import { UiTag,UiHead,connectPage } from './runtime.jsx'
@@ -5,6 +6,13 @@ import { adapt,mountBridge,updateBridge,unmountBridge } from './bridge.js'
 import Footer from './Footer.jsx'
 import Navigation from './Navigation.jsx'
 import { EditorialHero, EditorialLink, EditorialSections, ServiceNavigation, serviceImage } from './PublicEditorial.jsx'
+
+// Square / portrait heroes used from 621px wide; narrower screens use the wide service photo.
+const desktopHeroes = {
+  'pregnancy-nutrition': '/garbhika-home/service-pregnancy-nutrition-hero.webp',
+  'psychological-support': '/garbhika-home/service-psychological-support-hero.webp',
+  'pregnancy-guidance': '/garbhika-home/service-pregnancy-guidance-hero.webp',
+}
 class Component extends React.Component {
   state = { slug: (() => { try { return this.props.serviceSlug || new URLSearchParams(window.location.search).get('s') || 'garbh-sanskar'; } catch (e) { return 'garbh-sanskar'; } })() };
   renderVals() {
@@ -74,6 +82,7 @@ class Connected extends Component {
     <main className="public-editorial">
       <ServiceNavigation tabs={tabs} />
       <EditorialHero heading={svc.h1} image={serviceImage('s=' + slug)}
+        sources={desktopHeroes[slug] ? [{ media: '(min-width: 621px)', src: desktopHeroes[slug] }] : []}
         actions={<EditorialLink href="Book.dc.html" primary>Book a Consultation</EditorialLink>}>
         <UiTag tag="p">{svc.lead}</UiTag>
       </EditorialHero>
@@ -83,7 +92,7 @@ class Connected extends Component {
         Our support is complementary to clinical care and does not replace medical advice.
       </UiTag>
     <PublicPageSections /></main>
-    <Footer />
+    <PageExtras service={this.state.slug} /><Footer />
     <BridgeStatus logic={this} />
   </div>
  }

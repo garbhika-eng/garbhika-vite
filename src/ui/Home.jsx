@@ -129,9 +129,9 @@ export default class Home extends Component {
         { icon: 'diversity_3', t: 'A supportive community for expecting mothers' },
       ],
       articles: [
-        { title: 'Understanding the Fourth Trimester: What No One Tells You', category: 'Postpartum', readTime: '6 min read', image: '/garbhika-home/fourth-trimester.jpg' },
-        { title: 'Nourishing the First Trimester: A Practical Nutrition Guide', category: 'Nutrition', readTime: '5 min read', image: '/garbhika-home/first-trimester-nutrition.jpg' },
-        { title: 'Gentle Prenatal Yoga: Three Poses for Every Trimester', category: 'Yoga & Movement', readTime: '4 min read', image: '/garbhika-home/prenatal-yoga.jpg' },
+        { title: 'Understanding the Fourth Trimester: What No One Tells You', category: 'Postpartum', readTime: '6 min read', image: '/garbhika-home/fourth-trimester.webp' },
+        { title: 'Nourishing the First Trimester: A Practical Nutrition Guide', category: 'Nutrition', readTime: '5 min read', image: '/garbhika-home/first-trimester-nutrition.webp' },
+        { title: 'Gentle Prenatal Yoga: Three Poses for Every Trimester', category: 'Yoga & Movement', readTime: '4 min read', image: '/garbhika-home/prenatal-yoga.webp' },
       ],
     };
   }
@@ -165,7 +165,7 @@ export default class Home extends Component {
                 <UiTag tag="div" data-v="ring" style={css("position:absolute;inset:12%;border-radius:999px;border:1px dashed rgba(233,181,237,0.3)")}></UiTag>
                 <UiTag tag="div" data-v="ring" style={css("position:absolute;inset:24%;border-radius:999px;background:radial-gradient(circle,rgba(233,181,237,0.28),transparent 70%)")}></UiTag>
                 <UiTag tag="div" data-v="core" style={css("position:absolute;inset:27%;border-radius:999px;overflow:hidden;border:4px solid rgba(255,247,253,0.9);box-shadow:0 0 80px rgba(233,181,237,0.35)")}>
-                  <UiTag tag="img" alt="A serene South Asian mother-to-be gently holding her belly, bathed in warm natural light." src="/garbhika-home/expecting-mother.jpg" style={css("width:100%;height:100%;object-fit:cover;display:block")} />
+                  <UiTag tag="img" alt="A serene South Asian mother-to-be gently holding her belly, bathed in warm natural light." src="/garbhika-home/expecting-mother.webp" style={css("width:100%;height:100%;object-fit:cover;display:block")} />
                 </UiTag>
                 <UiTag tag="div" className="home-orbit" data-v="orbit" style={css("position:absolute;inset:6%")}>
                   <UiTag tag="a" href={routeHref("Service.dc.html?s=garbh-sanskar")} style={css("position:absolute;left:50%;top:0;transform:translate(-50%,-50%);text-decoration:none")}><UiTag tag="span" data-v="chip" style={css("display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#fff7fd;color:#0f0014;font-size:14px;font-weight:500;white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,0.3)")}><UiTag tag="span" className="material-symbols-outlined" style={css("font-size:19px;color:#7a4f80")}>auto_awesome</UiTag>Garbh Sanskar</UiTag></UiTag>
