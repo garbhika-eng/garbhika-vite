@@ -1,5 +1,6 @@
 export const catalog = {
   "hi": {
+    "Become an Expert": "विशेषज्ञ बनें",
     "Home": "होम",
     "About": "परिचय",
     "Services": "सेवाएँ",
@@ -73,6 +74,7 @@ export const catalog = {
     "FAQs": "अक्सर पूछे जाने वाले प्रश्न"
   },
   "bn": {
+    "Become an Expert": "বিশেষজ্ঞ হোন",
     "Home": "হোম",
     "About": "পরিচিতি",
     "Services": "পরিষেবা",
@@ -146,6 +148,7 @@ export const catalog = {
     "FAQs": "সাধারণ প্রশ্ন"
   },
   "as": {
+    "Become an Expert": "বিশেষজ্ঞ হওক",
     "Home": "হোম",
     "About": "পৰিচয়",
     "Services": "সেৱাসমূহ",
@@ -219,6 +222,7 @@ export const catalog = {
     "FAQs": "সঘনাই সোধা প্ৰশ্ন"
   },
   "gu": {
+    "Become an Expert": "નિષ્ણાત બનો",
     "Home": "હોમ",
     "About": "પરિચય",
     "Services": "સેવાઓ",
@@ -292,6 +296,7 @@ export const catalog = {
     "FAQs": "સામાન્ય પ્રશ્નો"
   },
   "kn": {
+    "Become an Expert": "ತಜ್ಞರಾಗಿ",
     "Home": "ಮುಖಪುಟ",
     "About": "ಪರಿಚಯ",
     "Services": "ಸೇವೆಗಳು",
@@ -365,6 +370,7 @@ export const catalog = {
     "FAQs": "ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳು"
   },
   "ml": {
+    "Become an Expert": "വിദഗ്ധനാകൂ",
     "Home": "ഹോം",
     "About": "പരിചയം",
     "Services": "സേവനങ്ങൾ",
@@ -438,6 +444,7 @@ export const catalog = {
     "FAQs": "പതിവുചോദ്യങ്ങൾ"
   },
   "mr": {
+    "Become an Expert": "तज्ज्ञ व्हा",
     "Home": "मुख्यपृष्ठ",
     "About": "परिचय",
     "Services": "सेवा",
@@ -511,6 +518,7 @@ export const catalog = {
     "FAQs": "नेहमी विचारलेले प्रश्न"
   },
   "ne": {
+    "Become an Expert": "विज्ञ बन्नुहोस्",
     "Home": "गृहपृष्ठ",
     "About": "परिचय",
     "Services": "सेवाहरू",
@@ -584,6 +592,7 @@ export const catalog = {
     "FAQs": "सामान्य प्रश्नहरू"
   },
   "or": {
+    "Become an Expert": "ବିଶେଷଜ୍ଞ ହୁଅନ୍ତୁ",
     "Home": "ମୂଳପୃଷ୍ଠା",
     "About": "ପରିଚୟ",
     "Services": "ସେବା",
@@ -657,6 +666,7 @@ export const catalog = {
     "FAQs": "ସାଧାରଣ ପ୍ରଶ୍ନ"
   },
   "pa": {
+    "Become an Expert": "ਮਾਹਰ ਬਣੋ",
     "Home": "ਮੁੱਖ ਪੰਨਾ",
     "About": "ਜਾਣ-ਪਛਾਣ",
     "Services": "ਸੇਵਾਵਾਂ",
@@ -730,6 +740,7 @@ export const catalog = {
     "FAQs": "ਆਮ ਸਵਾਲ"
   },
   "sa": {
+    "Become an Expert": "विशेषज्ञः भवतु",
     "Home": "मुखपृष्ठम्",
     "About": "परिचयः",
     "Services": "सेवाः",
@@ -803,6 +814,7 @@ export const catalog = {
     "FAQs": "सामान्यप्रश्नाः"
   },
   "kok": {
+    "Become an Expert": "तज्ञ जायात",
     "Home": "मुखेल पान",
     "About": "वळख",
     "Services": "सेवा",
@@ -876,6 +888,7 @@ export const catalog = {
     "FAQs": "सामान्य प्रस्न"
   },
   "mai": {
+    "Become an Expert": "विशेषज्ञ बनू",
     "Home": "मुख्य पृष्ठ",
     "About": "परिचय",
     "Services": "सेवा सभ",
@@ -949,6 +962,7 @@ export const catalog = {
     "FAQs": "सामान्य प्रश्न"
   },
   "doi": {
+    "Become an Expert": "माहिर बनो",
     "Home": "मुख्य सफा",
     "About": "परिचय",
     "Services": "सेवां",
@@ -1022,6 +1036,7 @@ export const catalog = {
     "FAQs": "आम सुआल"
   },
   "brx": {
+    "Become an Expert": "सावरायगिरि जा",
     "Home": "नखर",
     "About": "सिनायथि",
     "Services": "सेवाफोर",
@@ -1095,6 +1110,7 @@ export const catalog = {
     "FAQs": "सरासनस्रा सोंलुफोर"
   },
   "ks": {
+    "Become an Expert": "ماہر بَنِو",
     "Home": "گَرٕ",
     "About": "تعارُف",
     "Services": "خدمات",
@@ -1168,6 +1184,7 @@ export const catalog = {
     "FAQs": "عام سوال"
   },
   "sd": {
+    "Become an Expert": "ماهر بڻجو",
     "Home": "گهر",
     "About": "تعارف",
     "Services": "خدمتون",
@@ -1241,6 +1258,7 @@ export const catalog = {
     "FAQs": "عام سوال"
   },
   "ur": {
+    "Become an Expert": "ماہر بنیں",
     "Home": "ہوم",
     "About": "تعارف",
     "Services": "خدمات",
@@ -1314,6 +1332,7 @@ export const catalog = {
     "FAQs": "عام سوالات"
   },
   "ta": {
+    "Become an Expert": "நிபுணராகுங்கள்",
     "Home": "முகப்பு",
     "About": "அறிமுகம்",
     "Services": "சேவைகள்",
@@ -1387,6 +1406,7 @@ export const catalog = {
     "FAQs": "பொதுவான கேள்விகள்"
   },
   "te": {
+    "Become an Expert": "నిపుణులుగా చేరండి",
     "Home": "హోమ్",
     "About": "పరిచయం",
     "Services": "సేవలు",
@@ -1460,6 +1480,7 @@ export const catalog = {
     "FAQs": "సాధారణ ప్రశ్నలు"
   },
   "mni": {
+    "Become an Expert": "ꯑꯦꯛꯁꯄꯔꯠ ꯑꯣꯏꯕꯤꯌꯨ",
     "Home": "ꯌꯨꯝ",
     "About": "ꯋꯥꯍꯧꯗꯣꯛ",
     "Services": "ꯁꯦꯕꯥꯁꯤꯡ",
@@ -1533,6 +1554,7 @@ export const catalog = {
     "FAQs": "ꯃꯍꯧꯁꯥꯒꯤ ꯋꯥꯍꯪꯁꯤꯡ"
   },
   "sat": {
+    "Become an Expert": "ᱜᱩᱱᱤ ᱦᱩᱭᱩᱜ ᱢᱮ",
     "Home": "ᱚᱲᱟᱜ",
     "About": "ᱩᱱᱩᱨᱩᱢ",
     "Services": "ᱥᱮᱣᱟ",

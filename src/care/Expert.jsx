@@ -1,3 +1,5 @@
+import { CompletionNotice } from './CompletionNotice.jsx'
+import { ExpertPhotoField } from './ExpertPhotoField.jsx'
 import { ApplicationPanel } from './ExpertOnboarding.jsx'
 import {L} from '../i18n/Locale.jsx'
 import {RequestSlotPicker,CareTasksEditor,CredentialDocuments} from './AdvancedCare.jsx'
@@ -252,37 +254,50 @@ const serviceLabels = {
   lactation: 'Lactation',
 }
 
-export function ExpertProfileEditor({ profile, onSave, compact = false }) {
+export function ExpertProfileEditor({ profile, completion, onSave, compact = false }) {
   const [accepting, setAccepting] = useState(null)
   const approved = profile.verification.status === 'approved'
   const openForBookings = accepting ?? profile.accepting
+  // Verified details are locked after approval; a blank one can still be filled in.
+  const registrationLocked = approved && Boolean(profile.registration)
+  const servicesEditable = !approved || !profile.serviceTypes?.length
 
   return (
-    <ActionForm
-      label="Save profile"
-      revealSubmitOnEdit={compact}
-      onSubmit={form => call('/expert/profile', {
-        headline: form.get('headline'),
-        languages: String(form.get('languages')).split(',').map(language => language.trim()).filter(Boolean),
-        bio: form.get('bio'),
-        ...(!compact ? { city: form.get('city'), photoUrl: form.get('photoUrl') } : {}),
-        ...(approved && accepting !== null ? { accepting } : {}),
-      }, 'PUT')}
-      onDone={onSave}
-    >
-      <div className="workspace-field-grid">
-        <Field name="headline" label="Headline" defaultValue={profile.headline}/>
-        <Field name="languages" label="Languages (comma separated)" defaultValue={profile.languages?.join(', ')}/>
-      </div>
-      <Field label="Bio (shown to mothers)">
-        <textarea name="bio" rows={3} defaultValue={profile.bio}/>
-      </Field>
-      {!compact && <div className="workspace-field-grid">
-        <Field name="city" label="City" defaultValue={profile.city}/>
-        <Field name="photoUrl" label="Public photo URL" defaultValue={profile.photoUrl}/>
-      </div>}
-      {approved && !compact && <Toggle label="Accepting bookings" checked={openForBookings} onChange={setAccepting}/>}
-    </ActionForm>
+    <div>
+      <CompletionNotice completion={completion}/>
+      <ExpertPhotoField photoId={profile.photo?.id} onUploaded={onSave}/>
+      <ActionForm
+        label="Save profile"
+        revealSubmitOnEdit={compact}
+        onSubmit={form => call('/expert/profile', {
+          headline: form.get('headline'),
+          languages: String(form.get('languages')).split(',').map(language => language.trim()).filter(Boolean),
+          bio: form.get('bio'),
+          city: form.get('city'),
+          yearsExp: form.get('yearsExp'),
+          ...(!registrationLocked ? { registration: form.get('registration') } : {}),
+          ...(servicesEditable ? { serviceTypes: form.getAll('serviceTypes') } : {}),
+          ...(approved && accepting !== null ? { accepting } : {}),
+        }, 'PUT')}
+        onDone={onSave}
+      >
+        <div className="workspace-field-grid">
+          <Field name="headline" label="Headline (required)" defaultValue={profile.headline}/>
+          <Field name="languages" label="Languages, comma separated (required)" defaultValue={profile.languages?.join(', ')}/>
+          <Field name="city" label="City (required)" defaultValue={profile.city}/>
+          <Field name="yearsExp" label="Years of experience (required)" type="number" min={0} max={80} step={1} defaultValue={profile.yearsExp ?? ''}/>
+          <Field name="registration" label="Registration body and number (required)" defaultValue={profile.registration} readOnly={registrationLocked}/>
+        </div>
+        <Field label="Bio, shown to mothers (required)">
+          <textarea name="bio" rows={3} maxLength={2000} defaultValue={profile.bio}/>
+        </Field>
+        {servicesEditable && <fieldset className="expert-services-edit">
+          <L as="legend">Services you offer (at least one)</L>
+          {Object.entries(serviceLabels).map(([type, label]) => <label key={type}><input type="checkbox" name="serviceTypes" value={type} defaultChecked={profile.serviceTypes?.includes(type)}/> <L>{label}</L></label>)}
+        </fieldset>}
+        {approved && !compact && <Toggle label="Accepting bookings" checked={openForBookings} onChange={setAccepting}/>}
+      </ActionForm>
+    </div>
   )
 }
 
@@ -331,14 +346,14 @@ export function ExpertServiceEditor({ profile, services, onSave }) {
 }
 export function ExpertProfile() {
   const resource = useData('/expert/profile', 15000)
-  return <Status resource={resource}>{({profile, services})=>(
+  return <Status resource={resource}>{({profile, services, completion})=>(
     <div className="care-stack">
       <Card title="Application status" action={<Badge>{profile.verification.status}</Badge>}>
         {profile.verification.reason && <L as="p">{profile.verification.reason}</L>}
         <L as="button" type="button" onClick={resource.reload}>Refresh approval status</L>
       </Card>
       <ApplicationPanel onUpdate={resource.reload}/>
-      <Card title="Public profile"><ExpertProfileEditor profile={profile} onSave={resource.reload}/></Card>
+      <Card title="Public profile"><ExpertProfileEditor profile={profile} completion={completion} onSave={resource.reload}/></Card>
       {profile.verification.status === 'approved' && <Card title="Your services"><ExpertServiceEditor profile={profile} services={services} onSave={resource.reload}/></Card>}
     </div>
   )}</Status>

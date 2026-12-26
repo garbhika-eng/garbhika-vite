@@ -1,5 +1,7 @@
 import {sessionPortal} from './sessionPortal.js'
 const API_URL=(import.meta.env.VITE_API_URL||'/api').replace(/\/$/,'')
+// Images served by the API must use the API's address when it differs from the website's.
+export const mediaUrl=path=>String(path||'').startsWith('/api/')?API_URL+path.slice(4):path||''
 export const TOKEN_KEY='garbhika_token'
 let memoryToken=null,refreshing=null,sessionRevision=0
 try{localStorage.removeItem(TOKEN_KEY)}catch{}

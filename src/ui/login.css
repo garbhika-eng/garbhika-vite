@@ -1,0 +1,78 @@
+/* Sign in and sign up: the whole card fits on one screen. */
+.zip-ui .login-main { display: grid; align-content: center; justify-items: center; min-height: 100svh; padding: 96px 16px 16px; }
+.login-card {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1fr);
+  width: min(100%, 1020px);
+  min-height: min(680px, calc(100svh - 112px));
+  border-radius: 32px;
+  background: #fff;
+  border: 1px solid rgba(208, 195, 205, .6);
+  box-shadow: 0 30px 80px rgba(51, 13, 59, .1);
+}
+/* the photo fills its side with the same space all round, and never makes the card taller */
+.login-art { position: relative; margin: 12px 0 12px 12px; border-radius: 22px; overflow: hidden; background: #efe5ee; }
+.login-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.login-panel { display: flex; flex-direction: column; justify-content: center; gap: 12px; min-width: 0; padding: 22px clamp(20px, 3.4vw, 44px); }
+.login-tabs { display: flex; width: fit-content; padding: 4px; border-radius: 999px; background: #f4ebf4; }
+.login-tabs button { padding: 8px 18px !important; }
+.login-head h1 { margin: 0; font: 500 clamp(26px, 2.6vw, 32px)/1.15 var(--garbhika-heading-font); color: #0f0014; }
+.login-head p { margin: 4px 0 0; font-size: 14px; color: #4d444c; }
+.login-panel > div:empty { display: none; }
+
+.login-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.login-form .zip-fields { display: contents; }
+.login-field, .login-form .zip-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; font-size: 13px; font-weight: 600; color: #1e1a20; }
+.login-form .login-field input, .login-form .zip-field input {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 14px;
+  border: 1px solid #d0c3cd;
+  border-radius: 12px;
+  background: #fff7fd;
+  font-size: 15px;
+  font-weight: 400;
+  color: #1e1a20;
+  outline: none;
+}
+.login-form .login-field input:focus, .login-form .zip-field input:focus { border-color: #7a4f80; box-shadow: 0 0 0 4px rgba(122, 79, 128, .15); }
+.login-field input[name="password"] { flex: 1; padding-right: 46px !important; }
+.login-submit { min-height: 46px; border: 0; border-radius: 999px; background: #0f0014; color: #fff; font: 500 15px var(--garbhika-body-font); cursor: pointer; }
+.login-submit:hover { background: #330d3b; }
+.login-switch { margin: 0; font-size: 14px; color: #4d444c; }
+
+/* sign up has more fields, so they sit two to a row */
+.login-form.is-signup { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.login-form.is-signup .zip-fields > label:not(.zip-field) { grid-column: 1 / -1; }
+.login-form.is-signup .login-submit { grid-column: 1 / -1; }
+
+@media (max-width: 760px) {
+  .zip-ui .login-main { align-content: start; padding: 92px 12px 12px; }
+  .login-card { grid-template-columns: minmax(0, 1fr); min-height: 0; border-radius: 24px; }
+  .login-art { display: none; }
+  .login-panel { padding: 18px 16px; gap: 10px; }
+}
+@media (max-width: 420px) {
+  .login-form.is-signup { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .login-form.is-signup .login-field input, .login-form.is-signup .zip-field input { min-height: 40px; }
+}
+@media (max-height: 700px) and (min-width: 761px) {
+  .login-panel { gap: 8px; padding-block: 14px; }
+  .login-form { gap: 8px; }
+  .login-head p { display: none; }
+}
+@media (max-width: 760px) and (max-height: 780px) {
+  .zip-ui .login-main { padding-top: 88px; }
+  .login-head p { display: none; }
+  .login-panel { gap: 8px; padding-block: 12px; }
+  .login-form.is-signup { gap: 6px; }
+}
+/* short, narrow phones: keep sign up on one screen even while the field errors show */
+@media (max-width: 380px) and (max-height: 760px) {
+  .login-form.is-signup { gap: 4px; }
+  .login-form.is-signup .login-field, .login-form.is-signup .zip-field { gap: 2px; }
+  .login-form.is-signup .login-field input, .login-form.is-signup .zip-field input { min-height: 36px; padding-block: 6px; }
+  .login-head h1 { font-size: 23px; }
+  .login-submit { min-height: 42px; }
+}
+.login-panel [role="alert"] { margin: 0; font-size: 13px; line-height: 1.5; color: #4d444c; }

@@ -1,3 +1,4 @@
+import PageFaq from '../components/common/PageFaq.jsx'
 import PublicPageSections from './PublicPageSections.jsx'
 import { Component, Fragment, createRef } from 'react'
 import { UiTag, css, routeHref } from './runtime.jsx'
@@ -130,8 +131,8 @@ export default class Home extends Component {
       ],
       articles: [
         { title: 'Understanding the Fourth Trimester: What No One Tells You', category: 'Postpartum', readTime: '6 min read', image: '/garbhika-home/fourth-trimester.webp' },
-        { title: 'Nourishing the First Trimester: A Practical Nutrition Guide', category: 'Nutrition', readTime: '5 min read', image: '/garbhika-home/first-trimester-nutrition.webp' },
-        { title: 'Gentle Prenatal Yoga: Three Poses for Every Trimester', category: 'Yoga & Movement', readTime: '4 min read', image: '/garbhika-home/prenatal-yoga.webp' },
+        { title: 'Nourishing the First Trimester: A Practical Nutrition Guide', category: 'Nutrition', readTime: '5 min read', image: '/garbhika-home/gallery-3x2/service-pregnancy-nutrition.webp' },
+        { title: 'Gentle Prenatal Yoga: Three Poses for Every Trimester', category: 'Yoga & Movement', readTime: '4 min read', image: '/garbhika-home/gallery-3x2/service-pregnancy-yoga.webp' },
       ],
     };
   }
@@ -156,7 +157,7 @@ export default class Home extends Component {
                 <UiTag tag="p" data-rise="" className="home-hero-description">Pregnancy is a beautiful journey, but it can also bring new questions, physical changes and emotional challenges. Garbhika brings together pregnancy guidance, wellness support and expert-led services to help you navigate this journey with greater awareness and confidence.</UiTag>
                 <UiTag tag="div" data-rise="" className="home-hero-actions">
                   <UiTag tag="a" href={routeHref("Book.dc.html")} style={css("display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:#e9b5ed;color:#0f0014;font-size:16px;font-weight:600;text-decoration:none;box-shadow:0 0 0 0 rgba(233,181,237,0.5);transition:transform .25s ease, box-shadow .25s ease")} hover={css("transform:translateY(-2px);box-shadow:0 0 0 8px rgba(233,181,237,0.18);color:#0f0014")}>Start Your Garbhika Journey <UiTag tag="span" className="material-symbols-outlined" style={css("font-size:19px")}>arrow_forward</UiTag></UiTag>
-                  <UiTag tag="a" href={routeHref("Services.dc.html")} style={css("display:inline-flex;align-items:center;padding:12px 18px;border-radius:999px;border:1px solid rgba(255,247,253,0.3);color:#fff7fd;font-size:16px;font-weight:500;text-decoration:none")} hover={css("background:rgba(255,247,253,0.08);color:#fff7fd")}>Explore Our Services</UiTag>
+                  <UiTag tag="a" href="/join-as-expert" style={css("display:inline-flex;align-items:center;padding:12px 18px;border-radius:999px;border:1px solid rgba(255,247,253,0.3);color:#fff7fd;font-size:16px;font-weight:500;text-decoration:none")} hover={css("background:rgba(255,247,253,0.08);color:#fff7fd")}>Become an Expert</UiTag>
                 </UiTag>
               </UiTag>
 
@@ -201,7 +202,7 @@ export default class Home extends Component {
 
           <MotherhoodStory benefits={diffs} />
 
-          <UiTag tag="section" style={css("background:#faf1fa;padding:clamp(80px,10vw,120px) 0;border-top:1px solid #efe5ee")}>
+          <UiTag tag="section" style={css("background:#faf1fa;padding:clamp(40px,4.5vw,64px) 0;border-top:1px solid #efe5ee")}>
             <UiTag tag="div" style={css("max-width:1280px;margin:0 auto;padding:0 24px")}>
               <UiTag tag="div" style={css("display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:36px")}>
                 <UiTag tag="div" style={css("max-width:620px;display:flex;flex-direction:column;gap:14px")}>
@@ -212,9 +213,8 @@ export default class Home extends Component {
               </UiTag>
               <UiTag tag="div" style={css("display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px")}>
                 {articles.map((r, index) => <Fragment key={index}>
-                  <UiTag tag="a" href={routeHref("Resources.dc.html")} style={css("position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:420px;border-radius:28px;overflow:hidden;text-decoration:none;transition:transform .35s ease")} hover={css("transform:translateY(-6px)")}>
-                    <UiTag tag="img" src={r.image} alt={r.title} loading="lazy" style={css("position:absolute;inset:0;width:100%;height:100%;object-fit:cover")} />
-                    <UiTag tag="span" style={css("position:absolute;inset:0;background:linear-gradient(to top,rgba(15,0,20,0.9),rgba(15,0,20,0.05) 65%)")}></UiTag>
+                  <UiTag tag="a" href={routeHref("Resources.dc.html")} style={css("position:relative;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#1c0722;text-decoration:none;transition:transform .35s ease")} hover={css("transform:translateY(-6px)")}>
+                    <UiTag tag="img" src={r.image} alt={r.title} loading="lazy" width="1536" height="1024" style={css("display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover")} />
                     <UiTag tag="span" style={css("position:relative;display:flex;flex-direction:column;gap:10px;padding:26px")}>
                       <UiTag tag="span" style={css("font-size:13px;font-weight:700;color:#f3cdee")}>{r.category} · {r.readTime}</UiTag>
                       <UiTag tag="span" style={css("font-family:var(--garbhika-heading-font);font-size:24px;line-height:1.25;color:#fff7fd")}>{r.title}</UiTag>
@@ -225,7 +225,7 @@ export default class Home extends Component {
             </UiTag>
           </UiTag>
 
-          <PublicPageSections /><UiTag tag="section" className="home-journey-cta" aria-labelledby="home-journey-cta-title">
+          <PublicPageSections /><PageFaq /><UiTag tag="section" className="home-journey-cta" aria-labelledby="home-journey-cta-title">
             <UiTag tag="h2" id="home-journey-cta-title" className="home-journey-cta-heading">Begin Your Garbhika Journey</UiTag>
             <UiTag tag="div" className="home-journey-cta-content">
               <UiTag tag="p" style={css("margin:0;max-width:580px;font-size:16px;line-height:1.55;color:rgba(255,247,253,0.82)")}>Whether you're preparing for pregnancy or already navigating your first, second or third trimester, Garbhika is designed to support your journey with education, expert guidance and wellbeing-focused services.</UiTag>

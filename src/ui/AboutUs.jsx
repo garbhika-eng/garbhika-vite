@@ -9,7 +9,7 @@ import { EditorialCta, EditorialHero, EditorialLink, EditorialSections } from '.
 class Component extends React.Component {
   renderVals() {
     const md = s => { const o = [], re = /\[([^\]]+)\]\(([^)]+)\)/g; let i = 0, m; while ((m = re.exec(s))) { if (m.index > i) o.push({ t: s.slice(i, m.index), plain: true }); o.push({ t: m[1], href: m[2] }); i = re.lastIndex; } if (i < s.length) o.push({ t: s.slice(i), plain: true }); return o; };
-    const build = a => a.map((x, i) => ({ id: x.id || '', n: String(i + 1).padStart(2, '0'), heading: x.h, paras: (x.p || []).map(md), links: x.l || [], hasLinks: !!(x.l && x.l.length), bg: i % 2 === 0 ? '#faf1fa' : 'transparent' }));
+    const build = a => a.map((x, i) => ({ id: x.id || '', n: String(i + 1).padStart(2, '0'), heading: x.h, paras: (x.p || []).map(md), bullets: x.b || [], hasBullets: !!x.b, links: x.l || [], hasLinks: !!(x.l && x.l.length), bg: i % 2 === 0 ? '#faf1fa' : 'transparent' }));
     const S = 'Service.dc.html?s=';
     return {
       sections: build([
@@ -21,7 +21,7 @@ class Component extends React.Component {
           {label: 'Mental wellness', href: S + 'mental-wellness'},
           {label: 'Pregnancy guidance', href: S + 'pregnancy-guidance'},
         ] },
-        { h: 'Our Mission', p: ['Our mission is to make pregnancy support more accessible, understandable and connected. We want expecting mothers to have a place where they can discover educational resources, explore wellness services and connect with professionals and a supportive community.'] },
+        { h: 'Our Mission', p: ['Our mission is to make pregnancy support more accessible, understandable and connected. We want expecting mothers to have a place where they can discover educational resources, explore wellness services and connect with professionals and a supportive community.'], b: ['Accessible: online sessions and public guides', 'Understandable: resources in plain language', 'Connected: experts and community in one place'], l: [{ label: 'Read resources', href: 'Resources.dc.html' }, { label: 'Contact us', href: 'Contact.dc.html' }] },
         { h: 'Supporting Different Stages of Pregnancy', p: ['From preconception care and pregnancy preparation to the first, second and third trimesters, each stage can bring different questions and needs.'], l: [{ label: 'Pregnancy Journey', href: 'Journey.dc.html' }, { label: 'Our Experts', href: 'Experts.dc.html' }, { label: 'Community', href: 'Community.dc.html' }, { label: 'Services', href: 'Services.dc.html' }, { label: 'Book a Consultation', href: 'Book.dc.html' }] },
       ]),
     };

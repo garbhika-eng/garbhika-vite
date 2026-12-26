@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
-import { siteFaqs } from '../src/data/faqs.js'
+import { FAQ_GROUPS, faqPageSchema, plainAnswer } from '../src/data/faqPage.js'
 import { pages, shareImage, siteUrl } from '../src/data/seo.js'
 
 const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
@@ -28,7 +28,7 @@ const homepageSections = [
 function pageContent(route, title, description) {
   const heading = route === '/' ? 'Pregnancy wellness and support for expecting mothers' : title.split(' | ')[0]
   const sections = route === '/' ? homepageSections
-    : route === '/faqs/' ? siteFaqs.map(({ question, answer }) => [question, answer])
+    : route === '/faqs/' ? FAQ_GROUPS.flatMap(group => group.items).map(([q, a]) => [q, plainAnswer(a)])
       : []
   const links = Object.entries(pages)
     .filter(([path]) => path !== route && (route === '/' || !/^\/services\/.+/.test(path) || route.startsWith('/services/')))
@@ -42,7 +42,7 @@ function pageContent(route, title, description) {
 
 for (const [route, [title, description]] of Object.entries(pages)) {
   const canonical = `${siteUrl}${route}`
-  const schema = route === '/faqs/' ? `<script id="faq-page-schema" type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: siteFaqs.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) })}</script>` : ''
+  const schema = route === '/faqs/' ? `<script id="faq-page-schema" type="application/ld+json">${JSON.stringify(faqPageSchema())}</script>` : ''
   const tags = [
     `<meta name="description" content="${escape(description)}">`,
     `<link rel="canonical" href="${canonical}">`,

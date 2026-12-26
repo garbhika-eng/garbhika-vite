@@ -1,0 +1,21 @@
+/* Card grids with a fixed number of columns, so every row holds the same number of cards. */
+.eg-grid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .eg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .eg-grid.eg-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .eg-grid.eg-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.eg-cta { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px; padding: 24px; border-radius: 18px; background: #330d3b; color: #fff7fd; }
+.eg-cta > .material-symbols-outlined { font-size: 30px; color: #e9b5ed; }
+.eg-cta h3 { margin: 0; font-family: var(--garbhika-heading-font); font-weight: 500; font-size: 22px; line-height: 1.3; color: #fff7fd; }
+.eg-cta p { margin: 0; font-size: 15px; line-height: 1.6; color: rgba(255, 247, 253, 0.8); }
+.eg-cta-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.eg-cta-links a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px; background: #fff7fd; color: #0f0014; font-size: 13px; font-weight: 600; text-decoration: none; }
+.eg-cta-links a + a { background: transparent; color: #fff7fd; border: 1px solid rgba(255, 247, 253, 0.45); }
+.eg-cta-links a:focus-visible { outline: 2px solid #e9b5ed; outline-offset: 2px; }
+.eg-side-photo { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 18px; display: block; }
+.eg-cta-photo { padding: 0 0 26px; justify-content: flex-start; overflow: hidden; }
+.eg-cta-photo > img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; margin-bottom: 8px; }
+.eg-cta-photo > :not(img) { margin-left: 24px; margin-right: 24px; }
+.eg-grid figure figcaption { margin-top: auto; }
+.eg-hero-photo { position: relative; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 22px; display: block; }
+@media (max-width: 899px) { .eg-hero-photo { margin-top: 28px; } }
+@media (min-width: 900px) { .eg-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; align-items: center; } }

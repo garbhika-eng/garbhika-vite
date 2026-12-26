@@ -1,0 +1,24 @@
+.legal-page{width:min(100%,820px);margin:0 auto;padding:128px 24px clamp(40px,5vw,64px)}
+.legal-page h1{margin:0;font-family:var(--garbhika-heading-font);font-weight:500;font-size:clamp(36px,5vw,54px);line-height:1.1;letter-spacing:-.02em;color:#0f0014;text-wrap:balance}
+.legal-page h2{font-family:var(--garbhika-heading-font);font-weight:500;color:#0f0014}
+.legal-page a:focus-visible{outline:3px solid #8b4e76;outline-offset:3px}
+.legal-tabs{display:flex;flex-wrap:wrap;gap:4px;width:fit-content;max-width:100%;padding:4px;margin-bottom:28px;border-radius:26px;background:#f4ebf4}
+.legal-page .legal-tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;color:#4d444c;font-size:14px;font-weight:600;text-decoration:none}
+.legal-page .legal-tabs a[aria-current="page"]{background:#fff;color:#0f0014}
+.legal-date{margin:12px 0 0;font-size:14px;color:#6f636d}
+.legal-intro,.legal-notice{margin:24px 0 0;font-size:17px;line-height:1.7;color:#4d444c}
+.legal-notice{padding:16px 20px;border-radius:18px;background:#f8f0f7;border:1px solid #eadde9;color:#2a1030}
+.legal-toc{margin-top:28px;padding:20px 24px;border-radius:20px;background:#f4ebf4}
+.legal-toc h2{margin:0 0 6px;font-size:18px}
+.legal-toc ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.legal-toc a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;text-underline-offset:3px}
+.legal-page .site-policy-clause{margin-top:16px;padding:clamp(20px,3vw,28px);border-radius:22px;background:#fff;border:1px solid rgba(208,195,205,.55)}
+.legal-page .legal-toc + .site-policy-clause,.legal-page .legal-intro + .site-policy-clause,.legal-page .legal-notice + .site-policy-clause{margin-top:28px}
+.legal-page .site-policy-clause h2{margin:0 0 10px;font-size:22px;line-height:1.3}
+.legal-page .site-policy-clause p{margin:0;font-size:16px;line-height:1.75;color:#4d444c;overflow-wrap:anywhere}
+.legal-related{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.legal-page .legal-related a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #c9a9c6;background:#fff;font-size:14px;font-weight:600;text-decoration:none}
+@media(max-width:600px){
+ .legal-page{padding:104px 16px 40px}
+ .legal-toc ul{grid-template-columns:minmax(0,1fr)}
+}

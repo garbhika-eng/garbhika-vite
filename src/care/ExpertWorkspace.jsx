@@ -7,7 +7,7 @@ import { ExpertCalendar, ExpertProfileEditor, ExpertServiceEditor } from './Expe
 import { Status } from './ui.jsx'
 
 const steps = [
-  ['profile', 'Public profile', 'Photo, headline, bio and languages'],
+  ['profile', 'Public profile', 'Your own photo and professional details'],
   ['services', 'Services & pricing', 'What you offer, session length and price'],
   ['documents', 'Verification documents', 'Identity, degree and service qualifications'],
   ['availability', 'Weekly availability', 'Hours mothers can book once you’re live'],
@@ -26,11 +26,11 @@ export function WorkspaceIcon({ children, className = '' }) {
   return <span className={`material-symbols-outlined ${className}`} aria-hidden="true">{children}</span>
 }
 
-export function getExpertSetup(application, profile, readiness, user) {
+export function getExpertSetup(application, profile, readiness, user, completion) {
   const status = application?.status || profile?.verification?.status || (user.status === 'active' ? 'approved' : 'draft')
   const checked = key => readiness?.checks?.some(check => check.key === key && check.done)
   const complete = {
-    profile: Boolean(profile?.headline && profile?.city && profile?.languages?.length),
+    profile: Boolean(completion?.complete),
     services: status === 'approved' ? Boolean(checked('service')) : Boolean(application?.serviceTypes?.length || profile?.serviceTypes?.length),
     documents: Boolean(application?.checklist?.length && application.checklist.every(item => item.ready)),
     availability: Boolean(checked('schedule')),
@@ -120,7 +120,7 @@ export function ExpertWorkspace({ user, profileResource, application, setup, ini
   }
   return (
     <Status resource={profileResource}>
-      {({profile, services}) => (
+      {({profile, services, completion}) => (
         <>
           <section className="workspace-hero">
             <div className="workspace-hero-text">
@@ -145,7 +145,7 @@ export function ExpertWorkspace({ user, profileResource, application, setup, ini
                 <SetupStep key={step[0]} step={step} open={open === step[0]} onToggle={()=>setOpen(current=>current === step[0] ? null : step[0])} done={setup.complete[step[0]]}
                   attention={step[0] === 'documents' && status === 'more_info'}>
                   {open === step[0] && (
-                    step[0] === 'profile' ? <ExpertProfileEditor profile={profile} onSave={onUpdate} compact={!editFullProfile && status !== 'approved'}/>
+                    step[0] === 'profile' ? <ExpertProfileEditor profile={profile} completion={completion} onSave={onUpdate} compact={!editFullProfile && status !== 'approved'}/>
                     : step[0] === 'services' ? <ExpertServiceEditor profile={profile} services={services} onSave={onUpdate}/>
                     : step[0] === 'documents' ? <ApplicationPanel resource={application} onUpdate={onUpdate}/>
                     : step[0] === 'availability' ? <ExpertCalendar setup onSave={onUpdate} readOnly={status !== 'approved'}/>

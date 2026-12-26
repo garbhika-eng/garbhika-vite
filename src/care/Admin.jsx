@@ -1,3 +1,5 @@
+import { AdminExpertPhoto } from './AdminExpertPhoto.jsx'
+import { CompletionNotice } from './CompletionNotice.jsx'
 import {approvalState} from './verification.js'
 import {L} from '../i18n/Locale.jsx'
 import {CredentialReview} from './AdvancedCare.jsx'
@@ -173,7 +175,9 @@ function ExpertDetails({item,canReview=true}){
     <div className="verification-summary-wide"><span>Services selected</span><strong>{services.join(', ')||'Legacy profile'}</strong></div>
    </div>
    {item.bio&&<div className="expert-details-bio"><span>Professional background</span><p>{item.bio}</p></div>}
+   <CompletionNotice completion={item.completion}/>
   </Card>
+  <AdminExpertPhoto expertId={item._id} hasPhoto={Boolean(item.photo?.id)} canRemove={canReview}/>
   {canReview ? <CredentialReview expertId={item._id} renderDocument={doc=><DocumentLink id={doc.documentId} name="Open document"/>}/> : <Card title="Verification documents"><L as="p">Your access is limited to application details. Credential documents require expert-review access.</L></Card>}
   <Card title="Review history">
    <div className="verification-summary">
@@ -207,6 +211,8 @@ function Verification({ item, onDone }) {
       </div>
       {item.bio && <p className="verification-bio">{item.bio}</p>}
     </Card>
+
+    <AdminExpertPhoto expertId={item._id} hasPhoto={Boolean(item.photo?.id)} canRemove onRemoved={()=>setReviewProfile(current=>({...current,completion:{complete:false,missing:[{key:'photo',label:'Your own profile photo'}]}}))}/>
 
     <CredentialReview expertId={item._id} renderDocument={doc => <DocumentLink id={doc.documentId} name="Open document"/>}/>
 

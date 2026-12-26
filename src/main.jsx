@@ -6,6 +6,7 @@ import { Provider } from 'react-redux'
 import { MotionConfig } from 'framer-motion'
 import { store } from './app/store.js'
 import App from './App.jsx'
+import { startBalancing } from './components/common/balanceGrids.js'
 import './index.css'
 import './ui/reference-design.css'
 import './ui/public-usability.css'
@@ -25,3 +26,5 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     </Provider>
   </React.StrictMode>
 )
+
+startBalancing()

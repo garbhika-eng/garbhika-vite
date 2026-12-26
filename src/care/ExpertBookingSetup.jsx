@@ -35,9 +35,9 @@ export function ExpertBookingSetup({ logic }) {
       <ol style={{ paddingLeft: 24, display: 'grid', gap: 12 }}>
         {data.checks.map(check => <li key={check.key}>
           <span>{check.done ? '✓ ' : '○ '}{check.label} — {check.done ? 'Complete' : 'Required'}</span>
-          {!check.done && (data.approved || ['approval', 'credentials', 'account'].includes(check.key)) && <button
+          {!check.done && (data.approved || ['approval', 'profile', 'credentials', 'account'].includes(check.key)) && <button
             type="button" style={{ marginLeft: 12 }} disabled={busy}
-            onClick={() => open(check.action)}>{check.action === 'refresh' ? 'Refresh status' : check.action === 'calendar' ? 'Set availability' : check.action === 'services' ? 'Manage services & bookings' : 'Open verification'}</button>}
+            onClick={() => open(check.action)}>{check.action === 'refresh' ? 'Refresh status' : check.action === 'calendar' ? 'Set availability' : check.action === 'services' ? 'Manage services & bookings' : check.key === 'profile' ? 'Complete your profile' : 'Open verification'}</button>}
         </li>)}
       </ol>
       {data.approved && <p>Set your session title, service type, duration (15–120 minutes) and price (₹500–₹3,000). Add working days and times in IST, then enable instant bookings and switch on accepting bookings.</p>}

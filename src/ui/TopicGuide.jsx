@@ -2,37 +2,36 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { topicGuides } from './topic-guides/index.js'
 import './topic-guides.css'
+import { CTA_PORTRAIT, NUTRITION_TABLE, TALL_PORTRAIT, WINDOW_PORTRAIT, YOGA_GUIDE, photo, sizeOf } from '../redesign/media.js'
 
 const H = '/garbhika-home/'
 
-// Photography from the HD set in /public/garbhika-home, chosen per page.
+// Photography per route. Each hero and closing photo differs from the other photos on that page.
+const view = name => [photo(name).file, photo(name).alt]
 const heroImages = {
-  '/': [H + 'expecting-mother.webp', 'A mother-to-be smiling down at her belly on a sofa'],
-  '/about-us/': [H + 'about-hero-square.webp', 'Two women sharing a warm moment on a sofa'],
-  '/services/': [H + 'services-hero.webp', 'A guide and a mother-to-be looking through a notebook'],
-  '/services/garbh-sanskar/': [H + 'service-garbh-sanskar.webp', 'A mother-to-be resting with a lit lamp and an open book beside her'],
-  '/services/pregnancy-yoga/': [H + 'service-pregnancy-yoga.webp', 'A mother-to-be seated cross-legged on a yoga mat'],
-  '/services/pregnancy-nutrition/': [H + 'service-pregnancy-nutrition-hero.webp', 'A mother-to-be at a kitchen table with fresh, healthy food'],
-  '/services/psychological-support/': [H + 'service-psychological-support-hero.webp', 'A counsellor listening to a mother-to-be'],
-  '/services/mental-wellness/': [H + 'service-mental-wellness.webp', 'A mother-to-be enjoying a quiet moment with a warm cup of tea'],
-  '/services/pregnancy-guidance/': [H + 'service-pregnancy-guidance-hero.webp', 'A doctor and a mother-to-be reading a notebook together'],
-  '/experts/': [H + 'service-psychological-support.webp', 'A mother-to-be speaking openly with a counsellor'],
-  '/pregnancy-journey/': [H + 'journey-hero.webp', 'A mother-to-be folding tiny baby clothes'],
-  '/community/': [H + 'community-hero.webp', 'Three friends laughing together over tea'],
-  '/resources/': [H + 'first-trimester-nutrition.webp', 'A table set with poha, fruit, nuts, toast and curd'],
-  '/success-stories/': [H + 'fourth-trimester.webp', 'A couple sharing a cup of tea at home'],
-  '/faqs/': [H + 'service-pregnancy-guidance.webp', 'A guide with a notebook talking with an expecting mother'],
-  '/contact-us/': [H + 'expecting-mother.webp', 'A mother-to-be smiling on a sofa'],
-  '/book-consultation/': [H + 'service-pregnancy-yoga.webp', 'A mother-to-be seated on a yoga mat'],
+  '/': view('welcome'),
+  '/about-us/': view('guidance'),
+  '/services/': view('welcome'),
+  '/services/garbh-sanskar/': view('welcome'),
+  '/services/pregnancy-yoga/': [YOGA_GUIDE.file, YOGA_GUIDE.alt],
+  '/services/pregnancy-nutrition/': [NUTRITION_TABLE.file, NUTRITION_TABLE.alt],
+  '/services/psychological-support/': view('mindful'),
+  '/services/mental-wellness/': view('family'),
+  '/services/pregnancy-guidance/': view('postpartum'),
+  // Not a consultation scene, so nobody pictured can be read as one of the experts.
+  '/experts/': view('planning'),
+  '/pregnancy-journey/': view('garbh'),
+  '/community/': view('psych'),
+  '/resources/': view('welcome'),
+  '/success-stories/': view('mindful'),
+  '/contact-us/': view('mindful'),
+  '/book-consultation/': view('guidance'),
 }
 
 const endImages = {
-  default: H + 'fourth-trimester-tall.webp',
-  '/about-us/': H + 'auth-mother.webp',
-  '/pregnancy-journey/': H + 'fourth-trimester-tall.webp',
-  '/services/pregnancy-yoga/': H + 'prenatal-yoga.webp',
-  '/services/pregnancy-nutrition/': H + 'first-trimester-nutrition.webp',
-  '/resources/': H + 'resource-postpartum-nutrition.webp',
+  default: CTA_PORTRAIT.file,
+  '/pregnancy-journey/': TALL_PORTRAIT.file,
+  '/contact-us/': WINDOW_PORTRAIT.file,
 }
 
 const ctaCopy = {
@@ -41,6 +40,14 @@ const ctaCopy = {
   '/book-consultation/': ['Take the next small step', 'Choose a service, pick an expert and book a time that works for you.'],
   '/contact-us/': ['Prefer to speak to someone?', 'Book a consultation and talk it through with an expert.'],
 }
+
+// What a visitor can expect when booking, shown beside the closing photo.
+const ctaFacts = [
+  ['videocam', 'Online sessions', 'Meet your expert by video, from wherever you are comfortable.'],
+  ['event_available', 'A time that suits you', 'Pick an open slot, or send a morning, afternoon or evening request.'],
+  ['payments', 'Fee shown first', 'See the price and session length before you confirm.'],
+  ['verified_user', 'Reviewed applications', 'Our team reviews each expert application before approval.'],
+]
 
 // Pick an icon from the section id / heading so every card gets a visual cue.
 const iconRules = [
@@ -69,10 +76,8 @@ function guideWords(guide) {
   let words = wordCount(guide.intro || '')
   for (const s of guide.sections || []) {
     words += wordCount([s.h, ...(s.p || []), ...(s.p2 || []), ...(s.list?.items || []), s.note?.text || ''].join(' '))
-    words += (s.faqs || []).reduce((n, [q, a]) => n + wordCount(q + ' ' + a), 0)
     words += (s.glossary || []).reduce((n, [a, b]) => n + wordCount(a + ' ' + b), 0)
   }
-  for (const [q, a] of guide.faqs || []) words += wordCount(q + ' ' + a)
   return words
 }
 
@@ -132,24 +137,10 @@ function Glossary({ items }) {
   </div>
 }
 
-function FaqList({ items }) {
-  return <div className="tg-faq-list">
-    {items.map(([q, a], i) => <details key={q}>
-      <summary><span className="tg-q-num">{String(i + 1).padStart(2, '0')}</span><span>{q}</span><Icon name="add" className="tg-plus" /></summary>
-      <p>{a}</p>
-    </details>)}
-  </div>
-}
-
 function Section({ s, i, timeline }) {
   const n = String(i + 1).padStart(2, '0')
   const icon = timeline ? stageIcons[i % stageIcons.length] : iconFor(s, i)
-  return <article className={'tg-card tg-reveal' + (timeline ? ' is-stage' : '')} id={'guide-' + s.id} data-tone={i % 4}>
-    {timeline && <div className="tg-stage-photo">
-      <img src={H + 'stage-' + (i % 6) + '.webp'} alt="" loading="lazy" decoding="async" />
-      {s.chip && <span className="tg-chip"><Icon name="schedule" />{s.chip}</span>}
-    </div>}
-    <div className="tg-card-body">
+  const intro = <>
       <header className="tg-card-head">
         <span className="tg-badge"><Icon name={icon} /></span>
         <div>
@@ -158,10 +149,19 @@ function Section({ s, i, timeline }) {
         </div>
       </header>
       {(s.p || []).map((text, k) => <p key={k}>{text}</p>)}
+  </>
+  return <article className={'tg-card tg-reveal' + (timeline ? ' is-stage' : '')} id={'guide-' + s.id} data-tone={i % 4}>
+    <div className="tg-card-body">
+      {timeline ? <div className="tg-stage-top">
+        <div className="tg-stage-photo">
+          <img src={H + 'stage-' + (i % 6) + '.webp'} alt="" width="1024" height="1024" loading="lazy" decoding="async" />
+          {s.chip && <span className="tg-chip"><Icon name="schedule" />{s.chip}</span>}
+        </div>
+        <div className="tg-stage-intro">{intro}</div>
+      </div> : intro}
       {s.list && <ItemList list={s.list} />}
       {(s.p2 || []).map((text, k) => <p key={'b' + k}>{text}</p>)}
       {s.glossary && <Glossary items={s.glossary} />}
-      {s.faqs && <FaqList items={s.faqs} />}
       <Note note={s.note} />
     </div>
   </article>
@@ -237,7 +237,6 @@ export default function TopicGuide() {
         <ul className="tg-meta">
           <li><Icon name="schedule" />{minutes} min read</li>
           {sections.length > 0 && <li><Icon name="menu_book" />{sections.length} topics</li>}
-          {faqs.length > 0 && <li><Icon name="forum" />{faqs.length} common questions</li>}
         </ul>
         <div className="tg-actions">
           <Link to="/book-consultation/" className="tg-btn tg-btn-primary">Book a consultation<Icon name="arrow_forward" /></Link>
@@ -245,7 +244,7 @@ export default function TopicGuide() {
         </div>
       </div>
       <figure className="tg-hero-art">
-        <img src={heroSrc} alt={heroAlt} decoding="async" />
+        <img src={heroSrc} alt={heroAlt} decoding="async" {...sizeOf(heroSrc)} />
         <figcaption className="tg-float"><Icon name="favorite" />Gentle, expert-led support</figcaption>
       </figure>
     </header>
@@ -263,7 +262,7 @@ export default function TopicGuide() {
                 <span>{String(i + 1).padStart(2, '0')}</span>{s.h}
               </a>
             </li>)}
-            {faqs.length > 0 && <li><a href="#guide-faqs" className={active === 'faqs' ? 'is-active' : undefined}><span><Icon name="forum" /></span>Common questions</a></li>}
+            {faqs.length > 0 && <li><a href="#page-faq"><span><Icon name="forum" /></span>Common questions</a></li>}
           </ol>
         </div>
       </aside>}
@@ -271,20 +270,14 @@ export default function TopicGuide() {
       <div className={'tg-main' + (timeline ? ' is-timeline' : '')}>
         {sections.map((s, i) => <Section key={s.id} s={s} i={i} timeline={timeline} />)}
 
-        {faqs.length > 0 && <div className="tg-faqs tg-reveal" id="guide-faqs">
-          <header className="tg-faqs-head">
-            <span className="tg-badge"><Icon name="forum" /></span>
-            <h3>Common questions</h3>
-          </header>
-          <FaqList items={faqs} />
-        </div>}
-
         <Note note={note} />
       </div>
     </div>
 
     <div className="tg-cta tg-reveal">
-      <img src={endImage} alt="" loading="lazy" decoding="async" />
+      <div className="tg-cta-media" style={{ '--ratio': `${sizeOf(endImage).width}/${sizeOf(endImage).height}` }}>
+        <img src={endImage} alt="" loading="lazy" decoding="async" {...sizeOf(endImage)} />
+      </div>
       <div className="tg-cta-copy">
         <h3>{ctaTitle}</h3>
         <p>{ctaText}</p>
@@ -292,6 +285,9 @@ export default function TopicGuide() {
           <Link to="/book-consultation/" className="tg-btn tg-btn-light">Book a consultation<Icon name="arrow_forward" /></Link>
           <Link to="/experts/" className="tg-btn tg-btn-outline">Meet the experts</Link>
         </div>
+        <ul className="tg-cta-facts">
+          {ctaFacts.map(([icon, title, text]) => <li key={title}><Icon name={icon} /><strong>{title}</strong><span>{text}</span></li>)}
+        </ul>
         <small>Complementary to, and not a replacement for, medical care.</small>
       </div>
     </div>

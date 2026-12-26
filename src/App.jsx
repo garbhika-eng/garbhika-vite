@@ -14,6 +14,8 @@ import { useDispatch, useSelector } from 'react-redux'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import Seo from './components/common/Seo.jsx'
+import ScrollManager from './components/routing/ScrollManager.jsx'
+import MotionLayer, { PageLoader } from './motion/MotionLayer.jsx'
 import {
   RequireAdmin,
   RequireAuth,
@@ -52,6 +54,7 @@ const ResetPassword = lazy(() => import('./pages/ResetPassword.jsx'))
 const Unsubscribe = lazy(() => import('./pages/Unsubscribe.jsx'))
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy.jsx'))
 const TermsOfService = lazy(() => import('./pages/TermsOfService.jsx'))
+const RefundPolicy = lazy(() => import('./pages/RefundPolicy.jsx'))
 const NotFound = lazy(() => import('./pages/NotFound.jsx'))
 
 // Keeps the signed-in user current and signs out when the API reports an expired session.
@@ -156,7 +159,7 @@ function PortalLocation({ children }) {
 }
 
 export default function App() {
-  return <PortalLocation><GarbhikaRoutes /></PortalLocation>
+  return <PortalLocation><ScrollManager /><GarbhikaRoutes /><MotionLayer /></PortalLocation>
 }
 
 function GarbhikaRoutes() {
@@ -166,7 +169,7 @@ function GarbhikaRoutes() {
     <RouteLayout>
       <Seo />
       <SessionWatcher />
-      <Suspense fallback={<p role="status" className="px-6 py-24 text-center">Loading…</p>}>
+      <Suspense fallback={<PageLoader />}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about-us/" element={<AboutUs />} />
@@ -289,6 +292,7 @@ function GarbhikaRoutes() {
         <Route path="/join-as-expert" element={<ExpertApply />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-of-service" element={<TermsOfService />} />
+        <Route path="/refund-policy" element={<RefundPolicy />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       </Suspense>

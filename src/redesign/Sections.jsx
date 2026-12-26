@@ -1,45 +1,20 @@
 import { routeHref } from '../ui/runtime.jsx'
 import { Link } from 'react-router-dom'
-import { CROPS } from './content.js'
+import { useRef } from 'react'
+import { CTA_PORTRAIT, TALL_PORTRAIT } from './media.js'
 import { ICONS, TINTS } from './icons.js'
 import './redesign.css'
-
-function hash(str) { let h = 1779033703 ^ str.length; for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19) } return h >>> 0 }
-function rng(seed) { let a = seed; return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 } }
-
-/** Picks a different zoomed crop each time, so no two tiles on a page repeat. */
-export function makePool(seedText) {
-  const r = rng(hash(seedText))
-  const idx = CROPS.map((_, i) => i)
-  for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]] }
-  const used = new Set()
-  const pick = (prefer) => {
-    if (prefer?.length) { const i = idx.find(n => prefer.includes(CROPS[n].k) && !used.has(n)); if (i !== undefined) { used.add(i); return CROPS[i] } }
-    const i = idx.find(n => !used.has(n))
-    if (i === undefined) { used.clear(); return pick(prefer) }
-    used.add(i); return CROPS[i]
-  }
-  return { pick }
-}
 
 export function Icon({ name, size = 26, color = '#4B2452' }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ICONS[name]} /></svg>
 }
 
-export function Tile({ pool, prefer, item, delay = 0, className = '', style }) {
-  // `item` pins a specific photo; otherwise the next unused one from the pool is used.
-  const c = item || pool.pick(prefer)
-  return <div className={`gr-ph ${className}`} role="img" aria-label={c.alt} style={{ '--img': `url(${c.file})`, ...style }}>
-    <i />
+/** One photo in a rounded frame. The frame takes the photo's own ratio unless CSS sets another. */
+export function Tile({ item, className = '', style }) {
+  return <div className={`gr-ph ${className}`} style={{ '--ratio': `${item.w}/${item.h}`, ...style }}>
+    <img src={item.file} alt={item.alt} width={item.w} height={item.h} loading="lazy" decoding="async" />
   </div>
 }
-
-const HD = '/garbhika-home/'
-// Portrait photos for the tall call-to-action tiles.
-const TALL = [
-  { file: HD + 'fourth-trimester-tall.webp', alt: 'A new mother resting with a cup of tea under a soft blanket' },
-  { file: HD + 'auth-mother.webp', alt: 'A mother-to-be standing by a window in soft evening light' },
-]
 
 function Link2({ href, className, children }) {
   const to = routeHref(href)
@@ -54,35 +29,52 @@ export function Head({ eyebrow, title, text }) {
   </div>
 }
 
-export function Marquee({ pool, eyebrow, title, n = 8 }) {
-  const tiles = Array.from({ length: n }, (_, i) => <Tile key={i} pool={pool} delay={i * 2} />)
-  const again = Array.from({ length: n }, (_, i) => <Tile key={'b' + i} pool={pool} delay={i * 2} />)
-  return <section className="gr-rv gr-marq-sec" aria-label={title}>
-    <div className="gr-head-pad"><Head eyebrow={eyebrow} title={title} /></div>
-    <div className="gr-marq" aria-hidden="true">{tiles}{again}</div>
+/** A scroll-snapping photo rail: whole tiles at rest, with arrows, touch and keyboard scrolling. */
+export function Rail({ items, eyebrow, title, caption }) {
+  const track = useRef(null)
+  const move = dir => {
+    const el = track.current
+    const tile = el.firstElementChild
+    const step = tile.getBoundingClientRect().width + parseFloat(getComputedStyle(el).columnGap || 0)
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    el.scrollBy({ left: dir * step, behavior: reduce ? 'auto' : 'smooth' })
+  }
+  return <section className="gr-rv gr-wrap gr-rail-sec" aria-label={title}>
+    <div className="gr-rail-head">
+      <Head eyebrow={eyebrow} title={title} />
+      <div className="gr-rail-nav">
+        <button type="button" aria-label="Previous photos" onClick={() => move(-1)}>‹</button>
+        <button type="button" aria-label="Next photos" onClick={() => move(1)}>›</button>
+      </div>
+    </div>
+    <div className="gr-rail" ref={track} tabIndex={0} role="group" aria-label={title}>
+      {items.map(item => <Tile key={item.file} item={item} />)}
+    </div>
+    {caption && <p className="gr-caption">{caption}</p>}
   </section>
 }
 
-export function Mosaic({ pool, eyebrow, title, text, prefer, fixed, points = [], link }) {
-  const f = fixed || []
+export function Mosaic({ items, eyebrow, title, text, points = [], link, caption }) {
   return <section className="gr-rv gr-wrap"><div className="gr-mos">
-    <div className="big"><Tile pool={pool} prefer={prefer} item={f[0]} /></div>
-    <div><Tile pool={pool} item={f[1]} /></div><div><Tile pool={pool} item={f[2]} /></div>
+    <div className="big"><Tile item={items[0]} /></div>
+    <div><Tile item={items[1]} /></div><div><Tile item={items[2]} /></div>
     <div className="txt"><Head eyebrow={eyebrow} title={title} text={text} /></div>
-    <div><Tile pool={pool} item={f[3]} /></div><div><Tile pool={pool} item={f[4]} /></div>
+    <div><Tile item={items[3]} /></div><div><Tile item={items[4]} /></div>
     {points.length > 0 && <div className="note">
       <ul className="gr-list">{points.map(b => <li key={b}><Icon name="heart" size={18} />{b}</li>)}</ul>
       {link && <Link2 href={link[1]} className="gr-btn">{link[0]}</Link2>}
     </div>}
-  </div></section>
+  </div>
+  {caption && <p className="gr-caption">{caption}</p>}
+  </section>
 }
 
-export function Split({ pool, eyebrow, title, text, bullets = [], flip, tint = '#F8E3DA', badge, prefer, link }) {
-  return <section className="gr-rv gr-wrap"><div className="gr-split" style={{ background: tint }}>
-    <div className={`media${flip ? ' flip' : ''}`}>
-      <Tile pool={pool} prefer={prefer} />
+export function Split({ item, eyebrow, title, text, bullets = [], flip, tint = '#F8E3DA', badge, link }) {
+  return <section className="gr-rv gr-wrap"><div className={`gr-split${item ? '' : ' solo'}`} style={{ background: tint }}>
+    {item && <div className={`media${flip ? ' flip' : ''}`}>
+      <Tile item={item} />
       {badge && <div className="gr-badge gr-flt"><Icon name="star" size={16} color="#9C3A63" />{badge}</div>}
-    </div>
+    </div>}
     <div className={`copy${flip ? ' flip' : ''}`}>
       <span className="gr-eyebrow">{eyebrow}</span>
       <h2 className="gr-h2">{title}</h2>
@@ -103,9 +95,9 @@ export function Steps({ eyebrow, title, items, text, icons = ['lotus', 'chat', '
   </section>
 }
 
-export function Quote({ pool, text, author, prefer }) {
-  return <section className="gr-rv gr-wrap"><div className="gr-quote">
-    <Tile pool={pool} prefer={prefer} />
+// Quotes are text only: a generated photo beside a named quote would suggest it shows that person.
+export function Quote({ text, author }) {
+  return <section className="gr-rv gr-wrap"><div className="gr-quote solo">
     <figure><span className="mark gr-pulse" aria-hidden="true">“</span><blockquote>{text}</blockquote><figcaption>{author}</figcaption></figure>
   </div></section>
 }
@@ -121,18 +113,11 @@ export function Stats({ items, title }) {
   </section>
 }
 
-export function Faq({ eyebrow = 'Good to know', title, qas }) {
-  return <section className="gr-rv gr-wrap" aria-label={title}><div className="gr-faq">
-    <div><Head eyebrow={eyebrow} title={title} /></div>
-    <div className="list">{qas.map(([q, a], i) => <details key={q} className="gr-fq" open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}</div>
-  </div></section>
-}
-
-export function Cards3({ pool, eyebrow, title, items, text, prefer }) {
+export function Cards3({ eyebrow, title, items, text }) {
   return <section className="gr-rv gr-wrap">
     <Head eyebrow={eyebrow} title={title} text={text} />
-    <div className="gr-cards">{items.map(([t, d, href, pf], i) => <Link2 key={t} href={href} className="gr-card gr-lift">
-      <Tile pool={pool} prefer={pf || prefer} delay={i * 4} />
+    <div className="gr-cards">{items.map(([t, d, href, item]) => <Link2 key={t} href={href} className="gr-card gr-lift">
+      <Tile item={item} />
       <div className="body"><h3>{t}</h3><p>{d}</p><span className="go">Explore →</span></div>
     </Link2>)}</div>
   </section>
@@ -142,7 +127,7 @@ export function Spot({ name, role, text, chips, tint = '#EDE0F1' }) {
   const first = name.replace('Dr. ', '').split(' ')[0]
   const initials = name.replace('Dr. ', '').split(' ').map(w => w[0]).join('')
   return <section className="gr-rv gr-wrap"><div className="gr-split gr-spot" style={{ background: tint }}>
-    <div className="media"><div className="slot" role="img" aria-label={`${name}`}>{initials}</div></div>
+    <div className="media"><div className="slot" role="img" aria-label={`${name}`}><span>{initials}</span></div></div>
     <div className="copy">
       <span className="gr-eyebrow">Your guide</span>
       <h2 className="gr-h2">{name}</h2>
@@ -154,10 +139,10 @@ export function Spot({ name, role, text, chips, tint = '#EDE0F1' }) {
   </div></section>
 }
 
-export function Cta({ pool, title, text, btn = 'Book a consultation', href = 'Book.dc.html' }) {
+export function Cta({ title, text, btn = 'Book a consultation', href = 'Book.dc.html', pics = [CTA_PORTRAIT, TALL_PORTRAIT] }) {
   return <section className="gr-rv gr-cta-wrap"><div className="gr-cta">
     <span className="gr-drift" style={{ position: 'absolute', left: '30%', top: -90, width: 260, height: 260, borderRadius: '50%', background: 'radial-gradient(circle,rgba(244,201,216,.35),transparent 70%)' }} />
     <div className="txt"><h2 className="gr-h2">{title}</h2><p>{text}</p><Link2 href={href} className="gr-btn pink">{btn}</Link2></div>
-    <div className="pics"><Tile pool={pool} item={TALL[0]} className="a" /><Tile pool={pool} item={TALL[1]} className="b" /></div>
+    <div className="pics"><Tile item={pics[0]} className="a" /><Tile item={pics[1]} className="b" /></div>
   </div></section>
 }

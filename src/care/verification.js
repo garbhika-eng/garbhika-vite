@@ -18,6 +18,7 @@ export function approvalState(profile,now=Date.now()){
  const documents=Object.fromEntries(required.map(([kind,label,serviceType])=>[(serviceType?kind+':'+serviceType:kind),{...documentState(profile,kind,now,serviceType),label,serviceType}]))
  const blockers=[]
  if(!profile)blockers.push('Select an application.')
+ if(profile?.completion&&!profile.completion.complete)blockers.push('Profile is incomplete: '+profile.completion.missing.map(item=>item.label.toLowerCase()).join(', ')+'.')
  if(profile?.verification?.status==='draft')blockers.push('The expert must submit the completed application.')
  if(profile?.verification?.documentPolicyVersion===3&&!selected.length)blockers.push('The expert must select at least one service.')
  if([2,3].includes(profile?.verification?.documentPolicyVersion))for(const item of Object.values(documents)){if(!item.doc||['rejected','expired','invalid expiry','expiry date required'].includes(item.status.toLowerCase()))blockers.push(item.label+': '+item.status.toLowerCase()+'.')}

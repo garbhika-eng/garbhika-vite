@@ -205,6 +205,10 @@ export const pageSections = {
     {
       "heading": "Beyond pregnancy",
       "body": "If you’re looking ahead to life with a newborn, start with the postpartum stage and note the areas where you’d like support."
+    },
+    {
+      "heading": "After your session",
+      "body": "Note what you want to try and any question for your healthcare team, so nothing is lost before your next appointment."
     }
   ],
   "/experts/": [
@@ -280,62 +284,10 @@ export const pageSections = {
           "/book-consultation/"
         ]
       ]
-    }
-  ],
-  "/faqs/": [
-    {
-      "heading": "Getting started",
-      "body": "“Where should I begin?” Browse services by the question you want to discuss. If you’re undecided, start with the service overview or pregnancy journey."
     },
     {
-      "heading": "Choosing a service",
-      "body": "“Can I compare the available services?” Yes. Visit the services page to see the main topics and open the service descriptions that interest you.",
-      "links": [
-        [
-          "Explore services",
-          "/services/"
-        ]
-      ]
-    },
-    {
-      "heading": "Experts and qualifications",
-      "body": "“Where can I learn about an expert?” The expert directory profiles show the available information about their services and qualifications.",
-      "links": [
-        [
-          "Meet the experts",
-          "/experts/"
-        ]
-      ]
-    },
-    {
-      "heading": "Bookings and availability",
-      "body": "“Where do I check available times?” Review what the expert profile and booking page show. Confirm booking details before proceeding."
-    },
-    {
-      "heading": "Accounts and verification",
-      "body": "Confirm your email address and use the resend option if the verification page offers it. Contact Garbhika if you still need help."
-    },
-    {
-      "heading": "Community and resources",
-      "body": "“Can I browse topics before joining?” Start with the public resources and community pages. Follow the participation instructions shown for the feature you want to use."
-    },
-    {
-      "heading": "Privacy and clinical scope",
-      "body": "“Where can I read about privacy and medical scope?” See our Privacy Policy and Terms of Service for the current policies. Speak with your healthcare team for medical advice.",
-      "links": [
-        [
-          "Read the Privacy Policy",
-          "/privacy-policy/"
-        ],
-        [
-          "Read the Terms of Service",
-          "/terms-of-service/"
-        ]
-      ]
-    },
-    {
-      "heading": "Still have a question?",
-      "body": "Tell our team which page or issue you need help with.",
+      "heading": "Sharing your own story",
+      "body": "If you would like to tell your story, write to us. Stories are shared only with permission.",
       "links": [
         [
           "Contact us",
@@ -364,6 +316,10 @@ export const pageSections = {
     {
       "heading": "When to contact your healthcare team",
       "body": "Take medical questions to your healthcare team. For urgent concerns, get in touch with the appropriate local healthcare or emergency service."
+    },
+    {
+      "heading": "Before you send",
+      "body": "Check that your email address is correct so we can reply, and keep each message to one topic where you can."
     }
   ],
   "/book-consultation/": [
@@ -416,142 +372,10 @@ export const pageSections = {
           "/experts/"
         ]
       ]
-    }
-  ],
-  "/join-as-expert/": [
-    {
-      "heading": "Who should apply",
-      "body": "Review the service areas listed in the application and choose those relevant to your qualifications and experience."
     },
     {
-      "heading": "Information to prepare",
-      "body": "Have your professional title, experience, service interests and registration details ready where applicable."
-    },
-    {
-      "heading": "Verify your email",
-      "body": "Follow the verification instructions after starting your application. Use the address you want associated with your expert account."
-    },
-    {
-      "heading": "Prepare your documents",
-      "body": "Check the list of documents shown for the services you selected. Upload the requested items through your expert profile using the supported formats."
-    },
-    {
-      "heading": "Complete your expert profile",
-      "body": "Add the information requested in the expert dashboard so reviewers can consider your application alongside your documentation."
-    },
-    {
-      "heading": "What happens during review",
-      "body": "Check application progress in your dashboard and follow the instructions shown if any item needs attention."
-    },
-    {
-      "heading": "Get help with your application",
-      "body": "Sign in using the email you used for your application. Contact our team if you need help finding the right place to continue.",
-      "links": [
-        [
-          "Contact us",
-          "/contact-us/"
-        ]
-      ]
-    },
-    {
-      "heading": "Resume your application",
-      "body": "If you already have an application, log in with the same email address to continue. You can find the application steps above.",
-      "links": [
-        [
-          "Log in",
-          "/login"
-        ]
-      ]
-    }
-  ],
-  "/privacy-policy/": [
-    {
-      "heading": "On this page",
-      "body": "Jump to a policy section using the links below.",
-      "links": [
-        [
-          "Information We Collect",
-          "#policy-1"
-        ],
-        [
-          "How We Use Information",
-          "#policy-2"
-        ],
-        [
-          "Medical Disclaimer",
-          "#policy-3"
-        ],
-        [
-          "Contact Us",
-          "#policy-4"
-        ]
-      ]
-    },
-    {
-      "heading": "Website forms and contact",
-      "body": "The Information We Collect and How We Use Information sections explain how details you submit are handled."
-    },
-    {
-      "heading": "Privacy questions and requests",
-      "body": "For questions about this policy or your information, use Garbhika’s published privacy contact."
-    },
-    {
-      "heading": "Related terms",
-      "body": "Read the Terms of Service for details about using Garbhika and the scope of its services.",
-      "links": [
-        [
-          "Read the Terms of Service",
-          "/terms-of-service/"
-        ]
-      ]
-    }
-  ],
-  "/terms-of-service/": [
-    {
-      "heading": "On this page",
-      "body": "Use these links to find the terms you want to review.",
-      "links": [
-        [
-          "Acceptance of Terms",
-          "#policy-1"
-        ],
-        [
-          "Not a Medical Provider",
-          "#policy-2"
-        ],
-        [
-          "Bookings & Memberships",
-          "#policy-3"
-        ],
-        [
-          "Changes to These Terms",
-          "#policy-4"
-        ]
-      ]
-    },
-    {
-      "heading": "Memberships",
-      "body": "For membership information, see Bookings & Memberships."
-    },
-    {
-      "heading": "Privacy Policy",
-      "body": "Read the Privacy Policy for information about how Garbhika handles your information.",
-      "links": [
-        [
-          "Read the Privacy Policy",
-          "/privacy-policy/"
-        ]
-      ]
-    },
-    {
-      "heading": "Questions about these terms",
-      "body": "If you have a question about using Garbhika or finding the terms that apply to a booking, contact our team.",
-      "links": [
-        [
-          "Contact us",
-          "/contact-us/"
-        ]
-      ]
+      "heading": "Joining your session",
+      "body": "Sessions are video calls. Sign in at the booked time, open your dashboard and choose Join session."
     }
   ]
 }

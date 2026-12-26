@@ -1,14 +1,13 @@
 import { UiTag, routeHref } from './runtime.jsx'
 import './public-editorial.css'
+import { serviceFile, sizeOf } from '../redesign/media.js'
 
-const root = '/garbhika-home/'
 const stageArtwork = ['0% 0%', '50% 0%', '100% 0%', '0% 100%', '50% 100%', '100% 100%']
 const stageLabels = ['Preparation', 'First trimester', 'Second trimester', 'Third trimester', 'Birth preparation', 'Postpartum']
 const sectionIcons = ['favorite', 'spa', 'explore', 'volunteer_activism']
 
 export function serviceImage(href) {
-  const slug = href.split('s=')[1]
-  return root + 'service-' + slug + '.webp'
+  return serviceFile(href.split('s=')[1])
 }
 
 function Icon({ name }) {
@@ -38,8 +37,8 @@ export function EditorialHero({ heading, image, sources = [], children, actions,
     </div>
     <div className={`editorial-hero-media ${visualClass}`}>
       <picture>
-        {sources.map(source => <source key={source.media} media={source.media} srcSet={source.src} />)}
-        <img src={image} alt="" decoding="async" />
+        {sources.map(source => <source key={source.media} media={source.media} srcSet={source.src} {...sizeOf(source.src)} />)}
+        <img src={image} alt="" decoding="async" {...sizeOf(image)} />
       </picture>
     </div>
   </section>
@@ -48,14 +47,18 @@ export function EditorialHero({ heading, image, sources = [], children, actions,
 export function EditorialSections({ sections }) {
   return <div className="editorial-wrap editorial-topic-grid">
     {sections.map((section, index) => <section key={section.heading} id={section.id || undefined} className={`editorial-topic tone-${index % 4}${section.hasBullets ? ' has-bullets' : ''}`}>
-      <span className="editorial-topic-icon"><Icon name={sectionIcons[index % sectionIcons.length]} /></span>
-      <UiTag tag="h2">{section.heading}</UiTag>
+      <div className="editorial-topic-head">
+        <span className="editorial-topic-icon"><Icon name={sectionIcons[index % sectionIcons.length]} /></span>
+        <UiTag tag="h2">{section.heading}</UiTag>
+      </div>
+      <div className="editorial-topic-body">
       {section.paras.map((paragraph, i) => <UiTag tag="p" key={i}>{paragraph.map((part, j) => part.plain ? part.t :
         <UiTag tag="a" href={routeHref(part.href)} key={j}>{part.t}</UiTag>)}</UiTag>)}
       {section.hasBullets && <ul className="editorial-list">
         {section.bullets.map(bullet => <UiTag tag="li" key={bullet}><Icon name="check" />{bullet}</UiTag>)}
       </ul>}
       <EditorialLinks links={section.links} />
+      </div>
     </section>)}
   </div>
 }
@@ -71,7 +74,7 @@ export function ServiceNavigation({ tabs }) {
 export function EditorialServiceGrid({ cards }) {
   return <section className="editorial-wrap editorial-catalog" aria-label="Our services">
     {cards.map(card => <UiTag tag="a" key={card.href} href={routeHref(card.href)} className="editorial-card">
-      <img src={serviceImage(card.href)} alt="" loading="lazy" decoding="async" />
+      <img src={serviceImage(card.href)} alt="" {...sizeOf(serviceImage(card.href))} loading="lazy" decoding="async" />
       <div className="editorial-card-copy">
         <UiTag tag="h2">{card.heading}</UiTag>
         <UiTag tag="p">{card.body}</UiTag>

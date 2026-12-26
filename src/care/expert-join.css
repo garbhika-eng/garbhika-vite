@@ -1,0 +1,51 @@
+/* Become an Expert: hero, requirements, steps, form and help. */
+.care-public.expert-application-page.join-page{width:100%;max-width:none;padding:128px max(24px,calc((100% - 1132px)/2)) clamp(40px,5vw,64px)}
+.join-page h1,.join-page h2,.join-page h3{font-family:var(--garbhika-heading-font);color:#180d1b;text-wrap:balance}
+.join-page h1{margin:0;font-size:clamp(34px,4.6vw,56px);font-weight:600;line-height:1.08;letter-spacing:-.035em}
+.join-page h3{margin:0;font-size:18px;line-height:1.3}
+.join-page p{line-height:1.65}
+.join-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.join-hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0}
+.join-hero-copy p{margin:0;max-width:52ch;color:#5b4860}
+.join-hero-copy .join-kicker{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8b3f66}
+.join-hero-copy .join-lead{font-size:clamp(18px,1.8vw,21px);color:#2a1030}
+.join-hero-photo{display:block;width:100%;height:auto;aspect-ratio:3/2;border-radius:24px}
+.join-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.join-page .join-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid #c9a9c6;border-radius:999px;background:#fff;color:#330d3b;font-weight:700;text-decoration:none}
+.join-page .join-btn.primary{border-color:#330d3b;background:#330d3b;color:#fff}
+.join-page .join-btn:focus-visible{outline:3px solid #8b4e76;outline-offset:3px}
+.join-block{margin-top:clamp(36px,5vw,64px);min-width:0}
+.join-block>h2{margin:0 0 clamp(18px,2.4vw,28px);font-size:clamp(24px,2.7vw,34px);font-weight:600;letter-spacing:-.03em}
+.join-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+.join-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px);align-items:stretch}
+.join-panel{padding:clamp(18px,2.4vw,26px);border:1px solid #eadde9;border-radius:22px;background:#fff}
+.join-panel h3{margin-bottom:14px}
+.join-list{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:#4b3a52;font-size:15px;line-height:1.55}
+.join-list li{position:relative;padding-left:22px}
+.join-list li::before{content:'';position:absolute;left:3px;top:.55em;width:7px;height:7px;border-radius:50%;background:#9a5a91}
+.join-chips{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.join-chips li{padding:9px 14px;border-radius:999px;background:#f5ebf5;color:#3b1844;font-size:14px;font-weight:600}
+.join-steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+.join-steps li{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:clamp(18px,2.4vw,26px);border-radius:22px;background:#f8f0f7;border:1px solid #eadde9}
+.join-steps li.current{border-color:#330d3b;box-shadow:0 0 0 1px #330d3b;background:#fff}
+.join-steps b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#330d3b;color:#fff;font-size:15px}
+.join-steps p{margin:0;font-size:15px;color:#4b3a52}
+.join-state{padding:5px 12px;border-radius:999px;background:#ecdcf0;color:#330d3b;font-size:12.5px;font-weight:700}
+.join-application{width:min(100%,920px);margin-inline:auto;scroll-margin-top:100px}
+.join-application:focus{outline:none}
+.join-application:focus-visible{outline:3px solid #8b4e76;outline-offset:4px;border-radius:30px}
+.join-application>.care-card{padding:clamp(18px,3.5vw,38px);border-radius:30px}
+.join-help{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;width:min(100%,920px);margin:clamp(24px,3vw,32px) auto 0;padding:clamp(20px,3vw,28px);border-radius:24px;background:#f3e6f2}
+.join-help h2{margin:0 0 4px;font-size:21px}
+.join-help p{margin:0;color:#4b3a52;font-size:15px}
+.join-help .join-actions{margin-top:0}
+@media(max-width:860px){
+ .join-hero,.join-columns,.join-groups,.join-steps{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){
+ .care-public.expert-application-page.join-page{padding:104px 16px 40px}
+ .join-application>.care-card{padding:18px 14px}
+}
+
+/* the shared FAQ block follows this page's own width */
+.join-page .gr .page-faq{padding-left:0;padding-right:0}

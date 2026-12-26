@@ -1,3 +1,4 @@
+import { completionTitle } from './CompletionNotice.jsx'
 import { L, LanguageControl } from '../i18n/Locale.jsx'
 import { stopRealtime } from './realtime.js'
 import { useState } from 'react'
@@ -85,7 +86,7 @@ export default function Dashboard() {
     const can = permission => grants.has(permission) || Object.entries(implies).some(([grant, included]) => grants.has(grant) && included.includes(permission))
     return key === 'account' || (required[key] || []).some(can)
   }) : expert ? expertTabs : motherTabs
-  const setup = expert ? getExpertSetup(application.data, profile.data?.profile, readiness.data, user) : null
+  const setup = expert ? getExpertSetup(application.data, profile.data?.profile, readiness.data, user, profile.data?.completion) : null
   const approved = setup?.status === 'approved'
   const requested = location.pathname.split('/')[2]
   const view = tabs.some(([key])=>key === requested) ? requested : expert ? approved ? 'today' : 'verification' : tabs[0][0]
@@ -190,9 +191,15 @@ export default function Dashboard() {
               <L as="button" type="button" onClick={()=>go('verification')}>View application</L>
             </section>
           )}
+          {expert && !setupView && !readOnly && !needsCompletion && profile.data?.completion?.complete === false && (
+            <section className="expert-dashboard-notice" role="status">
+              <div><L as="strong">{completionTitle(profile.data.completion)}</L><L as="p">{approved ? 'Until then you are not listed and cannot take new appointments. Confirmed appointments are not affected.' : 'This is needed before your application can be approved.'}</L></div>
+              <L as="button" type="button" onClick={()=>go('profile')}>Complete profile</L>
+            </section>
+          )}
           {needsCompletion && !setupView && !readOnly && (
             <section className="expert-dashboard-notice" role="status">
-              <div><L as="strong">Please complete your expert profile</L><L as="p">Upload the required documents and submit your application for review. You can browse your dashboard while you finish.</L></div>
+              <div><L as="strong">Please complete your expert profile</L><L as="p">Add your own photo and professional details, upload the required documents and submit your application for review. You can browse your dashboard while you finish.</L></div>
               <L as="button" type="button" onClick={()=>go('verification', '#documents')}>Complete profile</L>
             </section>
           )}

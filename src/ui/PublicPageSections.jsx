@@ -1,3 +1,4 @@
+import PageContent from '../components/common/PageContent.jsx'
 import { useLocation } from 'react-router-dom'
 import { pageSections } from './public-page-sections.js'
 import { UiTag } from './runtime.jsx'
@@ -25,5 +26,6 @@ export default function PublicPageSections({ onlyFirst = false, omitFirst = fals
     </section>)}
   </div>
   <TopicGuide />
+  <PageContent />
   </>
 }

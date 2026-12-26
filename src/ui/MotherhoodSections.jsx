@@ -1,5 +1,6 @@
 import { UiTag, routeHref } from './runtime.jsx'
 import './motherhood-sections.css'
+import { serviceFile } from '../redesign/media.js'
 
 const stageArtwork = [
   '0% 0%', '50% 0%', '100% 0%', '0% 100%', '50% 100%', '100% 100%',
@@ -69,7 +70,7 @@ export function MotherhoodServices({ services }) {
           const slug = service.href.split('s=')[1]
           return <UiTag tag="a" key={service.href} href={routeHref(service.href)} className="motherhood-service-card">
             <div className="motherhood-card-art" aria-hidden="true">
-              <img src={`/garbhika-home/service-${slug}.webp`} alt="" loading="lazy" decoding="async" />
+              <img src={serviceFile(slug)} alt="" width="1536" height="1024" loading="lazy" decoding="async" />
               <span><Icon name={icon} /></span>
             </div>
             <div className="motherhood-card-copy">
@@ -88,7 +89,6 @@ export function MotherhoodStory({ benefits }) {
   return <section className="motherhood-story" aria-labelledby="motherhood-story-title">
     <div className="motherhood-wrap">
       <div className="motherhood-story-feature">
-        <div className="motherhood-story-photo" aria-hidden="true" />
         <div className="motherhood-story-copy">
           <h2 id="motherhood-story-title" className="motherhood-kicker">Why Garbhika?</h2>
           <figure>

@@ -7,7 +7,7 @@
   --tg-muted: #4d444c;
   --tg-line: #e6d6e4;
   width: min(100% - 32px, 1240px);
-  margin: clamp(36px, 6vw, 80px) auto;
+  margin: clamp(32px, 3.6vw, 52px) auto 0;
   color: var(--tg-ink);
   font-family: var(--garbhika-body-font);
   overflow-wrap: anywhere;
@@ -201,11 +201,11 @@
 .tg-note.is-alert strong { color: #e9b5ed; }
 
 /* timeline / stage cards (journey) */
-.tg-card.is-stage { display: grid; grid-template-columns: minmax(200px, 280px) minmax(0, 1fr); }
 .tg-card.is-stage::before { display: none; }
-.tg-stage-photo { position: relative; min-height: 100%; background: #efe5ee; }
-.tg-stage-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
-.tg-card.is-stage:hover .tg-stage-photo img { transform: scale(1.05); }
+.tg-stage-top { display: grid; grid-template-columns: minmax(180px, 250px) minmax(0, 1fr); gap: clamp(18px, 2.6vw, 32px); align-items: center; }
+.tg-stage-photo { position: relative; }
+.tg-stage-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 20px; }
+.tg-stage-intro { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .tg-chip {
   position: absolute; left: 14px; bottom: 14px;
   display: inline-flex; align-items: center; gap: 6px;
@@ -266,17 +266,26 @@
 
 /* closing banner */
 .tg-cta {
-  position: relative; display: grid; grid-template-columns: minmax(220px, .8fr) minmax(0, 1.2fr);
+  position: relative; display: grid; grid-template-columns: clamp(280px, 31%, 350px) minmax(0, 1fr);
   margin-top: clamp(28px, 5vw, 56px);
   border-radius: 40px; overflow: hidden;
   background: radial-gradient(circle at 15% 0%, #4a1a54, #1c0722 65%);
   color: #fff7fd;
 }
-.tg-cta img { width: 100%; height: 100%; min-height: 260px; max-height: 420px; object-fit: contain; padding: 18px; border-radius: 34px; }
+.tg-cta-media { position: relative; align-self: stretch; min-height: 420px; margin: 24px 0 24px 24px; overflow: hidden; border-radius: 22px; }
+.tg-cta-media img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .tg-cta-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: clamp(26px, 5vw, 60px); }
 .tg-cta h3 { margin: 0; font: 600 clamp(1.6rem, 3.2vw, 2.5rem)/1.1 var(--garbhika-heading-font); letter-spacing: -.03em; color: #fff7fd; }
 .tg-cta p { margin: 0; max-width: 520px; font-size: 1.05rem; line-height: 1.65; color: rgba(255,247,253,.82); }
 .tg-cta small { color: rgba(255,247,253,.6); font-size: .82rem; }
+
+.tg-cta-copy { justify-content: center; }
+.tg-cta-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; margin: 4px 0; padding: 0; list-style: none; }
+.tg-cta-facts li { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; align-content: start; padding: 16px; border-radius: 18px; background: rgba(255, 247, 253, .07); border: 1px solid rgba(255, 247, 253, .14); }
+.tg-cta-facts .material-symbols-outlined { grid-row: span 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #e9b5ed; color: #330d3b; }
+.tg-cta-facts strong { font-size: 15px; color: #fff7fd; }
+.tg-cta-facts span:not(.material-symbols-outlined) { font-size: 13.5px; line-height: 1.55; color: rgba(255, 247, 253, .78); }
+@media (max-width: 600px) { .tg-cta-facts { grid-template-columns: 1fr; } }
 
 /* ── responsive ── */
 @media (max-width: 1020px) {
@@ -291,10 +300,11 @@
   .tg-hero { grid-template-columns: 1fr; border-radius: 30px; }
   .tg-hero-art { order: -1; width: min(100%, 380px); }
   .tg-float { left: 0; }
-  .tg-card.is-stage { grid-template-columns: 1fr; }
-  .tg-stage-photo { min-height: 0; aspect-ratio: 16 / 9; }
+  .tg-stage-top { grid-template-columns: 1fr; }
+  .tg-stage-photo { width: min(100%, 300px); margin: 0 auto; }
   .tg-cta { grid-template-columns: 1fr; border-radius: 30px; }
-  .tg-cta img { min-height: 0; height: 240px; }
+  .tg-cta-media { justify-self: center; width: calc(100% - 32px); min-height: 0; margin: 16px auto 0; aspect-ratio: var(--ratio); }
+  .tg-cta-media[style*="1024/1536"] { width: min(220px, 100%); }
   .tg-faqs details p, .tg-card details p { padding-left: 20px; }
 }
 @media (max-width: 520px) {

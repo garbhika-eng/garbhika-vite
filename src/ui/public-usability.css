@@ -113,6 +113,7 @@
 .site-content-links .site-book-action { background: var(--site-action); border-radius: var(--site-radius-control); padding: 8px 13px; color: var(--site-ink); font-weight: 700; text-decoration: none; }
 .site-content-links a:focus-visible { outline: 3px solid #8b4e76; outline-offset: 3px; }
 .site-policy-clause { scroll-margin-top: 120px; }
+[data-route-focus]:focus { outline: none; }
 .zip-Legal .site-content-sections { width: 100%; margin-block: 18px; }
 .expert-application-page .site-content-sections { width: 100%; }
 @media (max-width: 620px) {

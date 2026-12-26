@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { siteFaqs } from '../../data/faqs.js'
+import { faqPageSchema } from '../../data/faqPage.js'
 import { pages, shareImage, siteUrl } from '../../data/seo.js'
 
 function upsertMeta(selector, attributes) {
@@ -9,12 +9,15 @@ function upsertMeta(selector, attributes) {
   Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value))
 }
 
+// Reachable pages that are deliberately kept out of search and the sitemap.
+const unlistedTitles = { '/refund-policy/': 'Refund Policy | Garbhika' }
+
 export default function Seo() {
   const { pathname } = useLocation()
   useEffect(() => {
     const normalized = pathname === '/' ? '/' : `${pathname.replace(/\/+$/, '')}/`
     const isPublic = Object.hasOwn(pages, normalized)
-    const [title, description] = pages[normalized] || ['Garbhika', 'Pregnancy wellness, education and support from Garbhika.']
+    const [title, description] = pages[normalized] || [unlistedTitles[normalized] || 'Garbhika', 'Pregnancy wellness, education and support from Garbhika.']
     const canonicalUrl = `${siteUrl}${normalized}`
     document.title = title
     upsertMeta('meta[name="robots"]', { name: 'robots', content: isPublic ? 'index,follow' : 'noindex,nofollow' })
@@ -39,7 +42,7 @@ export default function Seo() {
     if (normalized === '/faqs/') {
       const script = existing || document.createElement('script')
       script.id = 'faq-page-schema'; script.type = 'application/ld+json'
-      script.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: siteFaqs.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) })
+      script.textContent = JSON.stringify(faqPageSchema())
       if (!existing) document.head.appendChild(script)
     } else existing?.remove()
   }, [pathname])
