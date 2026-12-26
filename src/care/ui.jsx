@@ -50,7 +50,7 @@ const statusLabels = {
  held:'Payment pending', credit_used:'Credit used', not_required:'Not required',
  cancelled_by_mother:'Cancelled by mother', cancelled_by_expert:'Cancelled by expert',
  cancelled_by_admin:'Cancelled by admin', no_show_expert:'Expert no-show',
- no_show_mother:'Mother no-show', more_info:'Changes requested', superadmin:'Superadmin',
+ no_show_mother:'Mother no-show', more_info:'Changes requested', superadmin:'Superadmin', approved:'Verified',
 }
 const statusTones = {
  confirmed:'positive', active:'positive', approved:'positive', completed:'positive', live:'positive',
@@ -163,7 +163,7 @@ export const fmt=d=>d?new Intl.DateTimeFormat(undefined,{dateStyle:'medium',time
 export const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(n||0)
 const numericColumns=new Set(['capacity','credits','gross','fee','tds','net','price','registrations','amount','stars','grossInr','feeInr','netInr'])
 
-export function Table({columns,items,actions,label='Records',empty}) {
+export function Table({columns,items,actions,label='Records',empty,onOpen}) {
  const {t}=useLocale()
  if(!items?.length)return <Empty>{empty}</Empty>
  return <div className="care-table-wrap">
@@ -174,7 +174,13 @@ export function Table({columns,items,actions,label='Records',empty}) {
    </tr></thead>
    <tbody role="rowgroup">{items.map((row,index)=>{
     const rowActions=actions?.(row)
-    return <tr key={row._id||index} role="row">
+    // A click anywhere on the row opens it; buttons and links inside keep their own action.
+    const open=onOpen&&(event=>{
+     if(event.target.closest('button,a,input,select,textarea,label,summary,details'))return
+     if(String(window.getSelection?.()||''))return
+     onOpen(row)
+    })
+    return <tr key={row._id||index} role="row" className={open?'care-row-link':undefined} onClick={open||undefined}>
      {columns.map(([key,heading,render])=><td key={key} role="cell" data-column={key} className={numericColumns.has(key)?'care-cell-numeric':undefined}>
       <span className="care-table-mobile-label" aria-hidden="true">{t(heading)}</span>
       <div className="care-table-value">{render?render(row)??'—':String(row[key]??'—')}</div>

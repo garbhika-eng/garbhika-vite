@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { signOut, refreshUser } from '../features/auth/authSlice.js'
-import { post, patch } from '../api/client.js'
+import { patch } from '../api/client.js'
 import { useData, Status, Card, Modal, ActionForm, Field, Empty, fmt } from './ui.jsx'
 import { MotherHome, Sessions, CarePlan, JournalPage, Membership, MotherProfile, LibraryPage } from './Mother.jsx'
 import { ExpertToday, ExpertRequests, ExpertBookings, ExpertCalendar, ExpertClients, ExpertEarnings, ExpertReviews, ExpertGroups } from './Expert.jsx'
@@ -14,6 +14,8 @@ import Messages from './Messages.jsx'
 import AdminView from './Admin.jsx'
 import { CompleteProfileNotice, needsMotherProfile } from './bookingProfile.jsx'
 import Preferences from './Preferences.jsx'
+import { ExpertProfilePage } from './ExpertProfilePage.jsx'
+import { PasswordCard } from './AccountPassword.jsx'
 import './workspace.css'
 
 const motherTabs = [
@@ -30,6 +32,8 @@ const expertWorkTabs = [
   ['groups', 'Group sessions', 'diversity_3'], ['earnings', 'Earnings', 'payments'], ['reviews', 'Reviews', 'star'],
 ]
 const expertTabs = [...expertSetupTabs, ...expertWorkTabs]
+// Once verified, the three set-up pages become one Profile page at the end of the menu.
+const verifiedExpertTabs = [...expertWorkTabs, ['profile', 'Profile', 'badge']]
 const adminTabs = [
   ['overview', 'Overview', 'dashboard'], ['experts', 'Expert applications', 'how_to_reg'], ['bookings', 'Bookings', 'event'],
   ['users', 'Users', 'group'], ['payments', 'Payments & refunds', 'payments'], ['payouts', 'Expert payouts', 'account_balance'],
@@ -81,6 +85,12 @@ export default function Dashboard() {
   const base = admin ? '/admin' : expert ? '/expert' : '/dashboard'
   if (location.pathname !== base && !location.pathname.startsWith(`${base}/`)) return <Navigate to={base} replace/>
 
+  const setup = expert ? getExpertSetup(application.data, profile.data?.profile, readiness.data, user, profile.data?.completion) : null
+  const approved = setup?.status === 'approved'
+  const requested = location.pathname.split('/')[2]
+  // Older links to the set-up pages now lead to the one Profile page.
+  if (approved && (application.data || profile.data) && ['verification', 'account'].includes(requested)) return <Navigate to={`/expert/profile${location.hash}`} replace/>
+
   const tabs = admin ? adminTabs.filter(([key]) => {
     if (user.role !== 'staff') return key !== 'team' || user.role === 'superadmin'
     const grants = new Set(user.adminPermissions || [])
@@ -88,19 +98,18 @@ export default function Dashboard() {
     const implies = { 'experts.review':['experts.read'], 'bookings.manage':['bookings.read'], 'users.manage':['users.read'], 'payments.refund':['payments.read'], 'inquiries.manage':['inquiries.read'], 'moderation.manage':['moderation.read'], 'groups.manage':['groups.read'] }
     const can = permission => grants.has(permission) || Object.entries(implies).some(([grant, included]) => grants.has(grant) && included.includes(permission))
     return key === 'account' || (required[key] || []).some(can)
-  }) : expert ? expertTabs : motherTabs
-  const setup = expert ? getExpertSetup(application.data, profile.data?.profile, readiness.data, user, profile.data?.completion) : null
-  const approved = setup?.status === 'approved'
-  const requested = location.pathname.split('/')[2]
+  }) : expert ? approved ? verifiedExpertTabs : expertTabs : motherTabs
   const view = tabs.some(([key])=>key === requested) ? requested : expert ? approved ? 'today' : 'verification' : tabs[0][0]
   const title = tabs.find(([key])=>key === view)?.[1]
-  const setupView = expert && ['verification','profile'].includes(view)
+  const setupView = expert && !approved && ['verification','profile'].includes(view)
   const readOnly = expert && !approved && expertWorkTabs.some(([key])=>key===view)
   const needsCompletion = expert && ['draft','more_info','rejected'].includes(setup.status)
   const workspaceLabel = admin ? 'Admin workspace' : expert ? 'Expert workspace' : 'Mother workspace'
   const date = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Asia/Kolkata' })
   const initials = (user.name || '').replace(/^Dr\.?\s+/i,'').split(/\s+/).filter(Boolean).slice(0,2).map(part=>part[0]).join('').toUpperCase()
-  const mobileTabs = expert ? [expertSetupTabs[0], ...expertWorkTabs.slice(0, 2)] : tabs.slice(0, 3)
+  const mobileTabs = expert
+    ? approved ? [...expertWorkTabs.slice(0, 2), verifiedExpertTabs.at(-1)] : [expertSetupTabs[0], ...expertWorkTabs.slice(0, 2)]
+    : tabs.slice(0, 3)
 
   function go(key, hash = '') {
     navigate(`${base}/${key}${hash}`)
@@ -125,6 +134,7 @@ export default function Dashboard() {
   let content
   if (view === 'account') content = <Account/>
   else if (admin) content = <AdminView key={view} view={view} go={go}/>
+  else if (approved && view === 'profile') content = <ExpertProfilePage user={user} profileResource={profile} readiness={readiness} application={application} onUpdate={refreshSetup} go={go}/>
   else if (setupView) content = (
     <ExpertWorkspace key={`${view}${location.hash}`} user={user} profileResource={profile} application={application} setup={setup}
       initialStep={location.hash === '#documents' ? 'documents' : 'profile'} editFullProfile={view === 'profile'} onUpdate={refreshSetup}/>
@@ -145,16 +155,15 @@ export default function Dashboard() {
           <span className="workspace-brand-mark"><WorkspaceIcon>spa</WorkspaceIcon></span>
           <span>Garbhika<L as="small">{workspaceLabel}</L></span>
         </Link>
-        {expert ? (
+        {expert && !approved ? (
           <>
             <SetupLink setup={setup} active={view === 'verification'} go={go}/>
             <div className="workspace-nav-group">
-              <L className="workspace-nav-label">Available now</L>
               <WorkspaceNav tabs={expertSetupTabs} view={view} go={go}/>
             </div>
             <div className="workspace-nav-group">
-              <L className="workspace-nav-label">{approved ? 'Workspace' : 'Workspace · read only'}</L>
-              <WorkspaceNav tabs={expertWorkTabs} view={view} go={go} pending={!approved}/>
+              <L className="workspace-nav-label">Workspace · read only</L>
+              <WorkspaceNav tabs={expertWorkTabs} view={view} go={go} pending/>
             </div>
           </>
         ) : (
@@ -190,13 +199,13 @@ export default function Dashboard() {
           {readOnly && (
             <section className="workspace-readonly-notice" aria-label="Read-only access">
               <WorkspaceIcon>visibility</WorkspaceIcon>
-              <div><L as="strong">Read-only workspace</L><L as="p">You can view your details. Editing opens after approval.</L></div>
+              <div><L as="strong">Read-only workspace</L><L as="p">You can view your details. Editing opens once you are verified.</L></div>
               <L as="button" type="button" onClick={()=>go('verification')}>View application</L>
             </section>
           )}
-          {expert && !setupView && !readOnly && !needsCompletion && profile.data?.completion?.complete === false && (
+          {expert && !setupView && view !== 'profile' && !readOnly && !needsCompletion && profile.data?.completion?.complete === false && (
             <section className="expert-dashboard-notice" role="status">
-              <div><L as="strong">{completionTitle(profile.data.completion)}</L><L as="p">{approved ? 'Until then you are not listed and cannot take new appointments. Confirmed appointments are not affected.' : 'This is needed before your application can be approved.'}</L></div>
+              <div><L as="strong">{completionTitle(profile.data.completion)}</L><L as="p">{approved ? 'Until then you are not listed and cannot take new appointments. Confirmed appointments are not affected.' : 'This is needed before your profile can be verified.'}</L></div>
               <L as="button" type="button" onClick={()=>go('profile')}>Complete profile</L>
             </section>
           )}
@@ -270,4 +279,4 @@ function Notifications({role,onOpen,onRead}){
   </div>
  </div>})}{!d.items.length&&<Empty>You are all caught up.</Empty>}</>}</Status>
 }
-function Account(){const user=useSelector(s=>s.auth.user),dispatch=useDispatch(),navigate=useNavigate();return <div className="care-stack"><Card title="Account name">{user.role==='expert'&&user.status==='active'?<><Field name="name" label="Name" defaultValue={user.name} readOnly/><L as="p" className="care-subtle">Your name was checked when you were approved. Email experts@garbhika.com to change it.</L></>:<ActionForm onSubmit={async f=>{await patch('/me',{name:f.get('name')});await dispatch(refreshUser())}}><Field name="name" label="Name" defaultValue={user.name} required minLength={2}/></ActionForm>}</Card><Card title="Change password">{['admin','superadmin'].includes(user.role)?<L as="p">Administrator credentials are managed through the backend environment.</L>:<ActionForm label="Update password" onSubmit={async f=>{if(f.get('newPassword')!==f.get('confirm'))throw new Error('Passwords do not match.');await post('/me/password',{currentPassword:f.get('current'),newPassword:f.get('newPassword')});stopRealtime();await dispatch(signOut());navigate('/login')}}><Field label="Current password" name="current" type="password" autoComplete="current-password" required/><Field label="New password" name="newPassword" type="password" autoComplete="new-password" minLength={8} required/><Field label="Confirm password" name="confirm" type="password" autoComplete="new-password" minLength={8} required/></ActionForm>}</Card>{user.role==='expert'&&<Preferences/>}</div>}
+function Account(){const user=useSelector(s=>s.auth.user),dispatch=useDispatch();return <div className="care-stack"><Card title="Account name">{user.role==='expert'&&user.status==='active'?<><Field name="name" label="Name" defaultValue={user.name} readOnly/><L as="p" className="care-subtle">Your name was checked when you were verified. Email experts@garbhika.com to change it.</L></>:<ActionForm onSubmit={async f=>{await patch('/me',{name:f.get('name')});await dispatch(refreshUser())}}><Field name="name" label="Name" defaultValue={user.name} required minLength={2}/></ActionForm>}</Card><PasswordCard role={user.role}/>{user.role==='expert'&&<Preferences/>}</div>}

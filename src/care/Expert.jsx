@@ -399,7 +399,7 @@ export function ExpertServiceEditor({ profile, services, onSave }) {
       {!approved && (
         <>
           {profile.serviceTypes?.map(type => <L as="div" key={type} className="workspace-service-row">{serviceLabels[type] || type}</L>)}
-          <L as="p" className="care-subtle">You can add session prices and durations after admin approval.</L>
+          <L as="p" className="care-subtle">You can add session prices and durations once you are verified.</L>
         </>
       )}
       {approved && (
@@ -416,7 +416,7 @@ export function ExpertProfile() {
     <div className="care-stack">
       <Card title="Application status" action={<Badge>{profile.verification.status}</Badge>}>
         {profile.verification.reason && <L as="p">{profile.verification.reason}</L>}
-        <L as="button" type="button" onClick={resource.reload}>Refresh approval status</L>
+        <L as="button" type="button" onClick={resource.reload}>Refresh verification status</L>
       </Card>
       <ApplicationPanel onUpdate={resource.reload}/>
       <Card title="Public profile"><ExpertProfileEditor profile={profile} completion={completion} onSave={resource.reload}/></Card>

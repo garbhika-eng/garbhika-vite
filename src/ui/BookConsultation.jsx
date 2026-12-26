@@ -51,7 +51,7 @@ class Connected extends Component {
         <section className="zip-consultation-intro">
           <span className="zip-consultation-eyebrow"><span /> PERSONALISED PREGNANCY SUPPORT</span>
           <h1>Book a session</h1>
-          <p>Choose an approved expert, a service and a time that works for you. Your booking details stay together in one simple form.</p>
+          <p>Choose a verified expert, a service and a time that works for you. Your booking details stay together in one simple form.</p>
         </section>
 
         <section className="zip-consultation-card" aria-labelledby="zip-consultation-title">

@@ -68,7 +68,7 @@ export function ExpertPhotoField({ photoId, onUploaded }) {
       </div>
       <div className="expert-photo-body">
         <L as="p">Upload a clear, recent photo of yourself. JPG, PNG or WebP, up to 5 MB, at least 320 × 320 pixels.</L>
-        <L as="p" className="care-subtle">Our team can review it. Once you are approved and listed, it is shown publicly on your expert profile.</L>
+        <L as="p" className="care-subtle">Our team can review it. Once you are verified, it is shown publicly on your expert profile.</L>
         <input ref={input} type="file" accept={PHOTO_ACCEPT} onChange={choose} hidden aria-label="Profile photo file"/>
         <div className="expert-photo-actions">
           <L as="button" type="button" disabled={busy} onClick={() => input.current?.click()}>{photoId || file ? 'Change photo' : 'Choose photo'}</L>

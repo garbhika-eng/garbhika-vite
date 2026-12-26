@@ -122,7 +122,7 @@ export const pageContent = {
         { title: 'They apply', text: 'The professional shares their qualifications, registration details and experience.' },
         { title: 'They upload documents', text: 'Identity, degree and a qualification for each service they want to offer, along with their own photo.' },
         { title: 'Our team reviews', text: 'Every application is reviewed before a profile can appear to families.' },
-        { title: 'They are listed', text: 'Approved experts show their services on their profile and set their own available times.' },
+        { title: 'They are listed', text: 'Verified experts show their services on their profile and set their own available times.' },
       ],
       links: [['Become an expert', '/join-as-expert']],
     },
@@ -944,7 +944,7 @@ export const pageContent = {
       columns: ['Word', 'Meaning'],
       rows: [
         ['Service', 'One of the areas of support, such as nutrition or yoga'],
-        ['Expert', 'A professional whose application has been approved'],
+        ['Expert', 'A professional who has been verified'],
         ['Session', 'A booked video conversation or class with an expert'],
         ['Time request', 'Asking for a day and window when listed slots do not suit you'],
         ['Dashboard', 'Your signed-in space for sessions and profile'],
@@ -1013,12 +1013,12 @@ export const pageContent = {
         ['Pending admin review', 'Wait for our team; you can check back in your workspace'],
         ['More information requested', 'Read the feedback and send what is asked for'],
         ['Changes needed before resubmission', 'Fix the points noted and submit again'],
-        ['Approved', 'Set up your sessions, hours and bookings'],
+        ['Verified', 'Set up your sessions, hours and bookings'],
       ],
     },
     {
       type: 'steps',
-      heading: 'After you are approved',
+      heading: 'After you are verified',
       items: [
         { title: 'Describe your sessions', text: 'Set a title, service type, length and price.' },
         { title: 'Add your hours', text: 'Choose working days and times.' },

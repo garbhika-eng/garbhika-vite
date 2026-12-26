@@ -1,4 +1,5 @@
 import { AdminExpertPhoto } from './AdminExpertPhoto.jsx'
+import { AdminAccountDetails } from './AdminAccountDetails.jsx'
 import { CompletionNotice } from './CompletionNotice.jsx'
 import {approvalState} from './verification.js'
 import {L} from '../i18n/Locale.jsx'
@@ -52,20 +53,23 @@ export default function AdminView({view,go}) {
  const finished=affected=>{if(affected?.length){setModal({type:'affected',items:affected});r.reload()}else done()}
  const showUnavailable=()=>{close();if(view==='bookings'){setShow('unavailable');setPage(1)}else go('bookings','#unavailable')}
  const pager=data=><Pager page={page} limit={25} total={data.total} onPage={setPage}/>
+ const openAccount=account=>setModal({type:'accountDetails',accountId:account._id})
+ // A mother's or expert's name in any list opens her account.
+ const person=(record,fallback)=>can('users.read')&&record?._id?<button type="button" className="care-name-link" translate="no" onClick={()=>openAccount(record)}>{record.name||fallback||'—'}</button>:record?.name||fallback||'—'
  return <><div className={r.loading&&r.data?'care-busy':''}><Status resource={r}>{d=>{
  if(view==='team')return <StaffManagement data={d} reload={r.reload}/>
  if(view==='overview')return <div className="care-stack">
   <div className="care-metrics care-metrics-admin">{[
-   ['Active mothers',d.mothers,'group'],['Approved experts',d.experts,'verified'],
+   ['Active mothers',d.mothers,'group'],['Verified experts',d.experts,'verified',d.expertsOnWebsite===undefined?'':`${d.expertsOnWebsite} shown on the website`],
    ['Sessions',d.sessions,'event'],['Gross payments',money(d.gmv),'payments'],
-  ].map(([label,value,icon])=><Card key={label} title={label} className="care-metric" action={<span className="care-session-icon"><CareIcon>{icon}</CareIcon></span>}>
-   <div className="care-stat">{value??'—'}</div>
+  ].map(([label,value,icon,note])=><Card key={label} title={label} className="care-metric" action={<span className="care-session-icon"><CareIcon>{icon}</CareIcon></span>}>
+   <div className="care-stat">{value??'—'}</div>{note&&<L as="small" className="care-stat-note">{note}</L>}
   </Card>)}</div>
   <Card title="Action queue" className="care-record-card">
    <div className="care-admin-queue">{[
     ['Reported messages',d.reportedMessages,'moderation','','sms_failed'],
     ['Sessions with an unavailable expert',d.affectedSessions,'bookings','#unavailable','person_off'],
-    ['Expert applications',d.pendingExperts,'experts','','how_to_reg'],
+    ['Applications waiting for review',d.pendingExperts,'experts','','how_to_reg'],
     ['Documents to review',d.pendingDocuments,'experts','#approved','description'],
     ['Session requests',d.pendingRequests,'bookings','','inbox'],
     ['Sessions not marked complete',d.unfinishedSessions,'bookings','#unfinished','pending_actions'],
@@ -95,7 +99,7 @@ export default function AdminView({view,go}) {
      </L>)}
     </div>
    </div>
-   <Table label="Expert applications" items={rows} empty={r.loading?'Loading…':empty[expertFilter]} columns={[
+   <Table label="Expert applications" onOpen={e=>setModal({type:'expertDetails',item:e,canReview:can('experts.review')})} items={rows} empty={r.loading?'Loading…':empty[expertFilter]} columns={[
     ['user','Expert',e=><div className="care-person-cell">
      <span className="care-person-avatar" aria-hidden="true">{(e.user?.name||'').trim().split(/\s+/).slice(0,2).map(word=>word[0]).join('').toUpperCase()||'—'}</span>
      <div className="care-cell-text"><L as="button" type="button" className="care-text-action" onClick={()=>setModal({type:'expertDetails',item:e,canReview:can('experts.review')})}>{e.user?.name||'—'}</L>{e.headline&&<small>{e.headline}</small>}</div>
@@ -125,8 +129,8 @@ export default function AdminView({view,go}) {
    </div></div>}
    <Table label={title} items={d.items} empty={r.loading?'Loading…':'Nothing here yet.'} columns={[
     ['createdAt','Created',booking=><DateCell value={booking.createdAt}/>],
-    ['mother','Mother',booking=><CellText>{booking.mother?.name||booking.name}</CellText>],
-    ['expert','Expert',booking=>booking.expert?.name||booking.expertName],
+    ['mother','Mother',booking=><CellText>{person(booking.mother,booking.name)}</CellText>],
+    ['expert','Expert',booking=>person(booking.expert,booking.expertName)],
     ['startAt','Session',booking=><DateCell value={booking.startAt||booking.preferredDate} empty="Awaiting a time"/>],
     ['status','Status',booking=><div className="care-cell-text"><Badge>{booking.status}</Badge>{booking.expertUnavailable&&<L as="small">Expert unavailable</L>}</div>],
     ['payment','Payment',booking=><PaymentCell payment={booking.payment}/>],
@@ -153,8 +157,8 @@ export default function AdminView({view,go}) {
    {pager(d)}
   </Card>
  }
- if(view==='users')return <Card title="Users" className="care-record-card"><Field label="Find by name or email" type="search" value={search} onChange={e=>setSearch(e.target.value)}/><Table label="Users" items={d.items} empty={r.loading?'Loading…':term?'No account matches that search.':'Nothing here yet.'} columns={[
-  ['name','Name',account=><CellText>{account.name}</CellText>],
+ if(view==='users')return <Card title="Users" className="care-record-card"><div className="care-search"><Field label="Find by name or email" type="search" placeholder="Type a name or email" value={search} onChange={e=>setSearch(e.target.value)}/></div><Table label="Users" onOpen={openAccount} items={d.items} empty={r.loading?'Loading…':term?'No account matches that search.':'Nothing here yet.'} columns={[
+  ['name','Name',account=><button type="button" className="care-name-link" translate="no" onClick={()=>openAccount(account)}>{account.name||'—'}</button>],
   ['email','Email'],
   ['role','Role',account=><L>{readableStatus(account.role)}</L>],
   ['status','Status',account=><Badge>{account.status||'active'}</Badge>],
@@ -170,8 +174,8 @@ export default function AdminView({view,go}) {
 if(view==='audit')return <Card title="Audit history"><Table label="Audit history" items={d.items} columns={[['createdAt','Time',a=><DateCell value={a.createdAt}/>],['actorEmail','Actor'],['action','Action',a=>auditActionLabel(a.action)],['resourceId','Target',a=>a.target||'—'],['details','Reason',a=>a.details?.reason||'—']]}/>{pager(d)}</Card>
  if(view==='settings')return <div className="care-stack"><Card title="Membership policies"><Table items={Object.entries(d.plans).map(([id,p])=>({_id:id,...p}))} columns={[['name','Plan'],['price','Monthly price',p=>money(p.price)],['credits','Session credits']]}/><L as="p">Session credits reset at renewal. Free cancellation is available at least 12 hours before start.</L></Card><Card title="Operational settings">{d.items.map(x=><L as="p" key={x._id}>{x.key}: {typeof x.value==='object'?JSON.stringify(x.value):String(x.value)}</L>)}{user.role==='superadmin'?<ActionForm label="Update setting" onSubmit={f=>call('/admin/care/settings',{key:f.get('key'),value:f.get('value')},'PUT')} onDone={r.reload}><Field label="Setting"><select name="key"><L as="option" value="payoutTdsPct">TDS percentage (set with your accountant)</L><L as="option" value="supportEmail">Support email</L></select></Field><Field name="value" label="Value" required/></ActionForm>:<L as="p">Superadmin access is required to change settings.</L>}</Card><Card title="Care-plan templates">{d.templates.map(t=><L as="p" key={t._id}>{t.title} · {t.category}</L>)}{user.role!=='staff'?<ActionForm label="Add template" onSubmit={f=>post('/admin/care/templates',{title:f.get('title'),category:f.get('category'),frequency:'daily'})} onDone={r.reload}><Field name="title" label="Template task" required/><Field label="Category"><select name="category">{['Nutrition','Movement','Mind'].map(x=><L as="option" key={x}>{x}</L>)}</select></Field></ActionForm>:<L as="p">Administrator access is required to add care-plan templates.</L>}</Card><PolicyTools/></div>
  return null
- }}</Status></div>{modal&&<Modal title={{createBooking:'Book for a customer',expertDetails:'Expert details',cancelBooking:'Cancel appointment and refund',verification:'Expert verification',reopen:'Reopen application review',refund:'Issue a refund',reassign:'Reassign session',user:'Update account status',inquiry:'Inquiry status',review:'Review moderation',group:'Group-session approval',payout:'Record completed payout',message:'Reported message review',complete:'Mark session complete',affected:'Sessions that need attention'}[modal.type]} close={close} wide={modal.type==='expertDetails'||modal.type==='verification'} booking={modal.type==='createBooking'}>
- {modal.type==='createBooking'?<AdminBookingForm onDone={done}/>:modal.type==='expertDetails'?<ExpertDetails item={modal.item} canReview={modal.canReview} onSaved={done}/>:modal.type==='verification'?<Verification item={modal.item} onDone={finished}/>:modal.type==='reopen'?<ActionForm label="Reopen application review" onDone={done} onSubmit={f=>call(`/admin/experts/${modal.item._id}/verification`,{status:'pending',reason:f.get('reason')},'PATCH')}><L as="p">The previous verdict remains in the audit history. The expert returns to Pending review.</L><Field label="Reason for reopening" name="reason" required minLength={3}/></ActionForm>:modal.type==='message'?<ReportedMessage item={modal.item} canClose={can('moderation.manage')} onDone={done}/>:modal.type==='affected'?<AffectedSessions items={modal.items} onShow={can('bookings.read')?showUnavailable:null}/>:<ActionForm key={modal.type} label="Confirm action" onDone={modal.type==='user'?undefined:done} onSubmit={f=>{
+ }}</Status></div>{modal&&<Modal title={{createBooking:'Book for a customer',expertDetails:'Expert details',accountDetails:'Account details',cancelBooking:'Cancel appointment and refund',verification:'Expert verification',reopen:'Reopen application review',refund:'Issue a refund',reassign:'Reassign session',user:'Update account status',inquiry:'Inquiry status',review:'Review moderation',group:'Group-session approval',payout:'Record completed payout',message:'Reported message review',complete:'Mark session complete',affected:'Sessions that need attention'}[modal.type]} close={close} wide={['expertDetails','verification','accountDetails'].includes(modal.type)} booking={modal.type==='createBooking'}>
+ {modal.type==='createBooking'?<AdminBookingForm onDone={done}/>:modal.type==='accountDetails'?<AdminAccountDetails id={modal.accountId} selfId={user.id} canManage={can('users.manage')} onStatusChange={item=>setModal({type:'user',item})}/>:modal.type==='expertDetails'?<ExpertDetails item={modal.item} canReview={modal.canReview} onSaved={done}/>:modal.type==='verification'?<Verification item={modal.item} onDone={finished}/>:modal.type==='reopen'?<ActionForm label="Reopen application review" onDone={done} onSubmit={f=>call(`/admin/experts/${modal.item._id}/verification`,{status:'pending',reason:f.get('reason')},'PATCH')}><L as="p">The previous verdict remains in the audit history. The expert returns to Pending review.</L><Field label="Reason for reopening" name="reason" required minLength={3}/></ActionForm>:modal.type==='message'?<ReportedMessage item={modal.item} canClose={can('moderation.manage')} onDone={done}/>:modal.type==='affected'?<AffectedSessions items={modal.items} onShow={can('bookings.read')?showUnavailable:null}/>:<ActionForm key={modal.type} label="Confirm action" onDone={modal.type==='user'?undefined:done} onSubmit={f=>{
  const x=modal.item,reason=f.get('reason')
  if(modal.type==='refund')return post(`/admin/bookings/${x._id}/refund`,{fraction:Number(f.get('fraction')),reason})
  if(modal.type==='cancelBooking')return post(`/admin/bookings/${x._id}/cancel`,{reason})
@@ -285,7 +289,7 @@ function Verification({ item, onDone }) {
       <p className="care-subtle">Open the documents above and compare them with the expert details. Then confirm your review and choose a verdict.</p>
       {approval.blockers.length > 0 && (
         <div className="verification-blockers" role="status">
-          <strong>To approve, first resolve:</strong>
+          <strong>To verify, first resolve:</strong>
           <ul>{approval.blockers.map(blocker => <li key={blocker}>{blocker}</li>)}</ul>
         </div>
       )}
@@ -322,7 +326,7 @@ function Verification({ item, onDone }) {
             <L as="option" value="">Choose a verdict</L>
             <L as="option" value="more_info">Request changes</L>
             <L as="option" value="rejected">Reject application</L>
-            <L as="option" value="approved" disabled={!approval.canApprove}>Approve application</L>
+            <L as="option" value="approved" disabled={!approval.canApprove}>Verify expert</L>
           </select>
         </Field>
         {reasonRequired && <Field label={decision === 'rejected' ? 'Reason for rejection' : 'What must the expert change?'} name="reason" required minLength={3}/>}
@@ -337,7 +341,7 @@ function Verification({ item, onDone }) {
           </Field>
         </details>}
         {decision === 'approved' && approval.canApprove && (
-          <p className="verification-publish-note">Approval verifies the application. The expert appears in customer discovery only after completing their profile, adding a service, setting availability, and switching on bookings.</p>
+          <p className="verification-publish-note">The expert is marked Verified. She appears in customer discovery only after completing their profile, adding a service, setting availability, and switching on bookings.</p>
         )}
       </ActionForm>
     </Card>

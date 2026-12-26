@@ -46,7 +46,7 @@ const ctaFacts = [
   ['videocam', 'Online sessions', 'Meet your expert by video, from wherever you are comfortable.'],
   ['event_available', 'A time that suits you', 'Pick an open slot, or send a morning, afternoon or evening request.'],
   ['payments', 'Fee shown first', 'See the price and session length before you confirm.'],
-  ['verified_user', 'Reviewed applications', 'Our team reviews each expert application before approval.'],
+  ['verified_user', 'Reviewed applications', 'Our team reviews each expert application before verification.'],
 ]
 
 // Pick an icon from the section id / heading so every card gets a visual cue.

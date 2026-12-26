@@ -46,7 +46,7 @@ export function CredentialReview({ expertId, renderDocument, onChanged }) {
   return <Status resource={resource}>{data => {
     const documents = data.profile.verification.documents || []
     return <Card title="Submitted documents">
-      <p className="care-subtle">Review the files and expiry dates below. Missing or expired required documents prevent approval.</p>
+      <p className="care-subtle">Review the files and expiry dates below. Missing or expired required documents prevent verification.</p>
       {!documents.length ? <Empty>No documents uploaded yet.</Empty> : (
         <div className="verification-document-list">
           {documents.map((doc, index) => (

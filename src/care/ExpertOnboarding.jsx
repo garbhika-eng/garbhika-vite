@@ -27,7 +27,7 @@ export const serviceOptions=[
 const groups=[
  ['Professional details',['Full name, email address and a password','Professional role or headline','Registration body and number','Years of experience, city and languages','A short professional background']],
  ['Documents',['Identity document (Aadhaar or PAN)','Your highest relevant degree certificate','One qualification document for each service you choose','PDF, JPG or PNG, up to 10 MB each','An expiry date wherever your document checklist asks for one']],
- ['Your photo (required)',['A clear, recent photo of you','JPEG, PNG or WebP, up to 5 MB, at least 320 pixels on each side','Shown on your public profile once your application is approved']],
+ ['Your photo (required)',['A clear, recent photo of you','JPEG, PNG or WebP, up to 5 MB, at least 320 pixels on each side','Shown on your public profile once you are verified']],
 ]
 const applySteps=[
  ['Create your account','Add your professional details below, then verify your email with the code we send.'],
@@ -42,7 +42,7 @@ function applicationStep(user,data){
  if(data.status==='approved')return 4
  return data.status==='pending'&&data.submittedAt?3:2
 }
-const names={draft:'Complete your application',pending:'Pending admin review',more_info:'More information requested',rejected:'Changes needed before resubmission',approved:'Approved'}
+const names={draft:'Complete your application',pending:'Pending admin review',more_info:'More information requested',rejected:'Changes needed before resubmission',approved:'Verified'}
 
 export function ExpertApplication(){
  const {user,checked}=useSelector(s=>s.auth),location=useLocation(),navigate=useNavigate(),dispatch=useDispatch()
@@ -97,7 +97,7 @@ export function ExpertApplication(){
   </section>
 
   <section id="application" className="join-block join-application" aria-label="Expert application" tabIndex={-1}><Card title={expert?'Your application':'Start your application'}>
-   {!expert&&<p className="expert-onboarding-explainer">Your details create a private draft account. You will not appear to customers unless your application is approved and your profile, services and availability are ready.</p>}
+   {!expert&&<p className="expert-onboarding-explainer">Your details create a private draft account. You will not appear to customers until you are verified and your profile, services and availability are ready.</p>}
    {!checked?<p role="status">Checking your session…</p>:user?(expert?(verifiedChoice?<section className="expert-next-step" aria-labelledby="expert-next-step-title"><p className="care-badge">Email verified</p><h3 id="expert-next-step-title">Choose your next step</h3><p>Your account and professional details are saved. Open your dashboard now, or continue to upload the documents required for your application.</p><div className="expert-next-step-actions"><button type="button" className="primary" onClick={()=>openWorkspace('/expert/today')}>Go to dashboard</button><button type="button" onClick={()=>openWorkspace('/expert/verification#documents')}>Complete profile &amp; submit</button></div></section>:<><p>Your account details are saved. Complete the document and submission steps below. <Link to="/expert/verification#documents">Open expert profile</Link></p><ApplicationPanel resource={application} onUpdate={application.reload}/></>):<div><p>You are signed in with a {user.role} account. Sign out to start a separate expert application.</p><button type="button" onClick={signOutForApplication} disabled={busy}>Sign out and start application</button></div>):saved?<div role="status"><p>Your details are saved. Verify the email code to choose your next step.</p></div>:<form className="care-form" onSubmit={save}>
    <div className="expert-form-section"><h3>Professional details</h3><p>Tell us about your qualifications and the care you provide.</p><div className="care-grid expert-application-grid"><Field label="Full name" name="name" required minLength={2}/><Field label="Email" name="email" type="email" required/><Field label="Password" name="password" type="password" required minLength={8} autoComplete="new-password"/><Field label="Professional role / headline" name="headline" required/><Field label="Registration body and number" name="registration" required minLength={3}/><Field label="Years of experience" name="yearsExp" type="number" min={0} step={1} required/><Field label="City" name="city" required/><Field label="Languages (comma separated)" name="languages" required/></div>
    <fieldset className="expert-services-choice"><legend>Which services are you qualified to provide?</legend><p>Select one or more. We’ll ask for qualification documents for each selected service.</p><div>{serviceOptions.map(([type,label,doc])=><label key={type} className={selectedServices.includes(type)?'selected':''}><input type="checkbox" checked={selectedServices.includes(type)} onChange={e=>setSelectedServices(v=>e.target.checked?[...v,type]:v.filter(x=>x!==type))}/><span><b>{label}</b><small>Document: {doc}</small></span></label>)}</div></fieldset>

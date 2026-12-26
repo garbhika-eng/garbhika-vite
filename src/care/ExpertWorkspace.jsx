@@ -19,7 +19,7 @@ const statusLabels = {
   pending: ['Under review', 'hourglass_top', 'review'],
   more_info: ['Action needed', 'feedback', 'attention'],
   rejected: ['Application declined', 'error', 'attention'],
-  approved: ['Approved', 'verified', 'done'],
+  approved: ['Verified', 'verified', 'done'],
 }
 
 export function WorkspaceIcon({ children, className = '' }) {
@@ -38,7 +38,7 @@ export function getExpertSetup(application, profile, readiness, user, completion
   }
   const [label, icon, tone] = statusLabels[status] || statusLabels.draft
   return {
-    status, complete, label: readiness?.listed ? 'Approved · Live' : label, icon, tone,
+    status, complete, label: readiness?.listed ? 'Verified · Taking bookings' : label, icon, tone,
     count: Object.values(complete).filter(Boolean).length,
     listed: Boolean(readiness?.listed),
   }
@@ -73,7 +73,7 @@ function ApplicationTimeline({ application, profile, setup, onRefresh }) {
     ['Account created', shortDate(profile.createdAt), 'done'],
     ['Application submitted', shortDate(application?.submittedAt) || (submitted ? 'Submitted' : 'After you upload your documents'), submitted ? 'done' : 'current'],
     ['Document & registration check', reviewText, status === 'approved' ? 'done' : draft ? '' : 'current'],
-    ['Approved & live', listed ? 'Visible in the expert directory' : status === 'approved' ? 'Finish your booking setup to publish' : 'We’ll notify you when your status changes', listed ? 'done' : ''],
+    ['Open for booking', listed ? 'Mothers can book you' : status === 'approved' ? 'Finish your booking setup' : 'We’ll notify you when your status changes', listed ? 'done' : ''],
   ]
   return (
     <section className="care-card workspace-timeline-card">
@@ -107,7 +107,7 @@ export function ExpertWorkspace({ user, profileResource, application, setup, ini
     pending: ['Under review', 'Your application is with our team.', 'You can check your status here and continue setting up your public profile.'],
     more_info: ['Action needed', 'Your application needs an update.', 'Review the feedback, update the requested information and resubmit your application.'],
     rejected: ['Application declined', 'Your application was reviewed.', 'Check the feedback from the verification team before resubmitting.'],
-    approved: ['Approved', listed ? 'You’re live on Garbhika.' : 'You’re verified on Garbhika.', listed ? 'Mothers can find your profile and book available times.' : 'Add your services and availability, then turn on Accepting bookings to appear in the expert directory.'],
+    approved: ['Verified', listed ? 'You’re taking bookings.' : 'You’re verified on Garbhika.', listed ? 'Mothers can find your profile and book available times.' : 'Add your services and availability, then turn on Accepting bookings so mothers can book you.'],
   }[status] || ['Get verified', welcome, 'Use the checklist to complete your expert setup.']
   async function refresh() {
     setRefreshError('')
@@ -150,7 +150,7 @@ export function ExpertWorkspace({ user, profileResource, application, setup, ini
                     : step[0] === 'documents' ? <ApplicationPanel resource={application} onUpdate={onUpdate}/>
                     : step[0] === 'availability' ? <ExpertCalendar setup onSave={onUpdate} readOnly={status !== 'approved'}/>
                     : <div>
-                        <L as="p">{profile.verification.introCallAt || profile.verification.checks?.[3] ? 'The verification team has recorded your intro call.' : status === 'approved' ? 'No intro call was needed for your approval.' : 'If the verification team needs an intro call, they’ll confirm the time with you directly.'}</L>
+                        <L as="p">{profile.verification.introCallAt || profile.verification.checks?.[3] ? 'The verification team has recorded your intro call.' : status === 'approved' ? 'No intro call was needed for your verification.' : 'If the verification team needs an intro call, they’ll confirm the time with you directly.'}</L>
                         {!setup.complete.call && <L as="a" className="workspace-inline-link" href="mailto:experts@garbhika.com?subject=Garbhika%20expert%20intro%20call">Email the team about an intro call</L>}
                       </div>
                   )}
@@ -161,7 +161,7 @@ export function ExpertWorkspace({ user, profileResource, application, setup, ini
               <ApplicationTimeline application={application.data} profile={profile} setup={setup} onRefresh={refresh}/>
               {refreshError && <p role="alert" className="care-error">{refreshError}</p>}
               <section className="care-card workspace-unlocks">
-                <L as="h3">{status === 'approved' ? 'Your workspace tools' : 'What unlocks after approval'}</L>
+                <L as="h3">{status === 'approved' ? 'Your workspace tools' : 'What unlocks once you are verified'}</L>
                 <ul>{afterApproval.map(([icon, label])=><li key={icon}><WorkspaceIcon>{icon}</WorkspaceIcon><L>{label}</L></li>)}</ul>
               </section>
               <section className="care-card workspace-support">

@@ -238,3 +238,41 @@
 /* Nine queue items: three even rows on wide screens; a lone last item fills its row otherwise. */
 @media(min-width:1100px){.care-admin-queue{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:541px) and (max-width:1099px){.care-admin-queue button:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* Lists that open a record */
+.care-root .care-data-table tr.care-row-link {cursor:pointer}
+.care-root .care-data-table tr.care-row-link:hover td {background:#f8f0f9}
+.care-root .care-name-link {display:inline;min-height:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--care-plum);font-size:inherit;font-weight:800;text-align:start;text-underline-offset:3px;overflow-wrap:anywhere}
+.care-root .care-name-link:hover,.care-root .care-name-link:focus-visible {background:transparent;text-decoration:underline}
+.care-root .care-search {max-width:460px;margin-bottom:16px}
+.care-stat-note {display:block;margin-top:2px;color:var(--care-muted);font-size:12px}
+/* One account, seen by the admin */
+.care-account-view {min-width:0}
+.care-account-head {display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.care-account-head > div {display:grid;gap:3px;flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+.care-account-head strong {font-size:18px}
+.care-account-head small {color:var(--care-muted)}
+.care-account-head .care-person-avatar {width:56px;height:56px;font-size:18px}
+.care-account-tags {display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.care-facts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.care-facts > div {display:grid;align-content:start;gap:3px;min-width:0;padding:10px 12px;border:1px solid var(--care-line);border-radius:10px;background:#fbf8fb}
+.care-facts > div > span {color:var(--care-muted);font-size:12px}
+.care-facts > div > strong {font-size:14px;overflow-wrap:anywhere;white-space:pre-line}
+.care-facts > .care-fact-wide,.care-facts > div:last-child:nth-child(odd) {grid-column:1/-1}
+@media(max-width:620px){.care-facts{grid-template-columns:minmax(0,1fr)}}
+.care-doc-list {display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.care-doc-list li {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid var(--care-line);border-radius:10px}
+.care-doc-list li > span:first-child {display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+.care-doc-list small {color:var(--care-muted)}
+
+/* A verified expert's one Profile page */
+.expert-profile-page > div {scroll-margin-top:84px}
+.care-root .expert-summary {display:flex;flex-wrap:wrap;align-items:center;gap:20px}
+.care-root .expert-summary-photo {display:grid;place-items:center;flex:none;width:136px;height:136px;border-radius:20px;object-fit:cover;object-position:50% 20%;background:#f4eaf5;color:var(--care-plum);font-size:34px;font-weight:700}
+.expert-summary-text {display:grid;gap:4px;min-width:0;flex:1 1 220px;overflow-wrap:anywhere}
+.care-root .expert-summary-text h2 {margin:0;font-size:24px}
+.expert-summary-text p {margin:0;color:var(--care-muted)}
+.expert-section-nav {display:flex;flex-wrap:wrap;gap:8px}
+.care-root .expert-section-nav button {min-height:36px;padding:6px 14px;border:1px solid var(--care-line);border-radius:999px;background:#fff;color:var(--care-plum);font-size:13px;font-weight:650}
+.care-root .expert-section-nav button:hover {background:#f2e9f3}
+.care-root .expert-note-icon {font-size:15px;vertical-align:-2px}

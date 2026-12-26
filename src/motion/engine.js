@@ -212,7 +212,8 @@ export function createEngine(root) {
       const cs = getComputedStyle(el)
       const height = el.offsetHeight
       if (height < 30 || height > 90 || !hasSurface(cs) || parseFloat(cs.borderTopLeftRadius) < 8) continue
-      const shine = (cs.position === 'static' || cs.position === 'relative') && getComputedStyle(el, '::after').content === 'none'
+      // The shine clips its button, so buttons with a badge hanging outside (the bell) are left out.
+      const shine = (cs.position === 'static' || cs.position === 'relative') && getComputedStyle(el, '::after').content === 'none' && !el.matches('.care-bell')
       found.push([el, shine])
     }
     for (const [el, shine] of found) {
