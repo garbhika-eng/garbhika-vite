@@ -6,7 +6,14 @@ import { useSelector } from 'react-redux'
 import { get, friendlyErrorMessage } from '../api/client.js'
 import './care.css'
 import './panel-polish.css'
-export function useData(path,poll=0) {
+// Reads every page of a list, for pickers that must offer all the choices.
+export async function getAll(path) {
+ const join=path.includes('?')?'&':'?';let items=[],result
+ for(let page=1;page<=30;page++){result=await get(`${path}${join}limit=100&page=${page}`);items=items.concat(result.items||[]);if(page*100>=(result.total||0))break}
+ return {...result,items}
+}
+// keep: hold the last result on screen while the next one loads (search boxes and page buttons).
+export function useData(path,poll=0,{keep=false,all=false}={}) {
  const user=useSelector(s=>s.auth.user),identity=`${user?.id||user?._id||'guest'}:${user?.role||'guest'}`,key=`${identity}:${path||'none'}`
  const [data,setData]=useState(null),[error,setError]=useState(''),[loading,setLoading]=useState(true),[revision,setRevision]=useState(0),[loadedKey,setLoadedKey]=useState('')
  const reload=useCallback(()=>setRevision(x=>x+1),[])
@@ -15,18 +22,18 @@ export function useData(path,poll=0) {
   let live=true,timer
   const fresh=lastKey.current!==key+'|'+path
   lastKey.current=key+'|'+path
-  if(fresh){setData(null);setError('');setLoading(!!path);setLoadedKey('')}
+  if(fresh){if(!keep||!path){setData(null);setLoadedKey('')}setError('');setLoading(!!path)}
   if(!path){setLoading(false);setLoadedKey(key);return ()=>{live=false}}
   async function load(){
-   try {const result=await get(path);if(live){setData(result);setError('')}}
+   try {const result=await (all?getAll(path):get(path));if(live){setData(result);setError('')}}
    catch(e){if(live)setError(friendlyErrorMessage(e?.message))}
    finally{if(live){setLoading(false);setLoadedKey(key);if(poll)timer=setTimeout(load,poll)}}
   }
   load()
   return ()=>{live=false;clearTimeout(timer)}
- },[path,key,revision,poll])
+ },[path,key,revision,poll,keep,all])
  const current=loadedKey===key
- return {data:current?data:null,error:current?error:'',loading:!current||loading,reload}
+ return {data:current||keep&&path?data:null,error:current?error:'',loading:!current||loading,reload}
 }
 export function Status({resource,children}) {if(resource.loading&&!resource.data)return <div className="care-skeleton" role="status">Loading your space…</div>;if(resource.error&&!resource.data)return <div role="alert" className="care-error">{resource.error} <L as="button" onClick={resource.reload}>Retry</L></div>;return <>{resource.error&&<div role="status" className="care-error">Showing last available data. {resource.error} <L as="button" onClick={resource.reload}>Retry</L></div>}{children(resource.data)}</>}
 export function CareIcon({children}) {
@@ -48,7 +55,7 @@ const statusLabels = {
 const statusTones = {
  confirmed:'positive', active:'positive', approved:'positive', completed:'positive', live:'positive',
  paid:'positive', captured:'positive', credit_used:'positive', resolved:'positive',
- held:'pending', pending:'pending', requested:'pending', proposed:'pending', review:'pending', more_info:'pending',
+ awaiting_completion:'pending', held:'pending', pending:'pending', requested:'pending', proposed:'pending', review:'pending', more_info:'pending',
  in_progress:'info', refunded:'info', new:'info',
  expired:'muted', not_required:'muted', draft:'muted',
  rejected:'negative', suspended:'negative', cancelled:'negative', cancelled_by_mother:'negative',
@@ -125,17 +132,19 @@ export function Modal({title,children,close,wide=false,booking=false}) {
   </section>
  </div>
 }
-export function ActionForm({ children, onSubmit, label = 'Save', onDone, revealSubmitOnEdit = false }) {
+export function ActionForm({ children, onSubmit, label = 'Save', onDone, revealSubmitOnEdit = false, resetOnDone = false }) {
  const [busy,setBusy]=useState(false),[error,setError]=useState(''),[done,setDone]=useState(''),[edited,setEdited]=useState(false)
  async function submit(event) {
   event.preventDefault()
   if (busy || (revealSubmitOnEdit && !edited)) return
+  const form = event.currentTarget
   setBusy(true)
   setError('')
   setDone('')
   try {
-   await onSubmit(new FormData(event.currentTarget))
+   await onSubmit(new FormData(form))
    setDone('Saved successfully.')
+   if (resetOnDone) form.reset()
    onDone?.()
   } catch (error) {
    setError(friendlyErrorMessage(error?.message))
@@ -180,3 +189,19 @@ export function Table({columns,items,actions,label='Records',empty}) {
  </div>
 }
 export function ExportButton({path,filename='garbhika-data.json'}){const [error,setError]=useState('');return <><L as="button" onClick={async()=>{try{const data=await get(path),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),500)}catch(e){setError(e.message)}}}>Download my data</L>{error&&<L as="p" role="alert">{error}</L>}</>}
+export function Pager({page,limit,total,onPage}) {
+ if(!total||total<=limit&&page===1)return null
+ const first=(page-1)*limit+1,last=Math.min(page*limit,total)
+ return <div className="care-pager"><L as="span">{first}–{last} of {total}</L><div className="care-actions"><L as="button" type="button" disabled={page<=1} onClick={()=>onPage(page-1)}>Previous</L><L as="button" type="button" disabled={last>=total} onClick={()=>onPage(page+1)}>Next</L></div></div>
+}
+// A second click is needed before anything is removed.
+export function ConfirmButton({label,question,confirmLabel,keepLabel='Keep',onConfirm}) {
+ const [asking,setAsking]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState('')
+ if(!asking)return <L as="button" type="button" onClick={()=>setAsking(true)}>{label}</L>
+ return <div className="care-confirm" role="group" aria-label={label}>
+  <L>{question}</L>
+  <L as="button" type="button" className="primary" disabled={busy} onClick={async()=>{setBusy(true);setError('');try{await onConfirm();setAsking(false)}catch(e){setError(friendlyErrorMessage(e?.message))}finally{setBusy(false)}}}>{busy?'Please wait…':confirmLabel}</L>
+  <L as="button" type="button" onClick={()=>setAsking(false)}>{keepLabel}</L>
+  {error&&<L as="p" role="alert" className="care-error">{error}</L>}
+ </div>
+}

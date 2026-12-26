@@ -34,7 +34,7 @@ export function getExpertSetup(application, profile, readiness, user, completion
     services: status === 'approved' ? Boolean(checked('service')) : Boolean(application?.serviceTypes?.length || profile?.serviceTypes?.length),
     documents: Boolean(application?.checklist?.length && application.checklist.every(item => item.ready)),
     availability: Boolean(checked('schedule')),
-    call: Boolean(profile?.verification?.checks?.[3]),
+    call: status === 'approved' || Boolean(profile?.verification?.introCallAt || profile?.verification?.checks?.[3]),
   }
   const [label, icon, tone] = statusLabels[status] || statusLabels.draft
   return {
@@ -150,7 +150,7 @@ export function ExpertWorkspace({ user, profileResource, application, setup, ini
                     : step[0] === 'documents' ? <ApplicationPanel resource={application} onUpdate={onUpdate}/>
                     : step[0] === 'availability' ? <ExpertCalendar setup onSave={onUpdate} readOnly={status !== 'approved'}/>
                     : <div>
-                        <L as="p">{setup.complete.call ? 'The verification team has recorded your clinical interview.' : 'If the verification team needs an intro call, they’ll confirm the time with you directly.'}</L>
+                        <L as="p">{profile.verification.introCallAt || profile.verification.checks?.[3] ? 'The verification team has recorded your intro call.' : status === 'approved' ? 'No intro call was needed for your approval.' : 'If the verification team needs an intro call, they’ll confirm the time with you directly.'}</L>
                         {!setup.complete.call && <L as="a" className="workspace-inline-link" href="mailto:experts@garbhika.com?subject=Garbhika%20expert%20intro%20call">Email the team about an intro call</L>}
                       </div>
                   )}

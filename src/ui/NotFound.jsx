@@ -1,7 +1,7 @@
 import React from 'react'
 import { UiTag,UiHead,css,routeHref,invoke,connectPage } from './runtime.jsx'
 import { adapt,mountBridge,updateBridge,unmountBridge,captureField } from './bridge.js'
-import { InlineBookingFields,AuthFields,ExtraView,UiSignOut } from './extras.jsx'
+import { InlineBookingFields,AuthFields,UiSignOut } from './extras.jsx'
 import Navigation from './Navigation.jsx'
 class Component extends React.Component { state = {}; renderVals(){return {}} }
 class Connected extends Component {

@@ -8,8 +8,11 @@ const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).forma
 
 export default function AdminBookingForm({onDone}){
  const [customerSearch,setCustomerSearch]=useState(''),[customerId,setCustomerId]=useState(''),[expertId,setExpertId]=useState(''),[serviceId,setServiceId]=useState(''),[date,setDate]=useState(today()),[startAt,setStartAt]=useState(''),[slots,setSlots]=useState([]),[slotError,setSlotError]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('')
- const customers=useData(`/admin/care/customers?q=${encodeURIComponent(customerSearch)}&limit=50`),experts=useData('/experts?includeAvailability=false')
- const expertItems=experts.data?.items||[],customerItems=customers.data?.items||[]
+ const [term,setTerm]=useState('')
+ useEffect(()=>{const timer=setTimeout(()=>setTerm(customerSearch.trim()),300);return()=>clearTimeout(timer)},[customerSearch])
+ // keep: the form (and the cursor in the search box) stays while the next search loads.
+ const customers=useData(`/admin/care/customers?q=${encodeURIComponent(term)}&limit=50`,0,{keep:true}),experts=useData('/experts?includeAvailability=false',0,{all:true})
+ const expertItems=(experts.data?.items||[]).filter(x=>x.bookable&&x.bookingModes?.instant!==false),customerItems=customers.data?.items||[]
  const expert=expertItems.find(x=>String(x.user?._id||x.user)===expertId)
  const service=expert?.services?.find(x=>x._id===serviceId)
  const eligibleCustomers=useMemo(()=>customerItems.filter(x=>x.status==='active'&&['user','mother'].includes(x.role)),[customerItems])
@@ -31,7 +34,7 @@ export default function AdminBookingForm({onDone}){
  return <div className="admin-booking-form">
   <p className="care-subtle">Create the booking for a customer. Choose an open IST slot. The appointment will follow the configured booking mode. The booking will appear in the customer’s Sessions, the expert’s bookings and the admin booking list.</p>
   {customers.error&&<p role="alert" className="care-error">{customers.error}</p>}{experts.error&&<p role="alert" className="care-error">{experts.error}</p>}
-  {customers.loading||experts.loading?<div className="care-skeleton" role="status">Loading customers and bookable experts…</div>:<form className="care-form" onSubmit={submit}>
+  {!customers.data&&customers.loading||!experts.data&&experts.loading?<div className="care-skeleton" role="status">Loading customers and bookable experts…</div>:<form className="care-form" onSubmit={submit}>
    <Field label="Find customer by name or email"><input type="search" value={customerSearch} onChange={e=>{setCustomerSearch(e.target.value);setCustomerId('')}} placeholder="Start typing a name or email"/></Field>
    <Field label="Customer"><select required value={customerId} onChange={e=>setCustomerId(e.target.value)}><option value="">Choose an active customer</option>{eligibleCustomers.map(x=><option key={x._id} value={x._id}>{x.name} · {x.email}</option>)}</select></Field>
    {!eligibleCustomers.length&&<Empty>No active customer accounts were found.</Empty>}

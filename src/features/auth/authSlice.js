@@ -100,6 +100,12 @@ export const syncSession = createAsyncThunk('auth/syncSession', async (_, { reje
     return data.user
   } catch (e) { return rejectWithValue({ message: e.message, status: e.status }) }
 }, { condition: (_, { getState }) => !!getState().auth.user && !getState().auth.syncing })
+// After the person saves something about themselves. Unlike fetchMe it keeps the page on screen.
+export const refreshUser = createAsyncThunk('auth/refreshUser', async () => {
+  const data = await get('/auth/me')
+  try { localStorage.setItem(USER_KEY, JSON.stringify(data.user)) } catch {}
+  return data.user
+})
 const initialUser = stored()
 const slice = createSlice({
   name: 'auth',
@@ -172,6 +178,9 @@ const slice = createSlice({
         state.syncing = false
         if (action.payload?.status === 401) { state.user = null; clear() }
       })
+    builder.addCase(refreshUser.fulfilled, (state, action) => {
+      if (state.user) state.user = action.payload
+    })
     builder.addCase(signOut.fulfilled, (state) => {
       state.user = null
       state.checked = true

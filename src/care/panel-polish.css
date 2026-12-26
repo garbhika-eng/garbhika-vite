@@ -219,3 +219,22 @@
 .care-admin-queue button strong {margin-inline-start:auto;color:var(--care-plum);font-variant-numeric:tabular-nums}
 @media(max-width:990px){.care-metrics-admin{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.care-admin-queue{grid-template-columns:minmax(0,1fr)}.care-metrics-admin .care-metric .care-stat{font-size:27px}.care-metrics-admin .care-metric h2{font-size:14px}}
+
+/* Page buttons, confirmations, attention list and alerts */
+.care-pager {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--care-muted)}
+.care-confirm {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font-size:13px}
+.care-confirm .care-error {width:100%;margin:0}
+.care-attention {display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.care-attention li {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--care-line);border-left:4px solid #b98cc4;border-radius:12px;background:#fff}
+.care-attention li.urgent {border-left-color:#b23a52;background:#fff7f8}
+.care-attention li > div:first-child {display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+.care-attention small {color:var(--care-muted)}
+.care-busy {opacity:.55}
+.care-bell {position:relative}
+.care-bell-count {position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#b23a52;color:#fff;font:600 11px/18px var(--garbhika-body-font);text-align:center}
+.care-thread {max-height:500px;overflow-y:auto;overscroll-behavior:contain}
+.care-call {width:100%;height:min(70vh,560px);border:0;border-radius:16px;background:#1e1a20}
+.care-contact {display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;overflow-wrap:anywhere}
+/* Nine queue items: three even rows on wide screens; a lone last item fills its row otherwise. */
+@media(min-width:1100px){.care-admin-queue{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:541px) and (max-width:1099px){.care-admin-queue button:last-child:nth-child(odd){grid-column:1/-1}}

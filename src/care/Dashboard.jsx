@@ -4,7 +4,7 @@ import { stopRealtime } from './realtime.js'
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { signOut, fetchMe } from '../features/auth/authSlice.js'
+import { signOut, refreshUser } from '../features/auth/authSlice.js'
 import { post, patch } from '../api/client.js'
 import { useData, Status, Card, Modal, ActionForm, Field, Empty, fmt } from './ui.jsx'
 import { MotherHome, Sessions, CarePlan, JournalPage, Membership, MotherProfile, LibraryPage } from './Mother.jsx'
@@ -13,6 +13,7 @@ import { ExpertWorkspace, WorkspaceIcon, getExpertSetup } from './ExpertWorkspac
 import Messages from './Messages.jsx'
 import AdminView from './Admin.jsx'
 import { CompleteProfileNotice, needsMotherProfile } from './bookingProfile.jsx'
+import Preferences from './Preferences.jsx'
 import './workspace.css'
 
 const motherTabs = [
@@ -72,6 +73,8 @@ export default function Dashboard() {
   const application = useData(expert ? '/expert/profile/application' : null, 15000)
   const profile = useData(expert ? '/expert/profile' : null, 15000)
   const readiness = useData(expert ? '/expert/profile/booking-readiness' : null, 15000)
+  const inbox = useData(user ? '/me/notifications?limit=100' : null, 60000)
+  const unread = (inbox.data?.items || []).filter(item => !item.readAt).length
 
 
   if (!user) return <Navigate to="/login" replace/>
@@ -127,7 +130,7 @@ export default function Dashboard() {
       initialStep={location.hash === '#documents' ? 'documents' : 'profile'} editFullProfile={view === 'profile'} onUpdate={refreshSetup}/>
   )
   else if (expert) content = ({
-    today: <ExpertToday go={go} readOnly={readOnly}/>, requests: <ExpertRequests readOnly={readOnly}/>, bookings: <ExpertBookings readOnly={readOnly}/>, calendar: <ExpertCalendar onSave={readiness.reload} readOnly={readOnly}/>,
+    today: <ExpertToday go={go} readOnly={readOnly}/>, requests: <ExpertRequests readOnly={readOnly}/>, bookings: <ExpertBookings readOnly={readOnly} go={go}/>, calendar: <ExpertCalendar onSave={readiness.reload} readOnly={readOnly}/>,
     clients: <ExpertClients readOnly={readOnly}/>, messages: <Messages readOnly={readOnly}/>, groups: <ExpertGroups readOnly={readOnly}/>, earnings: <ExpertEarnings/>, reviews: <ExpertReviews readOnly={readOnly}/>,
   })[view]
   else content = ({
@@ -178,7 +181,7 @@ export default function Dashboard() {
           </div>
           {expert && <span className={`workspace-pill workspace-header-status ${setup.tone}`}><WorkspaceIcon>{setup.icon}</WorkspaceIcon><L>{setup.label}</L></span>}
           <div className="workspace-header-actions">
-            <L as="button" type="button" className="workspace-icon-button" aria-label="Open notifications" onClick={()=>setNotifications(true)}><WorkspaceIcon>notifications</WorkspaceIcon></L>
+            <L as="button" type="button" className="workspace-icon-button care-bell" aria-label={unread ? `Open notifications, ${unread} unread` : 'Open notifications'} onClick={()=>setNotifications(true)}><WorkspaceIcon>notifications</WorkspaceIcon>{unread > 0 && <span className="care-bell-count" aria-hidden="true">{unread > 9 ? '9+' : unread}</span>}</L>
             <L as="button" type="button" className="workspace-icon-button workspace-mobile-menu" aria-label="Open workspace menu" onClick={()=>setMore(true)}><WorkspaceIcon>menu</WorkspaceIcon></L>
           </div>
         </header>
@@ -223,9 +226,48 @@ export default function Dashboard() {
           <L as="button" type="button" onClick={leave}>Sign out</L>
         </div>
       </Modal>}
-      {notifications && <Modal title="Notifications" close={()=>setNotifications(false)}><Notifications/></Modal>}
+      {notifications && <Modal title="Notifications" close={()=>setNotifications(false)}><Notifications role={user.role} onRead={inbox.reload} onOpen={(key, hash)=>{setNotifications(false);go(key, hash)}}/></Modal>}
     </div>
   )
 }
-function Notifications(){const r=useData('/me/notifications?limit=50');return <Status resource={r}>{d=><>{d.items.map(n=><div className="care-row" key={n._id}><L as="strong">{n.title}</L><L as="p">{n.body}</L><L as="small">{fmt(n.createdAt)}</L>{!n.readAt&&<L as="button" onClick={async()=>{await patch(`/me/notifications/${n._id}`,{});r.reload()}}>Mark read</L>}</div>)}{!d.items.length&&<Empty>You are all caught up.</Empty>}</>}</Status>}
-function Account(){const user=useSelector(s=>s.auth.user),dispatch=useDispatch(),navigate=useNavigate();return <div className="care-stack"><Card title="Account name"><ActionForm onSubmit={async f=>{await patch('/me',{name:f.get('name')});await dispatch(fetchMe()).unwrap()}}><Field name="name" label="Name" defaultValue={user.name} required minLength={2}/></ActionForm></Card><Card title="Change password">{['admin','superadmin'].includes(user.role)?<L as="p">Administrator credentials are managed through the backend environment.</L>:<ActionForm label="Update password" onSubmit={async f=>{if(f.get('newPassword')!==f.get('confirm'))throw new Error('Passwords do not match.');await post('/me/password',{currentPassword:f.get('current'),newPassword:f.get('newPassword')});stopRealtime();await dispatch(signOut());navigate('/login')}}><Field label="Current password" name="current" type="password" autoComplete="current-password" required/><Field label="New password" name="newPassword" type="password" autoComplete="new-password" minLength={8} required/><Field label="Confirm password" name="confirm" type="password" autoComplete="new-password" minLength={8} required/></ActionForm>}</Card></div>}
+// Where each notification leads in the signed-in workspace.
+function notificationTarget(type='',role) {
+ const is=(...starts)=>starts.some(start=>type.startsWith(start))
+ if(['admin','superadmin','staff'].includes(role)){
+  if(is('chat.safety','community','review'))return ['moderation']
+  if(is('credential'))return ['experts','#approved']
+  if(is('expert.appli'))return ['experts']
+  if(is('booking','session'))return ['bookings']
+  if(is('refund'))return ['payments']
+  return null
+ }
+ if(role==='expert'){
+  if(is('chat.safety','journal','note.overdue'))return ['today']
+  if(is('booking.requested','request.expiring'))return ['requests']
+  if(is('booking','session'))return ['bookings']
+  if(is('chat'))return ['messages']
+  if(is('review'))return ['reviews']
+  if(is('payout'))return ['earnings']
+  if(is('credential','expert'))return ['verification','#documents']
+  if(is('group'))return ['groups']
+  return null
+ }
+ if(is('chat'))return ['messages']
+ if(is('booking','session','note','request'))return ['sessions']
+ if(is('plan'))return ['plan']
+ if(is('group','community'))return ['library']
+ if(is('subscription','refund'))return ['billing']
+ return null
+}
+function Notifications({role,onOpen,onRead}){
+ const r=useData('/me/notifications?limit=50')
+ const read=async n=>{if(n.readAt)return;await patch(`/me/notifications/${n._id}`,{});r.reload();onRead?.()}
+ return <Status resource={r}>{d=><>{d.items.map(n=>{const target=notificationTarget(n.type,role);return <div className="care-row" key={n._id}>
+  <L as="strong">{n.title}</L><L as="p">{n.body}</L><L as="small">{fmt(n.createdAt)}{n.readAt?'':' · New'}</L>
+  <div className="care-actions">
+   {target&&<L as="button" type="button" onClick={()=>{read(n).catch(()=>{});onOpen(...target)}}>Open</L>}
+   {!n.readAt&&<L as="button" type="button" onClick={()=>read(n).catch(()=>{})}>Mark read</L>}
+  </div>
+ </div>})}{!d.items.length&&<Empty>You are all caught up.</Empty>}</>}</Status>
+}
+function Account(){const user=useSelector(s=>s.auth.user),dispatch=useDispatch(),navigate=useNavigate();return <div className="care-stack"><Card title="Account name">{user.role==='expert'&&user.status==='active'?<><Field name="name" label="Name" defaultValue={user.name} readOnly/><L as="p" className="care-subtle">Your name was checked when you were approved. Email experts@garbhika.com to change it.</L></>:<ActionForm onSubmit={async f=>{await patch('/me',{name:f.get('name')});await dispatch(refreshUser())}}><Field name="name" label="Name" defaultValue={user.name} required minLength={2}/></ActionForm>}</Card><Card title="Change password">{['admin','superadmin'].includes(user.role)?<L as="p">Administrator credentials are managed through the backend environment.</L>:<ActionForm label="Update password" onSubmit={async f=>{if(f.get('newPassword')!==f.get('confirm'))throw new Error('Passwords do not match.');await post('/me/password',{currentPassword:f.get('current'),newPassword:f.get('newPassword')});stopRealtime();await dispatch(signOut());navigate('/login')}}><Field label="Current password" name="current" type="password" autoComplete="current-password" required/><Field label="New password" name="newPassword" type="password" autoComplete="new-password" minLength={8} required/><Field label="Confirm password" name="confirm" type="password" autoComplete="new-password" minLength={8} required/></ActionForm>}</Card>{user.role==='expert'&&<Preferences/>}</div>}
