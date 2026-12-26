@@ -1,0 +1,22 @@
+/* The Resources menu in the top bar (desktop) and in the phone menu. */
+.site-menu { position: relative; }
+.site-menu-button { display: flex; align-items: center; gap: 2px; padding: 10px 6px 10px 10px; border: 0; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; }
+.site-menu-button:hover, .site-menu-button[aria-expanded="true"] { background: #efe5ee !important; color: #0f0014 !important; }
+.site-menu-button .material-symbols-outlined { font-size: 18px; transition: transform .2s ease; }
+.site-menu-button[aria-expanded="true"] .material-symbols-outlined { transform: rotate(180deg); }
+.site-menu-drop { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); padding-top: 14px; width: 340px; }
+.site-menu-panel { display: grid; gap: 4px; padding: 10px; border-radius: 22px; border: 1px solid rgba(208, 195, 205, .7); background: #fff7fd; box-shadow: 0 24px 70px rgba(51, 13, 59, .18); }
+.site-menu-panel .site-menu-item { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 16px; text-decoration: none; }
+.site-menu-panel .site-menu-item:hover { background: #faf1fa; }
+.site-menu-item > .material-symbols-outlined { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px; background: #efe5ee; color: #0f0014; font-size: 21px; }
+.site-menu-text { display: flex; flex-direction: column; gap: 2px; }
+.site-menu-text strong { font-family: var(--garbhika-heading-font); font-weight: 500; font-size: 16px; color: #0f0014; line-height: 1.3; }
+.site-menu-text small { font-size: 12px; color: #4d444c; }
+.site-menu-panel .site-menu-all { margin-top: 2px; padding: 11px 12px; border-top: 1px solid #e9e0e8; text-align: center; font-size: 14px; color: #0f0014; text-decoration: none; }
+.site-menu-panel .site-menu-all:hover { text-decoration: underline; }
+.site-menu-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border: 0; border-radius: 14px; background: transparent; color: #4d444c; font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+.site-menu-row[aria-expanded="true"] .material-symbols-outlined { transform: rotate(180deg); }
+.site-menu-sub { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 4px; padding: 8px; border-radius: 16px; background: #faf1fa; }
+.site-menu-sub a { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; font-size: 14px; color: #4d444c; text-decoration: none; }
+.site-menu-sub .material-symbols-outlined { font-size: 19px; color: #0f0014; }
+.site-menu :focus-visible, .site-menu-row:focus-visible, .site-menu-sub a:focus-visible { outline: 3px solid #aa5a84; outline-offset: 2px; }

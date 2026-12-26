@@ -36,6 +36,126 @@ const warningSigns = {
 }
 
 export const pageContent = {
+  '/blog/': [
+    { type: 'cards', heading: 'What we write about', intro: 'Six themes that come up again and again in pregnancy and the months after.', items: [
+      { icon: 'restaurant', title: 'Food and nourishment', text: 'Everyday meals, cravings, nausea and the questions to take to your doctor.', href: '/services/pregnancy-nutrition/' },
+      { icon: 'self_improvement', title: 'Movement', text: 'Gentle activity, prenatal yoga, breathing and knowing when to stop.', href: '/services/pregnancy-yoga/' },
+      { icon: 'spa', title: 'Feelings and rest', text: 'Worry, mood, sleep and small practices that help you feel steadier.', href: '/services/mental-wellness/' },
+      { icon: 'family_restroom', title: 'Family life', text: 'Partners, relatives, boundaries and asking for the help you need.', href: '/community/' },
+      { icon: 'child_care', title: 'After birth', text: 'Recovery, feeding and the first weeks with a newborn.', href: '/pregnancy-journey/' },
+      { icon: 'calendar_month', title: 'Planning ahead', text: 'Preconception checks, appointments and preparing for birth.', href: '/services/pregnancy-guidance/' },
+    ] },
+    { type: 'list', heading: 'What to read at each stage', intro: 'Not sure where to start? Pick the stage you are in.', groups: [
+      { title: 'Before pregnancy', items: ['Health checks to book', 'Daily habits worth starting', 'Talking about money and time'] },
+      { title: 'First trimester', items: ['Eating through nausea', 'Booking your first check-up', 'Handling early worry'] },
+      { title: 'Second and third', items: ['Staying active safely', 'Scans and what they are for', 'Getting ready for birth'] },
+      { title: 'After birth', items: ['Healing and rest', 'Feeding your baby', 'Watching your mood'] },
+    ] },
+    { type: 'steps', heading: 'How to use an article well', items: [
+      { title: 'Read the summary', text: 'The first lines tell you whether it answers your question.' },
+      { title: 'Note what applies', text: 'Write down the points that fit your own situation.' },
+      { title: 'Check with your doctor', text: 'Ask before changing food, exercise, medicines or supplements.' },
+      { title: 'Try one small change', text: 'One habit that lasts is better than five that do not.' },
+    ] },
+    { type: 'table', heading: 'Where to go for what you need', intro: 'Reading helps, and some questions need a person.', columns: ['You want to', 'Best place', 'What you get'], rows: [
+      ['Understand a word', 'Glossary', 'A short, plain meaning'],
+      ['Read about a topic', 'Blogs', 'Background and practical ideas'],
+      ['Use the website', 'Knowledge base', 'Step-by-step instructions'],
+      ['Ask about your own health', 'Your doctor or a consultation', 'Advice for your situation'],
+    ], links: [['Open the glossary', '/glossary/'], ['Book a consultation', '/book-consultation/']] },
+    { type: 'list', heading: 'Questions to take to your next appointment', groups: [
+      { title: 'About food', items: ['Do I need any supplements?', 'What should I limit?', 'What weight change is expected?'] },
+      { title: 'About activity', items: ['Which exercise suits me now?', 'What should I avoid?', 'When should I stop?'] },
+      { title: 'About wellbeing', items: ['Is this mood change usual?', 'Who can I talk to?', 'What helps with sleep?'] },
+      { title: 'About birth', items: ['What are my options?', 'When should I come in?', 'Who can be with me?'] },
+    ] },
+    warningSigns,
+    { type: 'cards', heading: 'Go further than reading', items: [
+      { icon: 'support_agent', title: 'Talk to an expert', text: 'Bring your questions to a one-to-one online session.', href: '/book-consultation/' },
+      { icon: 'groups', title: 'Join the community', text: 'Hear how other mothers handle the same days.', href: '/community/' },
+      { icon: 'mail', title: 'Suggest a topic', text: 'Tell us what you wish someone had written about.', href: '/contact-us/' },
+    ] },
+  ],
+  '/glossary/': [
+    { type: 'steps', heading: 'How to find a word', items: [
+      { title: 'Search', text: 'Type the word, or part of it, into the box at the top.' },
+      { title: 'Or pick a letter', text: 'Jump straight to any letter that has words.' },
+      { title: 'Filter by group', text: 'Show only scans, labour, feeding or another group.' },
+      { title: 'Open the word', text: 'See the full note and the words related to it.' },
+    ] },
+    { type: 'cards', heading: 'Words are grouped by moment', items: [
+      { icon: 'favorite', title: 'Pregnancy basics', text: 'Dates, stages and the parts of the body that support your baby.' },
+      { icon: 'stethoscope', title: 'Scans and tests', text: 'What the names on your reports and appointment slips mean.' },
+      { icon: 'child_care', title: 'Labour and birth', text: 'Terms your care team may use as the day comes closer.' },
+      { icon: 'restaurant', title: 'Baby and feeding', text: 'Words about newborns, milk and feeding.' },
+      { icon: 'spa', title: 'After birth', text: 'Recovery, mood and the body in the weeks that follow.' },
+      { icon: 'auto_awesome', title: 'Traditions and wellbeing', text: 'Practices and nutrients you will often hear about.' },
+    ] },
+    { type: 'table', heading: 'Short forms you may see on reports', intro: 'Laboratories and clinics often shorten words. Ask your care team if a report is unclear.', columns: ['Short form', 'Stands for'], rows: [
+      ['ANC', 'Antenatal care'], ['EDD', 'Estimated date of delivery'], ['LMP', 'Last menstrual period'], ['GA', 'Gestational age'],
+      ['GDM', 'Gestational diabetes mellitus'], ['GTT', 'Glucose tolerance test'], ['Hb', 'Haemoglobin'], ['FHR', 'Fetal heart rate'],
+    ] },
+    { type: 'list', heading: 'Words worth knowing before each visit', groups: [
+      { title: 'Early visits', items: ['Gestational age', 'Folic acid', 'Rh factor'] },
+      { title: 'Scan visits', items: ['Nuchal translucency', 'Anomaly scan', 'Placenta'] },
+      { title: 'Later visits', items: ['Fundal height', 'Breech position', 'Pre-eclampsia'] },
+      { title: 'After birth', items: ['Lochia', 'Colostrum', 'Baby blues'] },
+    ] },
+    { type: 'steps', heading: 'When a word worries you', items: [
+      { title: 'Read the meaning', text: 'A word often sounds more alarming than it is.' },
+      { title: 'Note where you saw it', text: 'Keep the report or message that used it.' },
+      { title: 'Ask what it means for you', text: 'Only your care team can read it against your history.' },
+    ], links: [['Book a consultation', '/book-consultation/']] },
+    warningSigns,
+    { type: 'cards', heading: 'Keep learning', items: [
+      { icon: 'article', title: 'Read the blog', text: 'Longer articles on food, movement, feelings and family.', href: '/blog/' },
+      { icon: 'explore', title: 'Follow the journey', text: 'See what each stage of pregnancy usually brings.', href: '/pregnancy-journey/' },
+      { icon: 'mail', title: 'Ask for a word', text: 'Tell us which word we should add next.', href: '/contact-us/' },
+    ] },
+  ],
+  '/knowledge-base/': [
+    { type: 'steps', heading: 'Start here if you are new', items: [
+      { title: 'Create an account', text: 'Sign up and confirm your email with the code.' },
+      { title: 'Set up your profile', text: 'Add your stage and choose what you share.' },
+      { title: 'Choose an expert', text: 'Read profiles and the services they offer.' },
+      { title: 'Book a session', text: 'Pick a time or send a time request.' },
+    ], links: [['Sign up', '/signup'], ['Book a consultation', '/book-consultation/']] },
+    { type: 'cards', heading: 'What your dashboard holds', intro: 'Sign in to find these pages.', items: [
+      { icon: 'event', title: 'Sessions', text: 'Upcoming and past sessions, meeting links and changes.' },
+      { icon: 'assignment', title: 'Care plan', text: 'Tasks your experts add, ready to tick off.' },
+      { icon: 'menu_book', title: 'Journal', text: 'A private daily check-in that you may choose to share.' },
+      { icon: 'chat', title: 'Messages', text: 'Non-urgent questions for your experts.' },
+      { icon: 'badge', title: 'Profile', text: 'Your stage, preferences and sharing choices.' },
+      { icon: 'shield_person', title: 'Account & security', text: 'Password and sign-in settings.' },
+    ] },
+    { type: 'list', heading: 'Get ready for an online session', groups: [
+      { title: 'Your device', items: ['Charged phone or computer', 'Camera and microphone allowed', 'A recent web browser'] },
+      { title: 'Your space', items: ['Quiet and private', 'Good light on your face', 'Stable internet'] },
+      { title: 'Your notes', items: ['Questions in order of importance', 'Week of pregnancy', 'Medicines you take'] },
+      { title: 'Afterwards', items: ['Read the session notes', 'Tick off new tasks', 'Book a follow-up if needed'] },
+    ] },
+    { type: 'table', heading: 'Quick answers by task', columns: ['I want to', 'Where to go'], rows: [
+      ['Change my password', 'Account & security in the dashboard'], ['Reschedule a session', 'Sessions in the dashboard'],
+      ['Stop sharing health details', 'Profile in the dashboard'], ['Apply as an expert', 'Become an Expert page'],
+      ['Report a problem', 'Contact us page'],
+    ] },
+    { type: 'steps', heading: 'If something is not working', items: [
+      { title: 'Refresh the page', text: 'Then sign out and sign in again.' },
+      { title: 'Check your connection', text: 'Try another network or browser.' },
+      { title: 'Search the help articles', text: 'Use a single word, such as session or password.' },
+      { title: 'Contact us', text: 'Tell us the page, what you did and what happened.' },
+    ], links: [['Contact us', '/contact-us/']] },
+    { type: 'list', heading: 'Keep your account safe', groups: [
+      { title: 'Passwords', items: ['Use one only for Garbhika', 'Never share it in a message'] },
+      { title: 'Codes', items: ['Verification codes are for you alone', 'Ask for a new code if one expires'] },
+      { title: 'Devices', items: ['Sign out on shared computers', 'Keep your phone locked'] },
+    ] },
+    { type: 'cards', heading: 'Policies and more help', items: [
+      { icon: 'lock', title: 'Privacy', text: 'How your information is handled.', href: '/privacy-policy' },
+      { icon: 'description', title: 'Terms', text: 'The rules for using the website and booking.', href: '/terms-of-service' },
+      { icon: 'quiz', title: 'FAQs', text: 'Common questions about services and care.', href: '/faqs/' },
+    ] },
+  ],
   '/': [
     {
       type: 'cards',

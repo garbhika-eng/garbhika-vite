@@ -40,6 +40,31 @@ const Q = {
 
 // Added after each page's own questions until the page has FAQ_PER_PAGE of them.
 const EXTRA = {
+  '/blog/': [
+    ['Is the blog free to read?', 'Yes. You can read every article without an account.'],
+    ['Who writes the articles?', 'Each article shows its author. They are written for general education.'],
+    ['Can an article replace advice from my doctor?', 'No. Use it to understand a topic and to prepare questions, then follow the advice of your own care team.'],
+    ['How do I find articles on one topic?', 'Use the search box or choose a category above the list.'],
+    ['Can I suggest a topic?', 'Yes. Send your idea through the [contact page](/contact-us/).'],
+    ['What if I find a mistake?', 'Please tell us through the [contact page](/contact-us/) and name the article.'],
+    Q.book, Q.emergency,
+  ],
+  '/glossary/': [
+    ['What is the glossary for?', 'It gives short, plain meanings for words you may meet during pregnancy and after birth.'],
+    ['How are the words arranged?', 'From A to Z, with a letter bar, a search box and group filters.'],
+    ['A word is missing. What can I do?', 'Tell us through the [contact page](/contact-us/).'],
+    ['Do the meanings apply to my own case?', 'They are general. Your doctor or midwife can tell you what a word or result means for you.'],
+    ['Is the glossary free?', 'Yes. You can read it without an account.'],
+    ['Where can I read more about a topic?', 'The [blog](/blog/) has longer articles and the [pregnancy journey](/pregnancy-journey/) follows each stage.'],
+    Q.book, Q.emergency,
+  ],
+  '/knowledge-base/': [
+    ['What is in the knowledge base?', 'Instructions for using Garbhika: your account, bookings, dashboard, expert application and privacy.'],
+    ['How do I search it?', 'Type a word such as session or password into the search box.'],
+    ['I cannot find my answer. What now?', 'Send your question through the [contact page](/contact-us/).'],
+    ['Do I need to sign in to read it?', 'No. The help articles are open to everyone.'],
+    Q.book, Q.join, Q.privacy, Q.emergency,
+  ],
   '/': [Q.online, Q.book, Q.price, Q.cost, Q.emergency],
   '/about-us/': [Q.online, Q.account, Q.choose, Q.cost, Q.privacy],
   '/services/': [Q.online, Q.book, Q.price, Q.choose, Q.prepare],
@@ -96,6 +121,9 @@ const SOURCES = {
 }
 
 SOURCES['/join-as-expert'] = { title: 'Questions from applicants', qas: [] }
+SOURCES['/blog/'] = { title: 'About the blog', qas: [] }
+SOURCES['/glossary/'] = { title: 'About the glossary', qas: [] }
+SOURCES['/knowledge-base/'] = { title: 'About the help articles', qas: [] }
 
 export const FAQ_ROUTES = Object.keys(SOURCES)
 

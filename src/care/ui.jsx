@@ -53,7 +53,7 @@ const statusLabels = {
  no_show_mother:'Mother no-show', more_info:'Changes requested', superadmin:'Superadmin', approved:'Verified',
 }
 const statusTones = {
- confirmed:'positive', active:'positive', approved:'positive', completed:'positive', live:'positive',
+ confirmed:'positive', published:'positive', active:'positive', approved:'positive', completed:'positive', live:'positive',
  paid:'positive', captured:'positive', credit_used:'positive', resolved:'positive',
  awaiting_completion:'pending', held:'pending', pending:'pending', requested:'pending', proposed:'pending', review:'pending', more_info:'pending',
  in_progress:'info', refunded:'info', new:'info',

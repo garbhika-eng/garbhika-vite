@@ -20,6 +20,9 @@ const columns = [
     heading: 'Resources',
     links: [
       { to: '/resources/', label: 'Articles & Guides' },
+      { to: '/blog/', label: 'Blogs' },
+      { to: '/glossary/', label: 'Glossary' },
+      { to: '/knowledge-base/', label: 'Knowledge base' },
       { to: '/success-stories/', label: 'Success Stories' },
       { to: '/faqs/', label: 'FAQs' },
       { to: '/book-consultation/', label: 'Book a Consultation' },

@@ -38,7 +38,7 @@ const adminTabs = [
   ['overview', 'Overview', 'dashboard'], ['experts', 'Expert applications', 'how_to_reg'], ['bookings', 'Bookings', 'event'],
   ['users', 'Users', 'group'], ['payments', 'Payments & refunds', 'payments'], ['payouts', 'Expert payouts', 'account_balance'],
   ['inquiries', 'Inquiries', 'mail'], ['moderation', 'Moderation', 'shield'], ['groups', 'Group sessions', 'diversity_3'],
-  ['settings', 'Settings', 'tune'], ['audit', 'Audit history', 'history'], ['account', 'Account & security', 'shield_person'],
+  ['content', 'Content', 'article'], ['settings', 'Settings', 'tune'], ['audit', 'Audit history', 'history'], ['account', 'Account & security', 'shield_person'],
   ['team', 'Staff access', 'admin_panel_settings'],
 ]
 
@@ -94,8 +94,8 @@ export default function Dashboard() {
   const tabs = admin ? adminTabs.filter(([key]) => {
     if (user.role !== 'staff') return key !== 'team' || user.role === 'superadmin'
     const grants = new Set(user.adminPermissions || [])
-    const required = { overview:['overview.read'], experts:['experts.read','experts.review'], bookings:['bookings.read','bookings.manage'], users:['users.read'], payments:['payments.read','payments.refund'], payouts:['payouts.read'], inquiries:['inquiries.read','inquiries.manage'], moderation:['moderation.read','moderation.manage'], groups:['groups.read','groups.manage'], settings:['settings.read'], audit:['audit.read'] }
-    const implies = { 'experts.review':['experts.read'], 'bookings.manage':['bookings.read'], 'users.manage':['users.read'], 'payments.refund':['payments.read'], 'inquiries.manage':['inquiries.read'], 'moderation.manage':['moderation.read'], 'groups.manage':['groups.read'] }
+    const required = { overview:['overview.read'], experts:['experts.read','experts.review'], bookings:['bookings.read','bookings.manage'], users:['users.read'], payments:['payments.read','payments.refund'], payouts:['payouts.read'], inquiries:['inquiries.read','inquiries.manage'], moderation:['moderation.read','moderation.manage'], groups:['groups.read','groups.manage'], settings:['settings.read'], audit:['audit.read'], content:['content.read','content.manage'] }
+    const implies = { 'experts.review':['experts.read'], 'bookings.manage':['bookings.read'], 'users.manage':['users.read'], 'payments.refund':['payments.read'], 'inquiries.manage':['inquiries.read'], 'moderation.manage':['moderation.read'], 'groups.manage':['groups.read'], 'content.manage':['content.read'] }
     const can = permission => grants.has(permission) || Object.entries(implies).some(([grant, included]) => grants.has(grant) && included.includes(permission))
     return key === 'account' || (required[key] || []).some(can)
   }) : expert ? approved ? verifiedExpertTabs : expertTabs : motherTabs

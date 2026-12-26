@@ -12,31 +12,42 @@ function upsertMeta(selector, attributes) {
 // Reachable pages that are deliberately kept out of search and the sitemap.
 const unlistedTitles = { '/refund-policy/': 'Refund Policy | Garbhika' }
 
+/** Writes the title, description and search tags of the page being shown. */
+export function applyMeta({ title, description, path, image = shareImage, index = true }) {
+  const canonicalUrl = `${siteUrl}${path}`
+  const imageUrl = new URL(image, siteUrl).href
+  document.title = title
+  upsertMeta('meta[name="robots"]', { name: 'robots', content: index ? 'index,follow' : 'noindex,nofollow' })
+  upsertMeta('meta[name="description"]', { name: 'description', content: description })
+  upsertMeta('meta[property="og:title"]', { property: 'og:title', content: title })
+  upsertMeta('meta[property="og:description"]', { property: 'og:description', content: description })
+  upsertMeta('meta[property="og:url"]', { property: 'og:url', content: canonicalUrl })
+  upsertMeta('meta[property="og:type"]', { property: 'og:type', content: 'website' })
+  upsertMeta('meta[property="og:image"]', { property: 'og:image', content: imageUrl })
+  upsertMeta('meta[name="twitter:card"]', { name: 'twitter:card', content: 'summary_large_image' })
+  let canonical = document.head.querySelector('link[rel="canonical"]')
+  if (!index) canonical?.remove()
+  else {
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.rel = 'canonical'
+      document.head.appendChild(canonical)
+    }
+    canonical.href = canonicalUrl
+  }
+}
+
+// Single blog posts, terms and help articles set their own details once they have loaded.
+const ARTICLE = /^\/(blog|glossary|knowledge-base)\/[^/]+\/$/
+
 export default function Seo() {
   const { pathname } = useLocation()
   useEffect(() => {
     const normalized = pathname === '/' ? '/' : `${pathname.replace(/\/+$/, '')}/`
-    const isPublic = Object.hasOwn(pages, normalized)
-    const [title, description] = pages[normalized] || [unlistedTitles[normalized] || 'Garbhika', 'Pregnancy wellness, education and support from Garbhika.']
-    const canonicalUrl = `${siteUrl}${normalized}`
-    document.title = title
-    upsertMeta('meta[name="robots"]', { name: 'robots', content: isPublic ? 'index,follow' : 'noindex,nofollow' })
-    upsertMeta('meta[name="description"]', { name: 'description', content: description })
-    upsertMeta('meta[property="og:title"]', { property: 'og:title', content: title })
-    upsertMeta('meta[property="og:description"]', { property: 'og:description', content: description })
-    upsertMeta('meta[property="og:url"]', { property: 'og:url', content: canonicalUrl })
-    upsertMeta('meta[property="og:type"]', { property: 'og:type', content: 'website' })
-    upsertMeta('meta[property="og:image"]', { property: 'og:image', content: shareImage })
-    upsertMeta('meta[name="twitter:card"]', { name: 'twitter:card', content: 'summary_large_image' })
-    let canonical = document.head.querySelector('link[rel="canonical"]')
-    if (!isPublic) canonical?.remove()
-    else {
-      if (!canonical) {
-        canonical = document.createElement('link')
-        canonical.rel = 'canonical'
-        document.head.appendChild(canonical)
-      }
-      canonical.href = canonicalUrl
+    if (!ARTICLE.test(normalized)) {
+      const isPublic = Object.hasOwn(pages, normalized)
+      const [title, description] = pages[normalized] || [unlistedTitles[normalized] || 'Garbhika', 'Pregnancy wellness, education and support from Garbhika.']
+      applyMeta({ title, description, path: normalized, index: isPublic })
     }
     const existing = document.getElementById('faq-page-schema')
     if (normalized === '/faqs/') {

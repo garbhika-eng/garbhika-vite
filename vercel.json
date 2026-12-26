@@ -76,6 +76,18 @@
       "destination": "/resources/index.html"
     },
     {
+      "source": "/blog{/}?",
+      "destination": "/blog/index.html"
+    },
+    {
+      "source": "/glossary{/}?",
+      "destination": "/glossary/index.html"
+    },
+    {
+      "source": "/knowledge-base{/}?",
+      "destination": "/knowledge-base/index.html"
+    },
+    {
       "source": "/success-stories{/}?",
       "destination": "/success-stories/index.html"
     },

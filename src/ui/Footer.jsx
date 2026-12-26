@@ -15,7 +15,7 @@ class Component extends React.Component {
       },
       columns: [
         { heading: 'Explore', links: [{ label: 'About Us', href: 'About.dc.html' }, { label: 'Services', href: 'Services.dc.html' }, { label: 'Pregnancy Journey', href: 'Journey.dc.html' }, { label: 'Community', href: 'Community.dc.html' }, { label: 'Our Experts', href: 'Experts.dc.html' }] },
-        { heading: 'Resources', links: [{ label: 'Articles & Guides', href: 'Resources.dc.html' }, { label: 'Success Stories', href: 'Stories.dc.html' }, { label: 'FAQs', href: 'FAQs.dc.html' }, { label: 'Book a Consultation', href: 'Book.dc.html' }] },
+        { heading: 'Resources', links: [{ label: 'Articles & Guides', href: 'Resources.dc.html' }, { label: 'Blogs', href: '/blog/' }, { label: 'Glossary', href: '/glossary/' }, { label: 'Knowledge base', href: '/knowledge-base/' }, { label: 'Success Stories', href: 'Stories.dc.html' }, { label: 'FAQs', href: 'FAQs.dc.html' }, { label: 'Book a Consultation', href: 'Book.dc.html' }] },
         { heading: 'Company', links: [{ label: 'Founder', href: 'Experts.dc.html' }, { label: 'Contact Us', href: 'Contact.dc.html' }, { label: 'Become an Expert', href: '/join-as-expert' }, { label: 'Log In', href: 'Login.dc.html' }, { label: 'Sign Up', href: 'Login.dc.html?mode=signup' }] },
         { heading: 'Legal', links: [{ label: 'Privacy Policy', href: 'Legal.dc.html?doc=privacy' }, { label: 'Terms of Service', href: 'Legal.dc.html?doc=terms' }] },
       ],

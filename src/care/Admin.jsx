@@ -12,6 +12,7 @@ import { get,post } from '../api/client.js'
 import { call,checkout } from './api.js'
 import { useData,Status,Card,Field,Select,Toggle,Empty,Badge,Modal,ActionForm,Table,fmt,money,CareIcon,DateCell,CellText,PaymentCell,readableStatus,Pager } from './ui.jsx'
 import AdminBookingForm from './AdminBookingForm.jsx'
+import AdminContent from './AdminContent.jsx'
 import { DocumentLink } from './Messages.jsx'
 const auditActions={
  'expert.application.submitted':'Expert application submitted',
@@ -25,6 +26,8 @@ const auditActions={
  'care.follow_up':'Urgent check-in followed up', 'reported_message.closed':'Message report closed',
  'user.status':'Account status changed', 'community.moderated':'Community post moderated',
  'booking.cancelled':'Booking cancelled', 'booking.reassigned':'Booking reassigned',
+ 'content.created':'Article draft created', 'content.updated':'Article edited', 'content.published':'Article published',
+ 'content.unpublished':'Article unpublished', 'content.deleted':'Article deleted', 'content.starter_added':'Starter articles added',
 }
 const auditActionLabel=value=>auditActions[value]||String(value||'Activity').split(/[._]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join(' ')
 const serviceNames={garbh:'Garbh Sanskar & Coaching',yoga:'Pregnancy Yoga',nutrition:'Pregnancy Nutrition',psych:'Psychological Support',mental:'Mental Wellness',guidance:'Pregnancy Guidance',lactation:'Lactation'}
@@ -46,7 +49,7 @@ export default function AdminView({view,go}) {
  }
  const r=useData(path,0,{keep:true})
  const grants=new Set(user?.adminPermissions||[])
- const implies={'experts.review':['experts.read'],'bookings.manage':['bookings.read'],'users.manage':['users.read'],'payments.refund':['payments.read'],'inquiries.manage':['inquiries.read'],'moderation.manage':['moderation.read'],'groups.manage':['groups.read']}
+ const implies={'experts.review':['experts.read'],'bookings.manage':['bookings.read'],'users.manage':['users.read'],'payments.refund':['payments.read'],'inquiries.manage':['inquiries.read'],'moderation.manage':['moderation.read'],'content.manage':['content.read'],'groups.manage':['groups.read']}
  const can=permission=>user?.role!=='staff'||grants.has(permission)||Object.entries(implies).some(([grant,includes])=>grants.has(grant)&&includes.includes(permission))
  const close=()=>setModal(null),done=()=>{close();r.reload()}
  // After a suspension or a verdict, list the booked sessions that now need someone to act.
@@ -57,6 +60,7 @@ export default function AdminView({view,go}) {
  // A mother's or expert's name in any list opens her account.
  const person=(record,fallback)=>can('users.read')&&record?._id?<button type="button" className="care-name-link" translate="no" onClick={()=>openAccount(record)}>{record.name||fallback||'—'}</button>:record?.name||fallback||'—'
  return <><div className={r.loading&&r.data?'care-busy':''}><Status resource={r}>{d=>{
+ if(view==='content')return <AdminContent canManage={can('content.manage')}/>
  if(view==='team')return <StaffManagement data={d} reload={r.reload}/>
  if(view==='overview')return <div className="care-stack">
   <div className="care-metrics care-metrics-admin">{[
@@ -361,7 +365,8 @@ const permissionLabels={
  'bookings.read':'View bookings','bookings.manage':'Manage bookings','users.read':'View customer accounts','users.manage':'Manage customer account status',
  'payments.read':'View payment records','payments.refund':'Issue refunds','inquiries.read':'View inquiries','inquiries.manage':'Update inquiries',
  'moderation.read':'View reported content','moderation.manage':'Moderate reported content','groups.read':'View group sessions','groups.manage':'Review group sessions',
- 'payouts.read':'View payout records','audit.read':'View audit history','settings.read':'View operational settings'
+ 'payouts.read':'View payout records','audit.read':'View audit history','settings.read':'View operational settings',
+ 'content.read':'View blogs, glossary and knowledge base','content.manage':'Write and publish blogs, glossary and knowledge base'
 }
 function PermissionChecks({permissions=[]}){return <fieldset className="care-stack" style={{border:'1px solid var(--care-border,#e8dfe8)',borderRadius:12,padding:16}}><legend>Choose permitted areas</legend>{Object.entries(permissionLabels).map(([key,label])=><label key={key} style={{display:'flex',gap:9,alignItems:'center',padding:'5px 0'}}><input type="checkbox" name="permissions" value={key} defaultChecked={permissions.includes(key)}/><span>{label}</span></label>)}</fieldset>}
 function StaffManagement({data,reload}){

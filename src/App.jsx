@@ -44,6 +44,12 @@ const Journey = lazy(() => import('./pages/Journey.jsx'))
 const Community = lazy(() => import('./pages/Community.jsx'))
 const Resources = lazy(() => import('./pages/Resources.jsx'))
 const SuccessStories = lazy(() => import('./pages/SuccessStories.jsx'))
+const BlogList = lazy(() => import('./content/BlogPages.jsx').then(module => ({ default: module.BlogList })))
+const BlogPost = lazy(() => import('./content/BlogPages.jsx').then(module => ({ default: module.BlogPost })))
+const GlossaryList = lazy(() => import('./content/GlossaryPages.jsx').then(module => ({ default: module.GlossaryList })))
+const GlossaryTerm = lazy(() => import('./content/GlossaryPages.jsx').then(module => ({ default: module.GlossaryTerm })))
+const KnowledgeHome = lazy(() => import('./content/KnowledgePages.jsx').then(module => ({ default: module.KnowledgeHome })))
+const KnowledgeArticle = lazy(() => import('./content/KnowledgePages.jsx').then(module => ({ default: module.KnowledgeArticle })))
 const FAQs = lazy(() => import('./pages/FAQs.jsx'))
 const Contact = lazy(() => import('./pages/Contact.jsx'))
 const BookConsultation = lazy(() => import('./pages/BookConsultation.jsx'))
@@ -193,6 +199,12 @@ function GarbhikaRoutes() {
         <Route path="/pregnancy-journey/" element={<Journey />} />
         <Route path="/community/" element={<Community />} />
         <Route path="/resources/" element={<Resources />} />
+        <Route path="/blog/" element={<BlogList />} />
+        <Route path="/blog/:slug" element={<BlogPost />} />
+        <Route path="/glossary/" element={<GlossaryList />} />
+        <Route path="/glossary/:slug" element={<GlossaryTerm />} />
+        <Route path="/knowledge-base/" element={<KnowledgeHome />} />
+        <Route path="/knowledge-base/:slug" element={<KnowledgeArticle />} />
         <Route path="/success-stories/" element={<SuccessStories />} />
         <Route path="/faqs/" element={<FAQs />} />
         <Route path="/contact-us/" element={<Contact />} />

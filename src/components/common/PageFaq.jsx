@@ -30,6 +30,7 @@ const SIDE_PHOTO = {
   '/pregnancy-journey/': 'journey-hero', '/community/': 'resource-postpartum-nutrition', '/resources/': 'guidance',
   '/success-stories/': 'garden-walk', '/contact-us/': 'service-pregnancy-guidance',
   '/book-consultation/': 'service-pregnancy-guidance', '/join-as-expert': 'video-call',
+  '/blog/': 'welcome', '/glossary/': 'expecting-mother', '/knowledge-base/': 'resource-family-boundaries',
 }
 
 function Help({ route }) {
