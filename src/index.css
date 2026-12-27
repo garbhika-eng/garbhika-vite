@@ -143,3 +143,15 @@ body {
     transform: translateX(100%);
   }
 }
+
+/* Links inside running text must not rely on colour alone. */
+main p a:not([class]):not([style]) { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Touch targets of at least 24px. */
+.care-root input[type="file"] { min-height: 28px; }
+.care-root .care-name-link { padding-block: 3px; }
+.care-root .care-person-cell .care-text-action { min-height: 24px; }
+.cx-body .cx-topic button { min-height: 28px; }
+
+/* Icon fonts turn words into symbols; wider text spacing set by a reader must not break them apart. */
+.material-symbols-outlined { letter-spacing: normal !important; word-spacing: normal !important; }

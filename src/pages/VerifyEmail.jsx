@@ -137,6 +137,11 @@ export default function VerifyEmail() {
             <p>2. Enter it below to verify your account.</p>
             <p>3. Personalize your Garbhika journey.</p>
           </div>
+          <p className="text-sm text-[#76677c]">
+            No code? If this email already has a Garbhika account, we have
+            sent it a note instead. <Link to="/login" className="underline">Sign in</Link>{' '}
+            or <Link to="/forgot-password" className="underline">reset your password</Link>.
+          </p>
           {info.devBypassAvailable && (
             <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
               <strong>Development mode only</strong>

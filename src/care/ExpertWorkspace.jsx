@@ -157,7 +157,7 @@ export function ExpertWorkspace({ user, profileResource, application, setup, ini
                 </SetupStep>
               ))}
             </div>
-            <aside className="workspace-setup-aside">
+            <aside className="workspace-setup-aside" aria-label="Application status">
               <ApplicationTimeline application={application.data} profile={profile} setup={setup} onRefresh={refresh}/>
               {refreshError && <p role="alert" className="care-error">{refreshError}</p>}
               <section className="care-card workspace-unlocks">

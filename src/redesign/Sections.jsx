@@ -1,7 +1,7 @@
 import { routeHref } from '../ui/runtime.jsx'
 import { Link } from 'react-router-dom'
 import { useRef } from 'react'
-import { CTA_PORTRAIT, TALL_PORTRAIT } from './media.js'
+import { CTA_PORTRAIT, TALL_PORTRAIT, responsive } from './media.js'
 import { ICONS, TINTS } from './icons.js'
 import './redesign.css'
 
@@ -12,7 +12,7 @@ export function Icon({ name, size = 26, color = '#4B2452' }) {
 /** One photo in a rounded frame. The frame takes the photo's own ratio unless CSS sets another. */
 export function Tile({ item, className = '', style }) {
   return <div className={`gr-ph ${className}`} style={{ '--ratio': `${item.w}/${item.h}`, ...style }}>
-    <img src={item.file} alt={item.alt} width={item.w} height={item.h} loading="lazy" decoding="async" />
+    <img src={item.file} alt={item.alt} width={item.w} height={item.h} loading="lazy" decoding="async" {...responsive(item.file)} />
   </div>
 }
 

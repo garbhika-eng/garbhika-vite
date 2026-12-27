@@ -36,7 +36,7 @@ export default function PageContent() {
   const route = pathname.replace(/\/+$/, '')
   const sections = pageContent[route] || pageContent[route + '/']
   if (!sections) return null
-  return <div className="pc">{sections.map(section => <section className={`pc-section pc-type-${section.type}`} key={section.heading}>
+  return <div className="pc" role="region" aria-label="Guides for this page">{sections.map(section => <section className={`pc-section pc-type-${section.type}`} key={section.heading}>
     <h2>{section.heading}</h2>
     {section.intro && <p className="pc-intro">{section.intro}</p>}
     <Body section={section} />

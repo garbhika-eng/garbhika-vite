@@ -1,26 +1,26 @@
 :root{--garbhika-script-fonts:'Garbhika devanagari','Garbhika bengali','Garbhika gujarati','Garbhika gurmukhi','Garbhika kannada','Garbhika malayalam','Garbhika oriya','Garbhika tamil','Garbhika telugu','Garbhika arabic','Garbhika meetei-mayek','Garbhika ol-chiki'}
-@font-face{font-family:'Garbhika devanagari';src:url('/fonts/noto-devanagari.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Garbhika devanagari';src:url('/fonts/noto-devanagari.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF6,U+1CF8-1CF9,U+200C-200D,U+20B9,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09}
 html[lang="hi"],html[lang="brx"],html[lang="doi"],html[lang="kok"],html[lang="mai"],html[lang="mr"],html[lang="ne"],html[lang="sa"]{--garbhika-current-script:'Garbhika devanagari',var(--garbhika-script-fonts)}
-@font-face{font-family:'Garbhika bengali';src:url('/fonts/noto-bengali.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Garbhika bengali';src:url('/fonts/noto-bengali.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0980-0983,U+0985-098C,U+098F-0990,U+0993-09A8,U+09AA-09B0,U+09B2,U+09B6-09B9,U+09BC-09C4,U+09C7-09C8,U+09CB-09CE,U+09D7,U+09DC-09DD,U+09DF-09E3,U+09E6-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+A8F1}
 html[lang="as"],html[lang="bn"]{--garbhika-current-script:'Garbhika bengali',var(--garbhika-script-fonts)}
-@font-face{font-family:'Garbhika gujarati';src:url('/fonts/noto-gujarati.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Garbhika gujarati';src:url('/fonts/noto-gujarati.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0A81-0A83,U+0A85-0A8D,U+0A8F-0A91,U+0A93-0AA8,U+0AAA-0AB0,U+0AB2-0AB3,U+0AB5-0AB9,U+0ABC-0AC5,U+0AC7-0AC9,U+0ACB-0ACD,U+0AD0,U+0AE0-0AE3,U+0AE6-0AF1,U+0AF9-0AFF,U+200C-200D,U+20B9,U+A830-A839}
 html[lang="gu"]{--garbhika-current-script:'Garbhika gujarati',var(--garbhika-script-fonts)}
-@font-face{font-family:'Garbhika gurmukhi';src:url('/fonts/noto-gurmukhi.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Garbhika gurmukhi';src:url('/fonts/noto-gurmukhi.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0A01-0A03,U+0A05-0A0A,U+0A0F-0A10,U+0A13-0A28,U+0A2A-0A30,U+0A32-0A33,U+0A35-0A36,U+0A38-0A39,U+0A3C,U+0A3E-0A42,U+0A47-0A48,U+0A4B-0A4D,U+0A51,U+0A59-0A5C,U+0A5E,U+0A66-0A76,U+200C-200D,U+20B9,U+A830-A839}
 html[lang="pa"]{--garbhika-current-script:'Garbhika gurmukhi',var(--garbhika-script-fonts)}
-@font-face{font-family:'Garbhika kannada';src:url('/fonts/noto-kannada.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Garbhika kannada';src:url('/fonts/noto-kannada.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C80-0C8C,U+0C8E-0C90,U+0C92-0CA8,U+0CAA-0CB3,U+0CB5-0CB9,U+0CBC-0CC4,U+0CC6-0CC8,U+0CCA-0CCD,U+0CD5-0CD6,U+0CDD-0CDE,U+0CE0-0CE3,U+0CE6-0CEF,U+0CF1-0CF3,U+1CD0,U+1CD2,U+1CDA,U+1CF2,U+1CF4,U+200C-200D,U+20B9,U+A830-A835}
 html[lang="kn"]{--garbhika-current-script:'Garbhika kannada',var(--garbhika-script-fonts)}
-@font-face{font-family:'Garbhika malayalam';src:url('/fonts/noto-malayalam.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Garbhika malayalam';src:url('/fonts/noto-malayalam.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0D00-0D0C,U+0D0E-0D10,U+0D12-0D44,U+0D46-0D48,U+0D4A-0D4F,U+0D54-0D63,U+0D66-0D7F,U+1CDA,U+200C-200D,U+20B9,U+A830-A832}
 html[lang="ml"]{--garbhika-current-script:'Garbhika malayalam',var(--garbhika-script-fonts)}
-@font-face{font-family:'Garbhika oriya';src:url('/fonts/noto-oriya.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Garbhika oriya';src:url('/fonts/noto-oriya.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0964-0965,U+0B01-0B03,U+0B05-0B0C,U+0B0F-0B10,U+0B13-0B28,U+0B2A-0B30,U+0B32-0B33,U+0B35-0B39,U+0B3C-0B44,U+0B47-0B48,U+0B4B-0B4D,U+0B55-0B57,U+0B5C-0B5D,U+0B5F-0B63,U+0B66-0B77,U+200C-200D,U+20B9}
 html[lang="or"]{--garbhika-current-script:'Garbhika oriya',var(--garbhika-script-fonts)}
-@font-face{font-family:'Garbhika tamil';src:url('/fonts/noto-tamil.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Garbhika tamil';src:url('/fonts/noto-tamil.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0964-0965,U+0B82-0B83,U+0B85-0B8A,U+0B8E-0B90,U+0B92-0B95,U+0B99-0B9A,U+0B9C,U+0B9E-0B9F,U+0BA3-0BA4,U+0BA8-0BAA,U+0BAE-0BB9,U+0BBE-0BC2,U+0BC6-0BC8,U+0BCA-0BCD,U+0BD0,U+0BD7,U+0BE6-0BFA,U+200C-200D,U+20B9}
 html[lang="ta"]{--garbhika-current-script:'Garbhika tamil',var(--garbhika-script-fonts)}
-@font-face{font-family:'Garbhika telugu';src:url('/fonts/noto-telugu.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Garbhika telugu';src:url('/fonts/noto-telugu.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C0C,U+0C0E-0C10,U+0C12-0C28,U+0C2A-0C39,U+0C3C-0C44,U+0C46-0C48,U+0C4A-0C4D,U+0C55-0C56,U+0C58-0C5A,U+0C5D,U+0C60-0C63,U+0C66-0C6F,U+0C77-0C7F,U+1CDA,U+1CF2,U+200C-200D}
 html[lang="te"]{--garbhika-current-script:'Garbhika telugu',var(--garbhika-script-fonts)}
-@font-face{font-family:'Garbhika arabic';src:url('/fonts/noto-arabic.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Garbhika arabic';src:url('/fonts/noto-arabic.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200D,U+2E41,U+FB50-FBC2,U+FBD3-FD8F,U+FD92-FDC7,U+FDCF,U+FDF0-FDFF,U+FE70-FE74,U+FE76-FEFC,U+10EFD-10EFF}
 html[lang="ks"],html[lang="sd"],html[lang="ur"]{--garbhika-current-script:'Garbhika arabic',var(--garbhika-script-fonts)}
-@font-face{font-family:'Garbhika meetei-mayek';src:url('/fonts/noto-meetei-mayek.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Garbhika meetei-mayek';src:url('/fonts/noto-meetei-mayek.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+200C-200D,U+AAE0-AAF6,U+ABC0-ABED,U+ABF0-ABF9}
 html[lang="mni"]{--garbhika-current-script:'Garbhika meetei-mayek',var(--garbhika-script-fonts)}
-@font-face{font-family:'Garbhika ol-chiki';src:url('/fonts/noto-ol-chiki.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Garbhika ol-chiki';src:url('/fonts/noto-ol-chiki.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+1C50-1C7F,U+20B9}
 html[lang="sat"]{--garbhika-current-script:'Garbhika ol-chiki',var(--garbhika-script-fonts)}
 .language-control option{font-family:var(--garbhika-body-font)}.material-symbols-outlined{font-family:"Material Symbols Outlined"!important}

@@ -10,12 +10,19 @@ function stored() {
     return null
   }
 }
+// Only what the site needs to draw the first screen is kept in the browser. Contact details, due dates
+// and other pregnancy information stay on the server and are fetched again after each page load.
+function remember(user) {
+  if (!user) return
+  const { id, _id, name, role, status, emailVerified, interfaceLanguage, adminPermissions, bookingProfileComplete, profile } = user
+  try {
+    localStorage.setItem(USER_KEY, JSON.stringify({ id, _id, name, role, status, emailVerified, interfaceLanguage, adminPermissions, bookingProfileComplete, profile: { completed: profile?.completed === true } }))
+  } catch {}
+}
 function save(data) {
   if (data.token) {
     setSessionToken(data.token)
-    try {
-      localStorage.setItem(USER_KEY, JSON.stringify(data.user))
-    } catch {}
+    remember(data.user)
   }
   return data
 }
@@ -56,9 +63,7 @@ export const fetchMe = createAsyncThunk(
   async (_, { rejectWithValue }) => {
     try {
       const data = await get('/auth/me')
-      try {
-        localStorage.setItem(USER_KEY, JSON.stringify(data.user))
-      } catch {}
+      remember(data.user)
       return data.user
     } catch (e) {
       return rejectWithValue({ message: e.message, status: e.status })
@@ -96,17 +101,19 @@ export const resetPassword = createAsyncThunk(
 export const syncSession = createAsyncThunk('auth/syncSession', async (_, { rejectWithValue }) => {
   try {
     const data = await get('/auth/me')
-    try { localStorage.setItem(USER_KEY, JSON.stringify(data.user)) } catch {}
+    remember(data.user)
     return data.user
   } catch (e) { return rejectWithValue({ message: e.message, status: e.status }) }
 }, { condition: (_, { getState }) => !!getState().auth.user && !getState().auth.syncing })
 // After the person saves something about themselves. Unlike fetchMe it keeps the page on screen.
 export const refreshUser = createAsyncThunk('auth/refreshUser', async () => {
   const data = await get('/auth/me')
-  try { localStorage.setItem(USER_KEY, JSON.stringify(data.user)) } catch {}
+  remember(data.user)
   return data.user
 })
 const initialUser = stored()
+// Copies saved by earlier versions held the full account; rewrite them in the short form straight away.
+if (initialUser) remember(initialUser)
 const slice = createSlice({
   name: 'auth',
   initialState: {
@@ -117,6 +124,11 @@ const slice = createSlice({
     error: null,
   },
   reducers: {
+    // Used by the second sign-in step, which receives the session outside the thunks above.
+    signedIn: {
+      reducer(state, action) { state.user = action.payload; state.checked = true; state.status = 'idle'; state.error = null },
+      prepare(data) { save(data); return { payload: data.user } },
+    },
     logout(state) {
       state.user = null
       state.checked = true
@@ -199,5 +211,5 @@ const slice = createSlice({
         })
   },
 })
-export const { logout } = slice.actions
+export const { logout, signedIn } = slice.actions
 export default slice.reducer

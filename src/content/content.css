@@ -48,6 +48,8 @@
 .cx-body .cx-actions a:hover { background: #fff7fd; color: var(--cx-plum); }
 
 .cx-note { padding: 32px 20px; border-radius: 18px; background: var(--cx-soft); text-align: center; color: var(--cx-text); }
+/* Holds the screen while content is on its way, so the footer does not jump when it arrives. */
+.cx-loading { min-height: 100vh; background: none; }
 .cx-body .cx-note button { padding: 10px 20px; border-radius: 999px; border: 0; background: var(--cx-plum); color: #fff; }
 
 /* Glossary */
@@ -92,7 +94,7 @@
 .cx-article-head { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .cx-article-head h1 { margin: 0; font-size: clamp(2rem, 4.4vw, 3.1rem); max-width: 24ch; }
 .cx-lead { margin: 0; max-width: 68ch; font-size: 1.15rem; line-height: 1.65; color: var(--cx-text); }
-.cx-body .cx-banner { display: block; height: auto; max-height: 460px; aspect-ratio: auto; object-fit: cover; margin-top: 26px; border-radius: 26px; }
+.cx-body .cx-banner { display: block; height: auto; max-height: 460px; aspect-ratio: auto 3 / 2; object-fit: cover; margin-top: 26px; border-radius: 26px; }
 .cx-columns { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(24px, 4vw, 52px); align-items: start; margin-top: 34px; }
 .cx-article { min-width: 0; }
 .cx-article > h1 { margin: 0 0 12px; font-size: clamp(1.8rem, 3.4vw, 2.5rem); }

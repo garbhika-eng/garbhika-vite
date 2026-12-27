@@ -1,6 +1,6 @@
 import { UiTag, routeHref } from './runtime.jsx'
 import './public-editorial.css'
-import { serviceFile, sizeOf } from '../redesign/media.js'
+import { serviceFile, sizeOf, responsive } from '../redesign/media.js'
 
 const stageArtwork = ['0% 0%', '50% 0%', '100% 0%', '0% 100%', '50% 100%', '100% 100%']
 const stageLabels = ['Preparation', 'First trimester', 'Second trimester', 'Third trimester', 'Birth preparation', 'Postpartum']
@@ -37,8 +37,8 @@ export function EditorialHero({ heading, image, sources = [], children, actions,
     </div>
     <div className={`editorial-hero-media ${visualClass}`}>
       <picture>
-        {sources.map(source => <source key={source.media} media={source.media} srcSet={source.src} {...sizeOf(source.src)} />)}
-        <img src={image} alt="" decoding="async" {...sizeOf(image)} />
+        {sources.map(source => <source key={source.media} media={source.media} srcSet={source.src} {...sizeOf(source.src)} {...responsive(source.src)} />)}
+        <img src={image} alt="" decoding="async" fetchPriority="high" {...sizeOf(image)} {...responsive(image)} />
       </picture>
     </div>
   </section>
@@ -74,7 +74,7 @@ export function ServiceNavigation({ tabs }) {
 export function EditorialServiceGrid({ cards }) {
   return <section className="editorial-wrap editorial-catalog" aria-label="Our services">
     {cards.map(card => <UiTag tag="a" key={card.href} href={routeHref(card.href)} className="editorial-card">
-      <img src={serviceImage(card.href)} alt="" {...sizeOf(serviceImage(card.href))} loading="lazy" decoding="async" />
+      <img src={serviceImage(card.href)} alt="" {...sizeOf(serviceImage(card.href))} {...responsive(serviceImage(card.href), '420px')} loading="lazy" decoding="async" />
       <div className="editorial-card-copy">
         <UiTag tag="h2">{card.heading}</UiTag>
         <UiTag tag="p">{card.body}</UiTag>

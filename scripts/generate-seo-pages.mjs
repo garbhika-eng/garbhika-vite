@@ -1,22 +1,35 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
+import { loadEnv } from 'vite'
 import { FAQ_GROUPS, faqPageSchema, plainAnswer } from '../src/data/faqPage.js'
 import { pages, shareImage, siteUrl } from '../src/data/seo.js'
 
 const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 const dist = resolve('dist')
 const rawTemplate = await readFile(resolve(dist, 'index.html'), 'utf8')
+// The build knows where the API is, so a second content policy can name the only places the pages may load
+// pictures from and send requests to. Browsers apply it together with the header policy in vercel.json.
+const apiUrl = loadEnv('production', process.cwd(), 'VITE_').VITE_API_URL || ''
+const apiOrigin = /^https?:\/\//.test(apiUrl) ? new URL(apiUrl).origin : ''
+const pagePolicy = [
+  `img-src 'self' data: blob: https://lh3.googleusercontent.com ${apiOrigin}`,
+  `connect-src 'self' ${apiOrigin} ${apiOrigin.replace(/^http/, 'ws')} https://accounts.google.com https://*.razorpay.com`,
+].map(rule => rule.replace(/\s+/g, ' ').trim()).join('; ')
 const template = rawTemplate
+  .replace(/<meta\s+charset=["']UTF-8["']\s*\/?>/i, match => `${match}<meta http-equiv="Content-Security-Policy" content="${escape(pagePolicy)}">`)
   .replace(/\s*<meta\s+name=["']description["'][^>]*>/gi, '')
   .replace(/\s*<link\s+rel=["']canonical["'][^>]*>/gi, '')
   .replace(/\s*<meta\s+property=["']og:[^"']+["'][^>]*>/gi, '')
 
-if (!template.includes('<div id="root"></div>') || !template.includes('</head>')) {
+if (!template.includes('<div id="root"></div>') || !template.includes('</head>') || !template.includes('Content-Security-Policy')) {
   throw new Error('Vite output is missing the root or head required for SEO pages.')
 }
 
 // This shell serves account routes and unknown paths without inheriting homepage metadata.
 await writeFile(resolve(dist, 'spa.html'), template.replace('</head>', '<meta name="robots" content="noindex,nofollow"></head>'))
+// Blog posts, glossary terms and help articles are public: their first HTML must not say "noindex",
+// or search engines may not read the page any further. The app adds each article's own tags.
+await writeFile(resolve(dist, 'article.html'), template)
 
 const homepageSections = [
   ['Pregnancy wellness services', 'Explore Garbh Sanskar coaching, prenatal yoga, pregnancy nutrition, psychological support, mental wellness and pregnancy guidance. Compare the services and choose the support you need.'],

@@ -67,7 +67,6 @@ export const photo = name => {
 export const photos = names => names.map(photo)
 
 const wide = (name, w, h, alt) => ({ name, file: `${HD}${name}.webp`, alt, w, h })
-export const GARBH = wide('service-garbh-sanskar', 1647, 955, 'A mother-to-be resting with her eyes closed, a lit lamp and an open book beside her')
 export const NUTRITION_TABLE = wide('first-trimester-nutrition', 1609, 978, 'A table set with poha, fruit, nuts, toast and curd')
 export const YOGA_GUIDE = wide('prenatal-yoga', 1610, 977, 'A mother-to-be stretching on a mat with her yoga guide')
 export const TALL_PORTRAIT = wide('fourth-trimester-tall', 1024, 1536, 'A new mother resting with a cup of tea under a soft blanket')
@@ -76,16 +75,22 @@ export const PORTRAITS = [CTA_PORTRAIT, TALL_PORTRAIT, WINDOW_PORTRAIT, LOGIN_PO
 
 const SIZES = {
   'about-hero-square': [1254, 1254], 'auth-mother': [1024, 1536], 'fourth-trimester-tall': [1024, 1536],
-  'community-fourth-trimester': [1648, 954], 'community-hero': [1672, 941], 'community-preconception': [1639, 959],
-  'first-trimester-nutrition': [1609, 978], 'prenatal-yoga': [1610, 977], 'service-garbh-sanskar': [1647, 955],
-  'service-pregnancy-guidance-hero': [1254, 1254], 'service-pregnancy-nutrition-hero': [1199, 1312],
-  'service-psychological-support-hero': [1254, 1254],
+  'community-fourth-trimester': [1648, 954],
+  'first-trimester-nutrition': [1609, 978], 'prenatal-yoga': [1610, 977],
 }
 /** Intrinsic size of any photo in /garbhika-home/ (everything not listed is 1536 x 1024). */
 export function sizeOf(src) {
   if (String(src).includes('/portrait-2x3/')) return { width: 1024, height: 1536 }
   const [width, height] = SIZES[String(src).split('/').pop().replace(/\.\w+$/, '')] || [1536, 1024]
   return { width, height }
+}
+
+// Phones download a 768px copy of each large photograph (name-768.webp sits next to name.webp;
+// scripts/make-photo-copies.py writes them). `desktop` is the width the picture takes on wide screens.
+const HAS_SMALL_COPY = /^\/garbhika-home\/(?:(?:gallery-3x2|new-photos\/(?:landscape-3x2|portrait-2x3))\/)?(?!motherhood-stages|stage-)[a-z0-9-]+\.webp$/
+export function responsive(src, desktop = '1200px') {
+  const file = String(src)
+  return HAS_SMALL_COPY.test(file) ? { srcSet: `${file.replace(/\.webp$/, '-768.webp')} 768w, ${file} ${sizeOf(file).width}w`, sizes: `(max-width: 800px) 100vw, ${desktop}` } : {}
 }
 
 /** Deterministic, side-effect free: the first `count` distinct photos, preferred names first, rotated by `seed`. */

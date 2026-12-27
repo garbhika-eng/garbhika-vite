@@ -101,6 +101,7 @@
 .public-editorial .editorial-cta a.editorial-link { background: #fff5f0; border-color: #fff5f0; color: #3c203c; }
 .editorial-newborn, .editorial-stage-art { aspect-ratio: 1; border-radius: 50%; background: #dfb4a6 url('/garbhika-home/motherhood-stages.webp') 100% 100% / 300% 200% no-repeat; }
 .editorial-newborn { width: min(100%, 320px); margin-inline: auto; }
+@media (max-width: 700px) { .editorial-newborn, .editorial-stage-art { background-image: url('/garbhika-home/motherhood-stages-2048.webp'); } }
 
 .editorial-journey-stages { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px; margin-bottom: clamp(24px, 4vw, 56px); }
 .editorial-stage { display: grid; grid-template-columns: minmax(90px,.65fr) minmax(0,1.7fr); align-items: center; gap: clamp(12px,2vw,25px); padding: clamp(14px,2.2vw,28px); background: #f8e7e1; border-radius: 24px; scroll-margin-top: 105px; }

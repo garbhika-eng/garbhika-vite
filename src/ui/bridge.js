@@ -6,7 +6,13 @@ import {checkout,call} from '../care/api.js'
 import {homePathFor,safeNext,workspacePathFor} from '../components/routing/Guards.jsx'
 import {portalRedirect} from '../components/routing/portalHosts.js'
 
-function navigateAfterLogin(navigate, destination) {
+// Where someone lands once every sign-in step is done.
+export function finishLogin(c,user){
+  const next=safeNext(new URLSearchParams(c.props.location.search).get('next'))
+  const destination=['expert','admin','superadmin','staff'].includes(user.role)?workspacePathFor(user,next):!user.profile?.completed?'/onboarding'+(next?'?next='+encodeURIComponent(next):''):next||homePathFor(user)
+  navigateAfterLogin(c.props.navigate,destination)
+}
+export function navigateAfterLogin(navigate, destination) {
   const url = new URL(destination, window.location.origin)
   const portal = portalRedirect(window.location.hostname, url)
   if (portal) {
@@ -96,6 +102,10 @@ export function adapt(c,v,n){const u=c.props.user,d=c.state._data||{},s=c.state;
  if(n==='Login'){
   v.submitGoogle = async (credential, mode, acceptTerms) => {
     const result = await c.props.dispatch(loginGoogle({ credential, mode, acceptTerms })).unwrap()
+    if (result.mfaRequired) {
+      c.setState({ mfa: { challenge: result.challenge, mode: result.mfaMode } })
+      return
+    }
     const next = safeNext(new URLSearchParams(c.props.location.search).get('next'))
     if (result.verificationRequired) {
       sessionStorage.setItem('garbhika_verification', JSON.stringify(result))
@@ -104,16 +114,10 @@ export function adapt(c,v,n){const u=c.props.user,d=c.state._data||{},s=c.state;
       c.props.navigate('/verify-email', {state: result})
       return
     }
-    const { user } = result
-    const destination = user.role === 'expert'
-      ? workspacePathFor(user, next)
-      : !user.profile?.completed
-        ? '/onboarding' + (next ? '?next=' + encodeURIComponent(next) : '')
-        : next || homePathFor(user)
-    navigateAfterLogin(c.props.navigate, destination)
+    finishLogin(c, result.user)
   }
   v.identityLabel=c.props.admin?'Admin username':'Email address';
-  v.isSignup=s.mode==='signup';if(c.props.admin){v.isSignup=false;v.isLogin=true;v.title='Admin sign in';v.sub='Sign in to manage Garbhika.'}v.submit=async e=>{e.preventDefault();const f=c.state.form,signup=v.isSignup,errors={};if(!f.password)errors.password='Enter your password.';if(!c.props.admin&&!/^\S+@\S+\.\S+$/.test(f.email))errors.email='Enter a valid email.';if(signup&&(!f.name?.trim()||!f.confirmPassword||f.confirmPassword!==f.password||!f.acceptTerms)){errors.password='Enter your name, match both passwords and accept Terms and Privacy.'}c.setState({errors});if(Object.keys(errors).length)return;const payload={...f,username:f.username||f.email};const result=await action(c,()=>c.props.dispatch((signup?signupUser:c.props.admin?loginAdmin:loginUser)(payload)).unwrap(),false);if(result.verificationRequired){sessionStorage.setItem('garbhika_verification',JSON.stringify(result));const next=safeNext(new URLSearchParams(c.props.location.search).get('next'));if(next)sessionStorage.setItem('garbhika_auth_next',next);c.props.navigate('/verify-email',{state:result})}else{const next=safeNext(new URLSearchParams(c.props.location.search).get('next'));const destination=['expert','admin','superadmin','staff'].includes(result.user.role)?workspacePathFor(result.user,next):!result.user.profile?.completed?'/onboarding'+(next?'?next='+encodeURIComponent(next):''):next||homePathFor(result.user);navigateAfterLogin(c.props.navigate,destination)}}
+  v.isSignup=s.mode==='signup';if(c.props.admin){v.isSignup=false;v.isLogin=true;v.title='Admin sign in';v.sub='Sign in to manage Garbhika.'}v.submit=async e=>{e.preventDefault();const f=c.state.form,signup=v.isSignup,errors={};if(!f.password)errors.password='Enter your password.';if(!c.props.admin&&!/^\S+@\S+\.\S+$/.test(f.email))errors.email='Enter a valid email.';if(signup&&(!f.name?.trim()||!f.confirmPassword||f.confirmPassword!==f.password||!f.acceptTerms)){errors.password='Enter your name, match both passwords and accept Terms and Privacy.'}c.setState({errors});if(Object.keys(errors).length)return;const payload={...f,username:f.username||f.email};const result=await action(c,()=>c.props.dispatch((signup?signupUser:c.props.admin?loginAdmin:loginUser)(payload)).unwrap(),false);if(result.mfaRequired){c.setState({mfa:{challenge:result.challenge,mode:result.mfaMode},form:{...c.state.form,password:''}})}else if(result.verificationRequired){sessionStorage.setItem('garbhika_verification',JSON.stringify(result));const next=safeNext(new URLSearchParams(c.props.location.search).get('next'));if(next)sessionStorage.setItem('garbhika_auth_next',next);c.props.navigate('/verify-email',{state:result})}else finishLogin(c,result.user)}
  }
  if(n==='Book'||n==='Experts'){
   if(n==='Experts'){v.expertsLoading=!d.experts&&!s._error;v.expertsLoadError=s._error||'';v.experts=(d.experts?.items||[]).map(e=>{const nameValue=e.user?.name||'Garbhika expert';const initialsValue=nameValue.split(/\s+/).filter(Boolean).map(part=>part[0]).slice(0,2).join('').toUpperCase();const image=mediaUrl(e.photoUrl)||`data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 704"><rect width="640" height="704" fill="#efe5ee"/><circle cx="320" cy="240" r="110" fill="#d8bfdc"/><path d="M90 704c10-150 98-240 230-240s220 90 230 240" fill="#d8bfdc"/><text x="320" y="654" text-anchor="middle" font-family="Arial" font-size="48" fill="#330d3b">${initialsValue}</text></svg>`)}`;const item={id:e.user?._id,name:nameValue,role:e.headline||'Garbhika expert',tag:e.services?.[0]?labels[e.services[0].type]:'Verified expert',services:[...new Set([...(e.serviceTypes||[]),...(e.services||[]).map(service=>service.type)].map(type=>labels[type]||type))],bio:e.bio||'',image,alt:nameValue+' · '+(e.headline||'Verified expert'),bookable:e.bookable===true,bookingModes:e.bookingModes||{instant:false,request:false},bookingAvailability:e.unavailableReasons?.length?'Bookings are not open yet. Please check back soon.':e.bookingModes?.request&&!e.nextAvailable?'Verified and accepting time requests. Choose a preferred time to continue.':e.nextAvailable?`Verified and booking. Next available: ${when(e.nextAvailable)}.`:e.bookable?'Verified and accepting bookings. Choose a service and date to view available times.':'Verified profile. Booking is unavailable at the moment.'};return {...item,book:()=>{if(!item.bookable)return;c.setState({active:item,sent:false,bookingAccepted:false,_bookingResult:null,errors:{},_choice:{expertId:item.id},form:{name:u?.name||'',email:u?.email||'',preferredDate:'',notes:''}})}}});v.bookingMessage=s._bookingResult?.payment?.kind==='bypass'?`Your session with ${s.active?.name||'the expert'} is confirmed. No payment was collected, and the booking is visible in both dashboards.`:s._bookingResult?.mode==='request'?`Your time request has been sent to ${s.active?.name||'the expert'}. Track it in Sessions while the expert reviews it.`:`Your selected appointment is booked after payment succeeds. It will appear in Sessions and the expert’s bookings.`}

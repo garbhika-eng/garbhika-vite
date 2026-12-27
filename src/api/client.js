@@ -15,10 +15,10 @@ export const friendlyErrorMessage = (value, fallback = 'We could not complete th
   return message && !technicalError(message) ? message : fallback
 }
 const readJson = response => response.json().catch(()=>({}))
-const responseError = (response, data, fallback) => new ApiError(
+const responseError = (response, data, fallback) => Object.assign(new ApiError(
   response.status >= 500 ? unavailableMessage : friendlyErrorMessage(data.message, fallback),
   response.status,
-)
+), typeof data.reason === 'string' ? { reason: data.reason } : {})
 async function request(url, options) {
   try {
     return await fetch(url,options)
@@ -52,14 +52,22 @@ async function refresh(){
  }
  return refreshing
 }
+// Sensitive admin actions ask the person to confirm it's them; the dialog registers itself here.
+let confirmIdentity=null
+export const setReauthHandler=handler=>{confirmIdentity=handler}
 export async function api(path,options={}){
  const {body,headers,...rest}=options
  const send=()=>request(API_URL+path,{...rest,credentials:'include',headers:{...sessionHeaders(),...(body!==undefined?{'Content-Type':'application/json'}:{}),...(memoryToken?{Authorization:'Bearer '+memoryToken}:{}),...headers},...(body!==undefined?{body:JSON.stringify(body)}:{})})
  let response=await send()
- if(response.status===401&&!/^\/auth\/(login|admin\/login|register|refresh|verification|google)/.test(path)){
+ if(response.status===401&&!/^\/auth\/(login|admin\/login|register|refresh|verification|google|mfa\/(enroll|verify))/.test(path)){
    try{await refresh();response=await send()}catch(e){if(e.status===401)window.dispatchEvent(new Event('garbhika:session-expired'));throw e}
  }
- const data=await readJson(response);if(!response.ok)throw responseError(response,data,'Request failed. Please try again.');return data
+ let data=await readJson(response)
+ if(response.status===403&&data.code==='reauth_required'&&confirmIdentity){
+   if(!await confirmIdentity(data.method))throw new ApiError('Cancelled. Nothing was changed.',403)
+   response=await send();data=await readJson(response)
+ }
+ if(!response.ok)throw responseError(response,data,'Request failed. Please try again.');return data
 }
 export const get=path=>api(path)
 export const post=(path,body)=>api(path,{method:'POST',body})

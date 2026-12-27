@@ -1,10 +1,13 @@
+import { responsive } from '../redesign/media.js'
 import PageFaq from '../components/common/PageFaq.jsx'
-import PublicPageSections from './PublicPageSections.jsx'
-import { Component, Fragment, createRef } from 'react'
+import { Component, Fragment, Suspense, createRef, lazy } from 'react'
 import { UiTag, css, routeHref } from './runtime.jsx'
 import Footer from './Footer.jsx'
 import Navigation from './Navigation.jsx'
 import { MotherhoodJourney, MotherhoodServices, MotherhoodStory } from './MotherhoodSections.jsx'
+
+// Long reading sections near the foot of the page: loaded after the top of the page is showing.
+const PublicPageSections = lazy(() => import('./PublicPageSections.jsx'))
 
 export default class Home extends Component {
   mainRef = createRef();
@@ -166,7 +169,7 @@ export default class Home extends Component {
                 <UiTag tag="div" data-v="ring" style={css("position:absolute;inset:12%;border-radius:999px;border:1px dashed rgba(233,181,237,0.3)")}></UiTag>
                 <UiTag tag="div" data-v="ring" style={css("position:absolute;inset:24%;border-radius:999px;background:radial-gradient(circle,rgba(233,181,237,0.28),transparent 70%)")}></UiTag>
                 <UiTag tag="div" data-v="core" style={css("position:absolute;inset:27%;border-radius:999px;overflow:hidden;border:4px solid rgba(255,247,253,0.9);box-shadow:0 0 80px rgba(233,181,237,0.35)")}>
-                  <UiTag tag="img" alt="A serene South Asian mother-to-be gently holding her belly, bathed in warm natural light." src="/garbhika-home/expecting-mother.webp" style={css("width:100%;height:100%;object-fit:cover;display:block")} />
+                  <UiTag tag="img" alt="A serene South Asian mother-to-be gently holding her belly, bathed in warm natural light." src="/garbhika-home/expecting-mother.webp" {...responsive("/garbhika-home/expecting-mother.webp")} style={css("width:100%;height:100%;object-fit:cover;display:block")} />
                 </UiTag>
                 <UiTag tag="div" className="home-orbit" data-v="orbit" style={css("position:absolute;inset:6%")}>
                   <UiTag tag="a" href={routeHref("Service.dc.html?s=garbh-sanskar")} style={css("position:absolute;left:50%;top:0;transform:translate(-50%,-50%);text-decoration:none")}><UiTag tag="span" data-v="chip" style={css("display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#fff7fd;color:#0f0014;font-size:14px;font-weight:500;white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,0.3)")}><UiTag tag="span" className="material-symbols-outlined" style={css("font-size:19px;color:#7a4f80")}>auto_awesome</UiTag>Garbh Sanskar</UiTag></UiTag>
@@ -214,7 +217,7 @@ export default class Home extends Component {
               <UiTag tag="div" style={css("display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px")}>
                 {articles.map((r, index) => <Fragment key={index}>
                   <UiTag tag="a" href={routeHref("Resources.dc.html")} style={css("position:relative;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#1c0722;text-decoration:none;transition:transform .35s ease")} hover={css("transform:translateY(-6px)")}>
-                    <UiTag tag="img" src={r.image} alt={r.title} loading="lazy" width="1536" height="1024" style={css("display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover")} />
+                    <UiTag tag="img" src={r.image} {...responsive(r.image)} alt={r.title} loading="lazy" width="1536" height="1024" style={css("display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover")} />
                     <UiTag tag="span" style={css("position:relative;display:flex;flex-direction:column;gap:10px;padding:26px")}>
                       <UiTag tag="span" style={css("font-size:13px;font-weight:700;color:#f3cdee")}>{r.category} · {r.readTime}</UiTag>
                       <UiTag tag="span" style={css("font-family:var(--garbhika-heading-font);font-size:24px;line-height:1.25;color:#fff7fd")}>{r.title}</UiTag>
@@ -225,7 +228,7 @@ export default class Home extends Component {
             </UiTag>
           </UiTag>
 
-          <PublicPageSections /><PageFaq /><UiTag tag="section" className="home-journey-cta" aria-labelledby="home-journey-cta-title">
+          <Suspense fallback={null}><PublicPageSections /></Suspense><PageFaq /><UiTag tag="section" className="home-journey-cta" aria-labelledby="home-journey-cta-title">
             <UiTag tag="h2" id="home-journey-cta-title" className="home-journey-cta-heading">Begin Your Garbhika Journey</UiTag>
             <UiTag tag="div" className="home-journey-cta-content">
               <UiTag tag="p" style={css("margin:0;max-width:580px;font-size:16px;line-height:1.55;color:rgba(255,247,253,0.82)")}>Whether you're preparing for pregnancy or already navigating your first, second or third trimester, Garbhika is designed to support your journey with education, expert guidance and wellbeing-focused services.</UiTag>

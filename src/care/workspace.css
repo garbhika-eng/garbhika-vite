@@ -147,7 +147,7 @@ html[dir=rtl] .reference-workspace .care-main { margin: 0; }
 }
 .workspace-heading { flex: 1; min-width: 0; }
 .reference-workspace .care-top h1 { margin: 0; font: 600 17px/1.25 var(--garbhika-heading-font); }
-.reference-workspace .care-top p { margin: 1px 0 0; color: #7f747d; font-size: 12px; }
+.reference-workspace .care-top p { margin: 1px 0 0; color: #746a73; font-size: 12px; }
 .workspace-header-actions { display: flex; gap: 6px; }
 .reference-workspace .workspace-icon-button {
   display: grid;
@@ -246,13 +246,13 @@ html[dir=rtl] .reference-workspace .care-main { margin: 0; }
 .reference-workspace .workspace-step-toggle:hover, .reference-workspace .workspace-step.is-open .workspace-step-toggle { background: #faf7fa; }
 .workspace-step-text { display: grid; gap: 2px; min-width: 0; flex: 1; }
 .workspace-step-text strong { color: var(--ink); font-size: 15px; line-height: 1.2; font-weight: 600; }
-.workspace-step-text small { color: #7f747d; font-size: 12px; line-height: 1.35; }
+.workspace-step-text small { color: #746a73; font-size: 12px; line-height: 1.35; }
 .workspace-step-mark { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; }
 .workspace-step-mark .material-symbols-outlined { font-size: 19px; }
 .workspace-step-mark.done { background: #dff3e8; color: #0e5132; }
 .workspace-step-mark.draft { background: #f4ebf4; color: #9c8c9d; }
 .workspace-step-mark.attention { background: #ffeccc; color: #9a5b00; }
-.workspace-chevron { color: #7f747d; flex: none; transition: transform .2s ease; }
+.workspace-chevron { color: #746a73; flex: none; transition: transform .2s ease; }
 .workspace-step.is-open .workspace-chevron { transform: rotate(180deg); }
 .workspace-step-content { padding: 8px 18px 20px 66px; min-width: 0; }
 .workspace-step-content p:first-child { margin-top: 0; }

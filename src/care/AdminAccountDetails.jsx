@@ -1,6 +1,8 @@
 import { L } from '../i18n/Locale.jsx'
 import { AdminExpertPhoto } from './AdminExpertPhoto.jsx'
-import { useData, Status, Card, Badge, Table, DateCell, fmt, readableStatus } from './ui.jsx'
+import { useData, Status, Card, Badge, Table, DateCell, Field, ActionForm, fmt, readableStatus } from './ui.jsx'
+import { useSelector } from 'react-redux'
+import { post } from '../api/client.js'
 
 const day = value => value ? new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(value)) : ''
 const yesNo = value => value ? 'Yes' : 'No'
@@ -111,8 +113,18 @@ function ExpertDetailsCards({ expert }) {
 
 const serviceNames = { garbh: 'Garbh Sanskar & Coaching', yoga: 'Pregnancy Yoga', nutrition: 'Pregnancy Nutrition', psych: 'Psychological Support', mental: 'Mental Wellness', guidance: 'Pregnancy Guidance', lactation: 'Lactation' }
 
+// Only the owner can do this, for someone who lost both their phone and their recovery codes.
+function ResetTwoStep({ account, onDone }) {
+  return <Card title="Two-step sign-in" description="This account asks for an authenticator code. Reset it only after you have confirmed who is asking.">
+    <ActionForm label="Reset two-step sign-in" onSubmit={form => post(`/admin/users/${account._id}/reset-mfa`, { reason: form.get('reason') })} onDone={onDone}>
+      <Field label="Reason" name="reason" required minLength={3} maxLength={500}/>
+    </ActionForm>
+  </Card>
+}
+
 export function AdminAccountDetails({ id, selfId, canManage, onStatusChange }) {
   const details = useData(`/admin/care/users/${id}`)
+  const isOwner = useSelector(state => state.auth.user?.role === 'superadmin')
   return <Status resource={details}>{({ account, mother, expert, sessions }) => <div className="care-stack care-account-view">
     <div className="care-account-head">
       <span className="care-person-avatar" aria-hidden="true">{(account.name || '').trim().split(/\s+/).slice(0, 2).map(word => word[0]).join('').toUpperCase() || '—'}</span>
@@ -124,6 +136,7 @@ export function AdminAccountDetails({ id, selfId, canManage, onStatusChange }) {
       {canManage && account._id !== selfId && <L as="button" type="button" onClick={() => onStatusChange(account)}>{account.status === 'suspended' ? 'Reactivate account' : 'Suspend account'}</L>}
     </div>
     <AccountFacts account={account}/>
+    {isOwner && account.twoStep && <ResetTwoStep account={account} onDone={details.reload}/>}
     {mother && <MotherDetails mother={mother}/>}
     {expert && <ExpertDetailsCards expert={expert}/>}
     {sessions && <Card title="Sessions" description={sessions.total > sessions.items.length ? `Latest ${sessions.items.length} of ${sessions.total}.` : undefined}>

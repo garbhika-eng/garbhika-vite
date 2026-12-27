@@ -1,0 +1,21 @@
+.mfa-page{min-height:100vh;display:grid;place-items:center;padding:24px;background:#f8f3f8;color:#1e1a20;font-family:var(--garbhika-body-font)}
+.mfa-card{width:min(100%,440px);padding:clamp(24px,6vw,40px);border:1px solid #e8dfe8;border-radius:24px;background:#fff;box-shadow:0 20px 60px rgba(51,13,59,.08)}
+.mfa-card h1{margin:0 0 14px;font-family:var(--garbhika-heading-font);font-size:26px;font-weight:600;color:#0f0014}
+.mfa-card form,.mfa-key{display:grid;gap:14px}
+.mfa-card label{display:grid;gap:7px;font-size:14px;font-weight:600}
+.mfa-card input{width:100%;box-sizing:border-box;padding:13px 15px;border:1px solid #d7ccd7;border-radius:12px;background:#fff;font:inherit;font-weight:400;letter-spacing:.08em}
+.mfa-key p{margin:0;font-size:14px;line-height:1.55;color:#4d444c}
+.mfa-key>code{display:block;padding:14px;border-radius:12px;background:#f4ebf4;font-size:17px;letter-spacing:.06em;text-align:center;overflow-wrap:anywhere;user-select:all}
+.mfa-row{display:flex;flex-wrap:wrap;gap:16px}
+.mfa-note{font-size:12px!important;color:#716873!important}
+.mfa-codes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.mfa-codes li{padding:9px;border-radius:10px;background:#f4ebf4;text-align:center;font-size:14px}
+.mfa-card .mfa-primary{width:100%;margin-top:4px;padding:14px 18px;border:0;border-radius:999px;background:#18051d;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.mfa-card .mfa-primary:disabled{opacity:.6;cursor:wait}
+.mfa-card .mfa-link,.mfa-key .mfa-link{display:inline-block;min-height:0;margin-top:14px;padding:0;border:0;background:none;color:#330d3b;font:inherit;font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer;justify-self:start}
+.mfa-key .mfa-link{margin-top:0}
+.mfa-card>.mfa-link{display:block}
+.mfa-error{margin:0;color:#9b2f42;font-size:13px}
+.care-root .mfa-key .mfa-primary{background:#330d3b;color:#fff;border-color:#330d3b;border-radius:12px;padding:11px 16px;justify-self:start;width:auto}
+.care-root .mfa-key .mfa-link{border:0;background:none;padding:0;min-height:44px}
+.care-root .mfa-subhead{margin-top:24px}

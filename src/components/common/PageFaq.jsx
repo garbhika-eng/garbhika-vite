@@ -2,7 +2,7 @@ import { Fragment } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { FAQ_GROUPS } from '../../data/faqPage.js'
 import { normalizeQuestion, pageFaq, routeKey } from '../../data/pageFaqs.js'
-import { photo } from '../../redesign/media.js'
+import { photo, responsive } from '../../redesign/media.js'
 import '../../redesign/redesign.css'
 import './page-faq.css'
 
@@ -59,7 +59,7 @@ export default function PageFaq() {
       <div className="gr-faq">
         <div className="faq-side">
           <div className="gr-head"><span className="gr-eyebrow">Good to know</span><h2 className="gr-h2" id="page-faq-title">{faq.title}</h2></div>
-          <img className="faq-photo" src={image.file} alt={image.alt} width={image.w} height={image.h} loading="lazy" decoding="async" />
+          <img className="faq-photo" src={image.file} alt={image.alt} width={image.w} height={image.h} loading="lazy" decoding="async" {...responsive(image.file)} />
           <Help route={route} />
         </div>
         <div className="list"><Questions items={faq.items} openFirst /></div>

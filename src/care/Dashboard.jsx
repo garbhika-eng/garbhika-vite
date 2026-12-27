@@ -16,6 +16,7 @@ import { CompleteProfileNotice, needsMotherProfile } from './bookingProfile.jsx'
 import Preferences from './Preferences.jsx'
 import { ExpertProfilePage } from './ExpertProfilePage.jsx'
 import { PasswordCard } from './AccountPassword.jsx'
+import { AdminSecurity, ReauthDialog, TwoStepCard } from './AdminSecurity.jsx'
 import './workspace.css'
 
 const motherTabs = [
@@ -42,9 +43,9 @@ const adminTabs = [
   ['team', 'Staff access', 'admin_panel_settings'],
 ]
 
-function WorkspaceNav({ tabs, view, go, pending = false, className }) {
+function WorkspaceNav({ tabs, view, go, pending = false, className, label = 'Workspace navigation' }) {
   return (
-    <nav className={className} aria-label="Workspace navigation">
+    <nav className={className} aria-label={label}>
       {tabs.map(([key, label, icon]) => (
         <button key={key} type="button" className={view === key ? 'active' : ''} aria-current={view === key ? 'page' : undefined} onClick={()=>go(key)}>
           <WorkspaceIcon>{icon}</WorkspaceIcon><L>{label}</L>
@@ -150,7 +151,7 @@ export default function Dashboard() {
 
   return (
     <div className={`care-root care-dashboard reference-workspace workspace-role-${admin?'admin':expert?'expert':'mother'}`}>
-      <aside className="care-sidebar">
+      <aside className="care-sidebar" aria-label="Workspace menu">
         <Link className="care-brand" to="/">
           <span className="workspace-brand-mark"><WorkspaceIcon>spa</WorkspaceIcon></span>
           <span>Garbhika<L as="small">{workspaceLabel}</L></span>
@@ -159,7 +160,7 @@ export default function Dashboard() {
           <>
             <SetupLink setup={setup} active={view === 'verification'} go={go}/>
             <div className="workspace-nav-group">
-              <WorkspaceNav tabs={expertSetupTabs} view={view} go={go}/>
+              <WorkspaceNav tabs={expertSetupTabs} view={view} go={go} label="Account setup"/>
             </div>
             <div className="workspace-nav-group">
               <L className="workspace-nav-label">Workspace · read only</L>
@@ -236,6 +237,7 @@ export default function Dashboard() {
         </div>
       </Modal>}
       {notifications && <Modal title="Notifications" close={()=>setNotifications(false)}><Notifications role={user.role} onRead={inbox.reload} onOpen={(key, hash)=>{setNotifications(false);go(key, hash)}}/></Modal>}
+      {admin && <ReauthDialog/>}
     </div>
   )
 }
@@ -279,4 +281,4 @@ function Notifications({role,onOpen,onRead}){
   </div>
  </div>})}{!d.items.length&&<Empty>You are all caught up.</Empty>}</>}</Status>
 }
-function Account(){const user=useSelector(s=>s.auth.user),dispatch=useDispatch();return <div className="care-stack"><Card title="Account name">{user.role==='expert'&&user.status==='active'?<><Field name="name" label="Name" defaultValue={user.name} readOnly/><L as="p" className="care-subtle">Your name was checked when you were verified. Email experts@garbhika.com to change it.</L></>:<ActionForm onSubmit={async f=>{await patch('/me',{name:f.get('name')});await dispatch(refreshUser())}}><Field name="name" label="Name" defaultValue={user.name} required minLength={2}/></ActionForm>}</Card><PasswordCard role={user.role}/>{user.role==='expert'&&<Preferences/>}</div>}
+function Account(){const user=useSelector(s=>s.auth.user),dispatch=useDispatch();return <div className="care-stack"><Card title="Account name">{user.role==='expert'&&user.status==='active'?<><Field name="name" label="Name" defaultValue={user.name} readOnly/><L as="p" className="care-subtle">Your name was checked when you were verified. Email experts@garbhika.com to change it.</L></>:<ActionForm onSubmit={async f=>{await patch('/me',{name:f.get('name')});await dispatch(refreshUser())}}><Field name="name" label="Name" defaultValue={user.name} required minLength={2}/></ActionForm>}</Card><PasswordCard role={user.role}/>{['admin','superadmin','staff'].includes(user.role)?<AdminSecurity role={user.role}/>:<TwoStepCard/>}{user.role==='expert'&&<Preferences/>}</div>}

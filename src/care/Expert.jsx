@@ -3,7 +3,7 @@ import { ExpertPhotoField } from './ExpertPhotoField.jsx'
 import { ApplicationPanel } from './ExpertOnboarding.jsx'
 import {L} from '../i18n/Locale.jsx'
 import {RequestSlotPicker,CareTasksEditor,CredentialDocuments} from './AdvancedCare.jsx'
-import { useEffect,useState } from 'react'
+import { useEffect,useRef,useState } from 'react'
 import { get,post } from '../api/client.js'
 import { call } from './api.js'
 import { useData,Status,Card,Field,Select,Toggle,Empty,Badge,Modal,ActionForm,Table,fmt,money,CareIcon,DateCell,CellText,PaymentCell,readableStatus,Pager,ConfirmButton } from './ui.jsx'
@@ -283,7 +283,7 @@ function ClientDetail({clientId,readOnly,firstNote}){const r=useData(`/expert/cl
 // A published note stays published: it can be corrected, not turned back into a hidden draft.
 function NoteEditor({bookingId}){const r=useData(`/bookings/${bookingId}/note`),live=useData(`/bookings/${bookingId}/live-notes`);return <Status resource={r}>{d=>{const published=d.note?.status==='published';return <ActionForm key={bookingId} label={published?'Update published note':'Save session note'} onSubmit={f=>post(`/bookings/${bookingId}/note`,{summary:f.get('summary'),recommendations:String(f.get('recommendations')).split('\n').filter(Boolean),privateNotes:f.get('privateNotes'),medicalFlag:f.get('flag')==='on',status:published?'published':f.get('status')})} onDone={r.reload}><Field label="Summary (visible to mother)"><textarea name="summary" required minLength={3} defaultValue={d.note?.summary||''}/></Field><Field label="Recommendations (one per line)"><textarea name="recommendations" defaultValue={d.note?.recommendations?.join('\n')||''}/></Field><Field label="Private care-team notes"><textarea key={live.data?.text||'draft'} name="privateNotes" defaultValue={d.note?.privateNotes||live.data?.text||''}/></Field><label><input type="checkbox" name="flag" defaultChecked={d.note?.medicalFlag}/> Medical follow-up needed</label>{published?<L as="p">This note is published. The mother sees your changes as soon as you save.</L>:<Field label="Status"><select name="status" defaultValue={d.note?.status||'draft'}><L as="option" value="published">Publish to mother</L><L as="option" value="draft">Save draft</L></select></Field>}<L as="p" className="care-subtle">Review private live notes before publishing a summary. Published notes can be edited for 24 hours; revisions are retained.</L></ActionForm>}}</Status>}
 export function ExpertEarnings(){const r=useData('/expert/earnings');return <Status resource={r}>{d=><div className="care-stack"><div className="care-grid">{[['Gross',d.gross],['Platform fee',d.fee],['Net',d.net]].map(([label,n])=><Card key={label} title={label}><div className="care-stat">{money(n)}</div></Card>)}</div><Card title="Session earnings"><Table items={d.items} columns={ [['date','Session',x=>fmt(x.date)],['gross','Gross',x=>money(x.gross)],['fee','Fee',x=>money(x.fee)],['net','Net',x=>money(x.net)],['paid','Payout',x=>x.paid?'Batched':'Awaiting eligibility']]}/></Card><Card title="Payout statements"><Table items={d.payouts} columns={[['createdAt','Date',x=>fmt(x.createdAt)],['gross','Gross',x=>money(x.gross)],['tds','TDS',x=>money(x.tds)],['net','Net',x=>money(x.net)],['status','Status'],['utr','UTR']]}/><L as="p" className="care-subtle">Payout eligibility starts 48 hours after completion and requires a published note. Batches run on the 1st and 16th. Transfers are recorded after bank processing.</L></Card></div>}</Status>}
-export function ExpertReviews({readOnly=false}={}){const r=useData('/expert/reviews');return <Status resource={r}>{d=><Card title="Your reviews">{d.items.map(x=><div className="care-row" key={x._id}><L as="strong">{'★'.repeat(x.stars)} · {x.mother?.name}</L><L as="p" translate="no">{x.text}</L>{x.reply?<L as="p">Your reply: {x.reply}</L>:!readOnly&&<ActionForm label="Reply once" onSubmit={f=>post(`/reviews/${x._id}/reply`,{text:f.get('text')})} onDone={r.reload}><Field name="text" label="Reply" required/></ActionForm>}</div>)}{!d.items.length&&<Empty>No reviews yet.</Empty>}</Card>}</Status>}
+export function ExpertReviews({readOnly=false}={}){const r=useData('/expert/reviews');return <Status resource={r}>{d=><Card title="Your reviews">{d.items.map(x=><div className="care-row" key={x._id}><L as="strong">{'★'.repeat(x.stars)} · {x.mother?.name}</L><L as="p" translate="no">{x.text}</L>{x.reply?<L as="p">Your reply: {x.reply}</L>:!readOnly&&<ActionForm label="Reply once" onSubmit={f=>post(`/reviews/${x._id}/reply`,{text:f.get('text')})} onDone={r.reload}><Field name="text" label="Reply" required/></ActionForm>}{x.reportReason?<L as="p" role="status">Reported to the Garbhika team.</L>:!readOnly&&<details><L as="summary">Report this review</L><ActionForm label="Send report" onSubmit={f=>post(`/reviews/${x._id}/report`,{reason:f.get('reason')})} onDone={r.reload}><Field name="reason" label="Why should the team look at it?" required maxLength={500}/></ActionForm></details>}</div>)}{!d.items.length&&<Empty>No reviews yet.</Empty>}</Card>}</Status>}
 export function ExpertGroups({readOnly=false}={}){const r=useData('/expert/groups'),[joining,setJoining]=useState(null);return <Status resource={r}>{d=><div className="care-stack"><Card title="Your group sessions"><Table items={d.items} empty="No group sessions yet." columns={[['title','Session'],['startAt','Starts',x=>fmt(x.startAt)],['status','Status',x=><Badge>{x.status}</Badge>],['capacity','Capacity'],['registrations','Registered',x=>x.registeredCount??x.registrations?.length??0]]} actions={readOnly?undefined:x=>{const state=groupState(x,Date.now());return x.status!=='live'?null:state==='open'?<L as="button" type="button" className="primary" onClick={()=>setJoining(x)}>Join session</L>:state==='early'?<L as="span" className="care-subtle">Join opens 10 minutes before the start</L>:<L as="span" className="care-subtle">Ended</L>}}/></Card>{!readOnly&&<Card title="Create a group session"><ActionForm label="Submit for admin review" resetOnDone onSubmit={f=>post('/expert/groups',{title:f.get('title'),startAt:new Date(f.get('startAt')).toISOString(),durationMin:Number(f.get('durationMin')),capacity:Number(f.get('capacity')),priceInr:Number(f.get('priceInr')),audience:f.get('audience')})} onDone={r.reload}><Field name="title" label="Title" required/><Field name="startAt" label="Starts (your timezone)" type="datetime-local" required/><Field name="durationMin" label="Duration (minutes)" type="number" min={15} max={180} defaultValue={60} required/><Field name="capacity" label="Capacity" type="number" min={1} max={500} defaultValue={20} required/><Field name="priceInr" label="Ticket price (INR)" type="number" min={0} defaultValue={0} required/><Field name="audience" label="Audience / pregnancy stage" required/></ActionForm></Card>}{joining&&<Modal title={joining.title} close={()=>setJoining(null)} wide><GroupRoom group={joining}/></Modal>}</div>}</Status>}
 const serviceLabels = {
   garbh: 'Garbh Sanskar & Coaching',
@@ -437,9 +437,24 @@ const calendarProblems = {
 }
 function GoogleCalendar({readOnly=false}={}) {
  const resource = useData('/expert/google/status')
- const params = new URLSearchParams(useLocation().search), outcome = params.get('calendar')
+ const location = useLocation(), params = new URLSearchParams(location.search)
+ const [outcome,setOutcome] = useState(params.get('calendar'))
+ const [reason,setReason] = useState(params.get('reason'))
  const [error,setError] = useState('')
  const [busy,setBusy] = useState(false)
+ const finishing = useRef(false)
+ const reload = resource.reload
+ // Google sends the expert back here with a one-time code; the signed-in page hands it to the server.
+ useEffect(()=>{
+  if (outcome !== 'finish' || finishing.current) return
+  finishing.current = true
+  const answer = new URLSearchParams(location.hash.slice(1)), code = answer.get('code'), state = answer.get('state')
+  window.history.replaceState(window.history.state, '', location.pathname)
+  if (!code || !state) { setReason('expired'); setOutcome('error'); return }
+  post('/expert/google/complete', { code, state })
+   .then(()=>{ setOutcome('connected'); reload() })
+   .catch(failure=>{ setReason(failure.reason || 'failed'); setOutcome('error') })
+ },[outcome, location.hash, location.pathname, reload])
  async function update(disconnect) {
   setError('')
   setBusy(true)
@@ -459,7 +474,8 @@ function GoogleCalendar({readOnly=false}={}) {
  }
  return <Status resource={resource}>{calendar=><Card title="Google Calendar">
   {outcome==='connected'&&<L as="p" role="status" className="care-subtle">Google Calendar is now connected.</L>}
-  {outcome==='error'&&<L as="p" role="alert" className="care-error">{calendarProblems[params.get('reason')]||calendarProblems.failed}</L>}
+  {outcome==='finish'&&<L as="p" role="status" className="care-subtle">Connecting your calendar…</L>}
+  {outcome==='error'&&<L as="p" role="alert" className="care-error">{calendarProblems[reason]||calendarProblems.failed}</L>}
   <L as="p">{calendar.canCreateMeet
     ? 'Meet is connected. Confirmed sessions are added to your primary calendar, and Garbhika emails the join link.'
     : readOnly ? (calendar.connected ? 'Google Calendar is connected.' : 'Google Calendar is disconnected.')

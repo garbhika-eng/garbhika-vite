@@ -6,6 +6,7 @@ import { Provider } from 'react-redux'
 import { MotionConfig } from 'framer-motion'
 import { store } from './app/store.js'
 import App from './App.jsx'
+import ErrorBoundary from './components/common/ErrorBoundary.jsx'
 import { startBalancing } from './components/common/balanceGrids.js'
 import './index.css'
 import './ui/reference-design.css'
@@ -20,7 +21,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             anyone who has asked for that instead of leaving content stuck
             at opacity 0 for them. */}
         <MotionConfig reducedMotion="user">
-          <App />
+          <ErrorBoundary><App /></ErrorBoundary>
         </MotionConfig>
       </BrowserRouter></LocaleProvider>
     </Provider>

@@ -63,7 +63,7 @@
 .care-review-cell {display:grid;gap:2px;overflow-wrap:anywhere}
 .care-person-cell {display:flex;align-items:center;gap:9px}
 .care-person-avatar,.care-session-icon {display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:#f0e4f2;color:var(--care-plum);font-size:11px;font-weight:800}
-.care-root .care-person-cell .care-text-action {min-height:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--care-plum);text-align:start}
+.care-root .care-person-cell .care-text-action {min-height:24px;padding:0;border:0;border-radius:0;background:transparent;color:var(--care-plum);text-align:start}
 .care-root .care-person-cell .care-text-action:hover {text-decoration:underline;background:transparent}
 .care-cell-tags {display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:0;list-style:none}
 .care-cell-tags li {padding:2px 7px;background:#f2eaf4;border-radius:6px;color:#594461;font-size:11px;line-height:1.55}
@@ -242,7 +242,7 @@
 /* Lists that open a record */
 .care-root .care-data-table tr.care-row-link {cursor:pointer}
 .care-root .care-data-table tr.care-row-link:hover td {background:#f8f0f9}
-.care-root .care-name-link {display:inline;min-height:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--care-plum);font-size:inherit;font-weight:800;text-align:start;text-underline-offset:3px;overflow-wrap:anywhere}
+.care-root .care-name-link {display:inline;min-height:0;padding:3px 0;border:0;border-radius:0;background:transparent;color:var(--care-plum);font-size:inherit;font-weight:800;text-align:start;text-underline-offset:3px;overflow-wrap:anywhere}
 .care-root .care-name-link:hover,.care-root .care-name-link:focus-visible {background:transparent;text-decoration:underline}
 .care-root .care-search {max-width:460px;margin-bottom:16px}
 .care-stat-note {display:block;margin-top:2px;color:var(--care-muted);font-size:12px}
@@ -276,3 +276,7 @@
 .care-root .expert-section-nav button {min-height:36px;padding:6px 14px;border:1px solid var(--care-line);border-radius:999px;background:#fff;color:var(--care-plum);font-size:13px;font-weight:650}
 .care-root .expert-section-nav button:hover {background:#f2e9f3}
 .care-root .expert-note-icon {font-size:15px;vertical-align:-2px}
+.care-root .expert-consent {min-height:24px} /* WCAG 2.2 target size */
+.care-root .expert-services-edit label {min-height:24px}
+
+.care-root .care-message .care-name-link { min-height: 24px; padding: 4px 2px; }

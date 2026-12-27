@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync } from 'node:fs'
-import { GALLERY, RAILS, MOSAICS, PORTRAITS, PHASE_PHOTOS, SERVICE_IMAGE, GARBH, NUTRITION_TABLE, YOGA_GUIDE, pickPhotos, sizeOf } from '../src/redesign/media.js'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { GALLERY, RAILS, MOSAICS, PORTRAITS, PHASE_PHOTOS, SERVICE_IMAGE, NUTRITION_TABLE, YOGA_GUIDE, pickPhotos, sizeOf, responsive } from '../src/redesign/media.js'
 import { scrollAction } from '../src/components/routing/scrollPolicy.js'
 
 // Reads the pixel size from a WebP header (VP8, VP8L or VP8X).
@@ -14,7 +14,7 @@ function webpSize(file) {
 }
 
 test('every declared photo exists and has the declared size', () => {
-  for (const p of [...GALLERY, ...PORTRAITS, GARBH, NUTRITION_TABLE, YOGA_GUIDE]) {
+  for (const p of [...GALLERY, ...PORTRAITS, NUTRITION_TABLE, YOGA_GUIDE]) {
     assert.ok(existsSync(new URL('../public' + p.file, import.meta.url)), p.file)
     assert.deepEqual(webpSize(p.file), [p.w, p.h], p.file)
     assert.deepEqual(sizeOf(p.file), { width: p.w, height: p.h }, p.file)
@@ -55,4 +55,30 @@ test('scroll policy: new public pages start at the top; history, anchors and wor
   assert.equal(at('PUSH', '/pregnancy-journey/', '#birth'), 'anchor')
   assert.equal(at('POP', '/experts/'), 'keep')
   assert.equal(at('PUSH', '/dashboard/messages'), 'keep')
+})
+test('every large photo has a 768px copy for phones', () => {
+  for (const p of GALLERY) {
+    const set = responsive(p.file)
+    assert.equal(set.srcSet, `${p.file.replace('.webp', '-768.webp')} 768w, ${p.file} 1536w`, p.file)
+    assert.deepEqual(webpSize(p.file.replace('.webp', '-768.webp')), [768, 512], p.file)
+  }
+  assert.deepEqual(responsive('/garbhika-home/motherhood-stages.webp'), {})
+  assert.deepEqual(responsive('/api/experts/photos/1'), {})
+})
+test('every photo the code offers a phone copy of has both files (run scripts/make-photo-copies.py)', () => {
+  const inCode = readdirSync(new URL('../src', import.meta.url), { recursive: true })
+    .filter(file => /\.(jsx?|css)$/.test(file)).flatMap(file => readFileSync(new URL('../src/' + file, import.meta.url), 'utf8').match(/\/garbhika-home\/[a-z0-9/_-]+\.webp/g) || [])
+  const photos = [...new Set([...inCode, ...[...GALLERY, ...PORTRAITS, NUTRITION_TABLE, YOGA_GUIDE].map(p => p.file)])]
+  let checked = 0
+  for (const file of photos) {
+    const set = responsive(file)
+    if (!set.srcSet) continue
+    checked++
+    for (const part of set.srcSet.split(', ')) {
+      const [path, width] = part.split(' ')
+      assert.ok(existsSync(new URL('../public' + path, import.meta.url)), path)
+      assert.equal(webpSize(path)[0], parseInt(width), path)
+    }
+  }
+  assert.ok(checked >= 29, `only ${checked} photos checked`)
 })

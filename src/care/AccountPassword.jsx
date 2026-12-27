@@ -19,8 +19,8 @@ export function PasswordCard({ role }) {
         navigate('/login')
       }}>
         <Field label="Current password" name="current" type="password" autoComplete="current-password" required/>
-        <Field label="New password" name="newPassword" type="password" autoComplete="new-password" minLength={8} required/>
-        <Field label="Confirm password" name="confirm" type="password" autoComplete="new-password" minLength={8} required/>
+        <Field label="New password" name="newPassword" type="password" autoComplete="new-password" minLength={role === 'staff' ? 12 : 8} required/>
+        <Field label="Confirm password" name="confirm" type="password" autoComplete="new-password" minLength={role === 'staff' ? 12 : 8} required/>
       </ActionForm>}
   </Card>
 }

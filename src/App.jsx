@@ -1,4 +1,5 @@
 import {lazy,Suspense} from 'react'
+import ErrorBoundary from './components/common/ErrorBoundary.jsx'
 import UiNav from './ui/Navigation.jsx'
 import UiFooter from './ui/Footer.jsx'
 import { useEffect } from 'react'
@@ -143,11 +144,11 @@ function RouteLayout({ children }) {
             </span>
             <span className="font-serif text-2xl font-semibold">Garbhika</span>
           </Link>
-          <Link to="/" className="text-sm text-[#75577f] underline">
+          <Link to="/" className="inline-flex min-h-[24px] items-center text-sm text-[#75577f] underline">
             Back to website
           </Link>
         </header>
-        {children}
+        <main>{children}</main>
       </div>
     )
   if(pathname.startsWith('/newsletter/')||pathname.replace(/\/+$/, '')==='/join-as-expert')return <><UiNav/>{children}<UiFooter/></>
@@ -171,10 +172,12 @@ export default function App() {
 function GarbhikaRoutes() {
   const sessionUser = useSelector((state) => state.auth.user)
   const bookingOpen = useSelector((state) => state.booking.isModalOpen)
+  const { pathname } = useLocation()
   return (
     <RouteLayout>
       <Seo />
       <SessionWatcher />
+      <ErrorBoundary resetKey={pathname}>
       <Suspense fallback={<PageLoader />}>
       <Routes>
         <Route path="/" element={<Home />} />
@@ -308,7 +311,8 @@ function GarbhikaRoutes() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       </Suspense>
-      {bookingOpen && <Suspense fallback={null}><BookingModal /></Suspense>}
+      </ErrorBoundary>
+      {bookingOpen && <ErrorBoundary resetKey={pathname}><Suspense fallback={null}><BookingModal /></Suspense></ErrorBoundary>}
       <ToastContainer position="bottom-right" autoClose={4000} newestOnTop />
     </RouteLayout>
   )

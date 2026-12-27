@@ -148,5 +148,5 @@ function serviceSections(slug) {
 export default function PageExtras({ page, service }) {
   const body = service ? serviceSections(service) : PAGES[page]?.()
   if (!body) return null
-  return <div className="gr">{body}</div>
+  return <div className="gr" role="region" aria-label="More about this page">{body}</div>
 }

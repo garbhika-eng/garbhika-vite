@@ -201,7 +201,7 @@ html.gm-on [role="dialog"] { animation: gm-dialog .4s cubic-bezier(.22, .8, .24,
   pointer-events: none;
 }
 
-.gm-loader { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; min-height: 70vh; align-content: center; }
+.gm-loader { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; min-height: 100vh; align-content: center; }
 .gm-loader span { width: 12px; height: 12px; border-radius: 50%; background: #7a4f80; }
 .gm-loader p { flex-basis: 100%; text-align: center; color: #4d444c; }
 html.gm-on .gm-loader span { animation: gm-dot 1s ease-in-out infinite; }

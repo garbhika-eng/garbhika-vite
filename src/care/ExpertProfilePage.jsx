@@ -8,6 +8,7 @@ import { ExpertProfileEditor, ExpertServiceEditor } from './Expert.jsx'
 import { ApplicationPanel } from './ExpertOnboarding.jsx'
 import Preferences from './Preferences.jsx'
 import { PasswordCard } from './AccountPassword.jsx'
+import { TwoStepCard } from './AdminSecurity.jsx'
 import { WorkspaceIcon } from './ExpertWorkspace.jsx'
 
 const serviceNames = { garbh: 'Garbh Sanskar & Coaching', yoga: 'Pregnancy Yoga', nutrition: 'Pregnancy Nutrition', psych: 'Psychological Support', mental: 'Mental Wellness', guidance: 'Pregnancy Guidance', lactation: 'Lactation' }
@@ -127,6 +128,7 @@ export function ExpertProfilePage({ user, profileResource, readiness, applicatio
       </Card>
       <Preferences key={phoneVersion}/>
       <PasswordCard role={user.role}/>
+      <TwoStepCard/>
     </div>
   </div>}</Status>
 }

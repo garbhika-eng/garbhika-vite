@@ -4,7 +4,7 @@ import UiNav from '../ui/Navigation.jsx'
 import UiFooter from '../ui/Footer.jsx'
 import { get, mediaUrl } from '../api/client.js'
 import { applyMeta } from '../components/common/Seo.jsx'
-import { sizeOf } from '../redesign/media.js'
+import { sizeOf, responsive } from '../redesign/media.js'
 import './content.css'
 
 /** Loads one public content address. `data` stays empty until the first answer arrives. */
@@ -42,7 +42,7 @@ export function Icon({ children }) {
 export function Cover({ item, eager = false, className = 'cx-cover' }) {
   if (!item.cover) return <span className={`${className} cx-cover-empty`} aria-hidden="true"><Icon>article</Icon></span>
   const uploaded = item.cover.startsWith('/api/')
-  return <img className={className} src={mediaUrl(item.cover)} alt={item.coverAlt || ''} {...(uploaded ? {} : sizeOf(item.cover))}
+  return <img className={className} src={mediaUrl(item.cover)} alt={item.coverAlt || ''} {...(uploaded ? {} : { ...sizeOf(item.cover), ...responsive(item.cover, className === 'cx-cover' ? '420px' : '720px') })}
     loading={eager ? 'eager' : 'lazy'} decoding="async" />
 }
 
@@ -61,7 +61,7 @@ export function Hero({ eyebrow, title, text, image, alt, children }) {
       <p>{text}</p>
       {children}
     </div>
-    <img src={image} alt={alt} {...sizeOf(image)} decoding="async" />
+    <img src={image} alt={alt} {...sizeOf(image)} {...responsive(image, '600px')} fetchPriority="high" decoding="async" />
   </header>
 }
 
@@ -77,7 +77,7 @@ export function Waiting({ request, empty, children }) {
     <p>{request.error.status === 404 ? 'This page is not available. It may have been moved or unpublished.' : 'We could not load this just now.'}</p>
     {request.error.status !== 404 && <button type="button" onClick={request.reload}>Try again</button>}
   </div>
-  if (!request.data) return <p className="cx-note" role="status">Loading…</p>
+  if (!request.data) return <p className="cx-note cx-loading" role="status">Loading…</p>
   if (empty) return <p className="cx-note">{empty}</p>
   return children
 }

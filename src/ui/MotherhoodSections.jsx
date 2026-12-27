@@ -1,6 +1,6 @@
 import { UiTag, routeHref } from './runtime.jsx'
 import './motherhood-sections.css'
-import { serviceFile } from '../redesign/media.js'
+import { serviceFile, responsive } from '../redesign/media.js'
 
 const stageArtwork = [
   '0% 0%', '50% 0%', '100% 0%', '0% 100%', '50% 100%', '100% 100%',
@@ -38,7 +38,7 @@ export function MotherhoodJourney({ journey }) {
           </figcaption>
         </figure>
       </div>
-      <div className="motherhood-stages" aria-label="Jump to a pregnancy stage">
+      <div className="motherhood-stages" role="group" aria-label="Jump to a pregnancy stage">
         {journey.stages.map(stage => <button
           type="button"
           key={stage.label}
@@ -70,7 +70,7 @@ export function MotherhoodServices({ services }) {
           const slug = service.href.split('s=')[1]
           return <UiTag tag="a" key={service.href} href={routeHref(service.href)} className="motherhood-service-card">
             <div className="motherhood-card-art" aria-hidden="true">
-              <img src={serviceFile(slug)} alt="" width="1536" height="1024" loading="lazy" decoding="async" />
+              <img src={serviceFile(slug)} {...responsive(serviceFile(slug))} alt="" width="1536" height="1024" loading="lazy" decoding="async" />
               <span><Icon name={icon} /></span>
             </div>
             <div className="motherhood-card-copy">

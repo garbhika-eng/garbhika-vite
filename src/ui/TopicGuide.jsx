@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { topicGuides } from './topic-guides/index.js'
 import './topic-guides.css'
-import { CTA_PORTRAIT, NUTRITION_TABLE, TALL_PORTRAIT, WINDOW_PORTRAIT, YOGA_GUIDE, photo, sizeOf } from '../redesign/media.js'
+import { CTA_PORTRAIT, NUTRITION_TABLE, TALL_PORTRAIT, WINDOW_PORTRAIT, YOGA_GUIDE, photo, sizeOf, responsive } from '../redesign/media.js'
 
 const H = '/garbhika-home/'
 
@@ -244,7 +244,7 @@ export default function TopicGuide() {
         </div>
       </div>
       <figure className="tg-hero-art">
-        <img src={heroSrc} alt={heroAlt} decoding="async" {...sizeOf(heroSrc)} />
+        <img src={heroSrc} alt={heroAlt} decoding="async" {...sizeOf(heroSrc)} {...responsive(heroSrc)} />
         <figcaption className="tg-float"><Icon name="favorite" />Gentle, expert-led support</figcaption>
       </figure>
     </header>
@@ -276,7 +276,7 @@ export default function TopicGuide() {
 
     <div className="tg-cta tg-reveal">
       <div className="tg-cta-media" style={{ '--ratio': `${sizeOf(endImage).width}/${sizeOf(endImage).height}` }}>
-        <img src={endImage} alt="" loading="lazy" decoding="async" {...sizeOf(endImage)} />
+        <img src={endImage} alt="" loading="lazy" decoding="async" {...sizeOf(endImage)} {...responsive(endImage)} />
       </div>
       <div className="tg-cta-copy">
         <h3>{ctaTitle}</h3>
