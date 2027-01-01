@@ -55,5 +55,4 @@ backups/
 *.key
 *.p12
 
-# Output of audit/browser/check-pages.py
 browser-check.json

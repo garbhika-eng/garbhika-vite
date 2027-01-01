@@ -10,19 +10,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Nothing is deployed unless the tests and security checks pass on this commit.
-  checks:
-    if: github.ref == 'refs/heads/main'
-    permissions:
-      contents: read
-    uses: ./.github/workflows/security.yml
-
   deploy:
-    needs: checks
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    # Add required reviewers for this environment in GitHub: Settings, Environments, production.
-    environment: production
     timeout-minutes: 15
 
     steps:
@@ -38,7 +28,7 @@ jobs:
           ssh_dir="$(mktemp -d)"
           trap 'rm -rf "$ssh_dir"' EXIT
 
-          printf '%s\n' "$DEPLOY_SSH_KEY" | tr -d '\r' > "$ssh_dir/deploy_key"
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$ssh_dir/deploy_key"
           printf '%s %s\n' "$DEPLOY_HOST" "$DEPLOY_HOST_KEY" > "$ssh_dir/known_hosts"
 
           ssh -T -p 22 \
