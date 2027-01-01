@@ -472,7 +472,7 @@ function GoogleCalendar({readOnly=false}={}) {
    setBusy(false)
   }
  }
- return <Status resource={resource}>{calendar=><Card title="Google Calendar">
+ return <Status resource={resource}>{calendar=>calendar.enabled===false?null:<Card title="Google Calendar">
   {outcome==='connected'&&<L as="p" role="status" className="care-subtle">Google Calendar is now connected.</L>}
   {outcome==='finish'&&<L as="p" role="status" className="care-subtle">Connecting your calendar…</L>}
   {outcome==='error'&&<L as="p" role="alert" className="care-error">{calendarProblems[reason]||calendarProblems.failed}</L>}

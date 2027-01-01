@@ -59,7 +59,7 @@ function ToBeBooked({ readiness, go }) {
     <ul className="care-doc-list">
       {missing.map(check => <li key={check.key}>
         <span><L as="strong">{check.label}</L></span>
-        <L as="button" type="button" onClick={() => open(check)}>{check.action === 'calendar' ? 'Open calendar' : 'Set it up'}</L>
+        {check.action !== null && <L as="button" type="button" onClick={() => open(check)}>{check.action === 'calendar' ? 'Open calendar' : 'Set it up'}</L>}
       </li>)}
     </ul>
   </Card>

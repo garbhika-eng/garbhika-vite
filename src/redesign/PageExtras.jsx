@@ -60,7 +60,7 @@ const PAGES = {
   login: () => <>
     <Rail items={photos(RAILS.login)} eyebrow="Welcome back" title="Your sanctuary is waiting" />
     <Split item={photo('family')} eyebrow="Inside your account" title="Everything in one calm place" text="Keep your bookings, saved guides and community groups together, and pick up right where you left off." bullets={['Your sessions and experts', 'Saved guides and resources', 'Community groups and events']} tint="#EDE0F1" badge="Always private" />
-    <Steps eyebrow="Getting started" title="Four small steps" items={[['Log in', 'Use your email or Google.'], ['Pick up where you left off', 'Your plan is saved.'], ['Book or message', 'Connect with your expert.'], ['Join the circle', 'Find a group that feels right.']]} />
+    <Steps eyebrow="Getting started" title="Four small steps" items={[['Log in', 'Use your email and password.'], ['Pick up where you left off', 'Your plan is saved.'], ['Book or message', 'Connect with your expert.'], ['Join the circle', 'Find a group that feels right.']]} />
     <Stats items={ST.comm} title="Join a growing community" />
     <Quote text={Q[1][0]} author={Q[1][1]} />
     <Cards3 eyebrow="Explore" title="While you are here" text="A few places to begin." items={SERV.slice(0, 3)} />
